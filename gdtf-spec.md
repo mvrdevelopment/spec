@@ -2800,22 +2800,22 @@ Type Attribute. At any time user defined attributes can be introduced as well.
 | ColorSub\_M                      | Controls the insertion of the device's magenta filter flag for direct subtractive color mixing.                                                                                                                                                                                                          |
 | ColorSub\_Y                      | Controls the insertion of the device's yellow filter flag for direct subtractive color mixing.                                                                                                                                                                                                           |
 | ColorMacro(n)                    | Selects predefined colors that are programmed in the device's firmware.                                                                                                                                                                                                                                  |
-| IntensityMacro(n)                  | Selects predefined intensity levels that are programmed in the fixture's firmware.                                                                                                             |
+| IntensityMacro(n)                  | Selects predefined intensity levels that are programmed in the device's firmware.                                                                                                             |
 | IntensityMacro(n)Rate                 | Controls the frequency of Intensity Macro steps.                                                                                                                                               |
 | IntensityMacro(n)Time                 | Controls the duration of Intensity Macro steps.                                                                                                                                                |
 | IntensityMacro(n)Size                 | Controls the size of Intensity Macro steps.                                                                                                                                                    |
 | IntensityMacro(n)Offset               | Controls the phase offset of Intensity Macro steps.                                                                                                                                            |
-| PositionMacro(n)                   | Selects predefined positions that are programmed in the fixture's firmware.                                                                                                                    |
+| PositionMacro(n)                   | Selects predefined positions that are programmed in the device's firmware.                                                                                                                    |
 | PositionMacro(n)Rate                 | Controls the frequency of Position Macro steps.                                                                                                                                                |
 | PositionMacro(n)Time                 | Controls the duration of Position Macro steps.                                                                                                                                                 |
 | PositionMacro(n)Size                 | Controls the size of Position Macro steps.                                                                                                                                                     |
 | PositionMacro(n)Offset               | Controls the phase offset of Position Macro steps.                                                                                                                                             |
-| GoboMacro(n)                       | Selects predefined gobos that are programmed in the fixture's firmware.                                                                                                                        |
+| GoboMacro(n)                       | Selects predefined gobos that are programmed in the device's firmware.                                                                                                                        |
 | GoboMacro(n)Rate                   | Controls the frequency of Gobo Macro steps.                                                                                                                                                    |
 | GoboMacro(n)Time                   | Controls the duration of Gobo Macro steps.                                                                                                                                                     |
 | GoboMacro(n)Size                   | Controls the size of Gobo Macro steps.                                                                                                                                                         |
 | GoboMacro(n)Offset                 | Controls the phase offset of Gobo Macro steps.                                                                                                                                                 |
-| BeamMacro(n)                       | Selects predefined beam settings that are programmed in the fixture's firmware.                                                                                                                |
+| BeamMacro(n)                       | Selects predefined beam settings that are programmed in the device's firmware.                                                                                                                |
 | BeamMacro(n)Rate                   | Controls the frequency of Beam Macro steps.                                                                                                                                                    |
 | BeamMacro(n)Time                   | Controls the duration of Beam Macro steps.                                                                                                                                                     |
 | BeamMacro(n)Size                   | Controls the size of Beam Macro steps.                                                                                                                                                         |
@@ -4307,7 +4307,7 @@ not taken into account.
       Pretty="Color FX(n)Size"
       Feature="Color.Color"
       Definition="Size of running color effects."
-      Explanation="Use this attribute to control size of the predefined color effects built into the fixture."
+      Explanation="Use this attribute to control size of the predefined color effects built into the device."
       Label="Color Effects Size"
       UseEmitter="False"
       UseFilter="False"
@@ -4321,7 +4321,7 @@ not taken into account.
       Pretty="Color FX(n)Level"
       Feature="Color.Color"
       Definition="Level of running color effects."
-      Explanation="Use this attribute to control level of the predefined color effects built into the fixture."
+      Explanation="Use this attribute to control level of the predefined color effects built into the device."
       Label="Color Effects Level"
       UseEmitter="False"
       UseFilter="False"
@@ -4335,7 +4335,7 @@ not taken into account.
       Pretty="Color FX(n)Position"
       Feature="Color.Color"
       Definition="Position of running color effects."
-      Explanation="Use this attribute to control position of the predefined color effects built into the fixture."
+      Explanation="Use this attribute to control position of the predefined color effects built into the device."
       Label="Color Effects Position"
       UseEmitter="False"
       UseFilter="False"
@@ -6204,8 +6204,8 @@ not taken into account.
       Pretty="Kaleidoscope(n)"
       ActivationGroup="Kaleidoscope"
       Feature="Beam.Beam"
-      Definition="The fixture’s kaleidoscope wheel (n). Selects kaleidoscopes in kaleidoscope wheel (n). A different channel function sets the angle of the indexed position in the selected kaleidoscope or the angular speed of its continuous rotation. This is the main attribute of kaleidoscope wheel’s (n) wheel control."
-      Explanation="Use this attribute to select a kaleidoscope in a kaleidoscope wheel for fixtures that provide kaleidoscope selection on one channel and kaleidoscope rotation/indexing on another channel(s). If there is more than one kaleidoscope wheel or carousel, the wild-card (n) will be incremented and the number then indicates which wheel will be controlled."
+      Definition="The device’s kaleidoscope wheel (n). Selects kaleidoscopes in kaleidoscope wheel (n). A different channel function sets the angle of the indexed position in the selected kaleidoscope or the angular speed of its continuous rotation. This is the main attribute of kaleidoscope wheel’s (n) wheel control."
+      Explanation="Use this attribute to select a kaleidoscope in a kaleidoscope wheel for devices that provide kaleidoscope selection on one channel and kaleidoscope rotation/indexing on another channel(s). If there is more than one kaleidoscope wheel or carousel, the wild-card (n) will be incremented and the number then indicates which wheel will be controlled."
       Label="Kaleidoscope"
       UseEmitter="False"
       UseFilter="False"
@@ -6255,7 +6255,7 @@ not taken into account.
       ActivationGroup="Kaleidoscope"
       Feature="Beam.Beam"
       Definition="Macro functions of kaleidoscope wheel (n)."
-      Explanation="Use this attribute for manufacturer defined fixture specific effects on a kaleidoscopes. If there is more than one kaleidoscope wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled. When using this Kaleidoscope(n)Macro as a Channel Function attribute, make sure that the attribute for the Logical Channel is set to Kaleidoscope(n). In case that Kaleidoscope(n) already exists in the same geometry, you can use the Kaleidoscope(n)Macro as the Logical Channel attribute."
+      Explanation="Use this attribute for manufacturer defined device specific effects on a kaleidoscopes. If there is more than one kaleidoscope wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled. When using this Kaleidoscope(n)Macro as a Channel Function attribute, make sure that the attribute for the Logical Channel is set to Kaleidoscope(n). In case that Kaleidoscope(n) already exists in the same geometry, you can use the Kaleidoscope(n)Macro as the Logical Channel attribute."
       Label="Kaleidoscope Macro"
       UseEmitter="False"
       UseFilter="False"
@@ -6300,7 +6300,7 @@ not taken into account.
       Name="Kaleidoscope(n)MSpeed"
       Pretty="Kaleidoscope(n) MSpeed"
       Feature="Control.Control"
-      Definition="Movement speed of the fixture's kaleidoscope wheel (n)."
+      Definition="Movement speed of the device's kaleidoscope wheel (n)."
       Explanation="Use this attribute to set a speed of movement of kaleidoscope(s). If there is more than one kaleidoscope or kaleidoscope wheel the wild-card (n) will be incremented and the number then indicates which kaleidoscope/wheel will be controlled."
       Label="Kaleidoscope Speed"
       UseEmitter="False"
@@ -6403,7 +6403,7 @@ not taken into account.
       Pretty="FX(n) Size"
       Feature="Beam.Beam"
       Definition="Size of running effects(n)"
-      Explanation="Use this attribute to control size of the predefined effects(n) built into the fixture."
+      Explanation="Use this attribute to control size of the predefined effects(n) built into the device."
       Label="Effect Size"
       UseEmitter="False"
       UseFilter="False"
@@ -6417,7 +6417,7 @@ not taken into account.
       Pretty="FX(n) Level"
       Feature="Beam.Beam"
       Definition="Level of running effects(n)"
-      Explanation="Use this attribute to control level of the predefined effects(n) built into the fixture."
+      Explanation="Use this attribute to control level of the predefined effects(n) built into the device."
       Label="Effect Level"
       UseEmitter="False"
       UseFilter="False"
@@ -6431,7 +6431,7 @@ not taken into account.
       Pretty="FX(n) Position"
       Feature="Beam.Beam"
       Definition="Position of running effects(n)"
-      Explanation="Use this attribute to control position of the predefined effects(n) built into the fixture."
+      Explanation="Use this attribute to control position of the predefined effects(n) built into the device."
       Label="Effect Position"
       UseEmitter="False"
       UseFilter="False"
