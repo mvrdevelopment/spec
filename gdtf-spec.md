@@ -2723,7 +2723,7 @@ Type Attribute. At any time user defined attributes can be introduced as well.
 | Scale\_Y                         | Scaling on Y axis.                                                                                                                                                                                                                                                                                        |
 | Scale\_Z                         | Scaling on Y axis.                                                                                                                                                                                                                                                                                        |
 | Scale\_XYZ                       | Unified scaling on all axis.                                                                                                                                                                                                                                                                              |
-| Gobo(n)                          | The fixture’s gobo wheel (n). This is the main attribute of gobo wheel’s (n) wheel control. Selects gobos in gobo wheel (n). A different channel function sets the angle of the indexed position in the selected gobo or the angular speed of its continuous rotation.                                    |
+| Gobo(n)                          | The device's gobo wheel (n). This is the main attribute of gobo wheel’s (n) wheel control. Selects gobos in gobo wheel (n). A different channel function sets the angle of the indexed position in the selected gobo or the angular speed of its continuous rotation.                                    |
 | Gobo(n)SelectSpin                | Selects gobos whose rotation is continuous in gobo wheel (n) and controls the angular speed of the gobo’s spin within the same channel function. If there is more than one gobo wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled.                 |
 | Gobo(n)SelectShake               | Selects gobos which shake in gobo wheel (n) and controls the frequency of the gobo’s shake within the same channel function.                                                                                                                                                                              |
 | Gobo(n)SelectEffects             | Selects gobos which run effects in gobo wheel (n).                                                                                                                                                                                                                                                        |
@@ -2747,7 +2747,7 @@ Type Attribute. At any time user defined attributes can be introduced as well.
 | AnimationWheel(n)Pos             | Controls angle of indexed rotation of slots in animation wheel. This is the main attribute of animation wheel (n) wheel slot control.                                                                                                                                                                     |
 | AnimationWheel(n)PosRotate       | Controls the speed and direction of continuous rotation of slots in animation wheel (n).                                                                                                                                                                                                                  |
 | AnimationWheel(n)PosShake        | Controls frequency of the shake of slots in animation wheel (n).                                                                                                                                                                                                                                          |
-| AnimationSystem(n)               | This is the main attribute of the animation system insertion control. Controls the insertion of the fixture's animation system in the light output. Is used for animation effects where a disk is inserted into the light output.                                                                         |
+| AnimationSystem(n)               | This is the main attribute of the animation system insertion control. Controls the insertion of the device's animation system in the light output. Is used for animation effects where a disk is inserted into the light output.                                                                         |
 | AnimationSystem(n)Ramp           | Sets frequency of animation system (n) insertion ramp.                                                                                                                                                                                                                                                    |
 | AnimationSystem(n)Shake          | Sets frequency of animation system (n) insertion shake.                                                                                                                                                                                                                                                   |
 | AnimationSystem(n)Audio          | Controls audio-controlled functionality of animation system (n) insertion.                                                                                                                                                                                                                                |
@@ -2863,7 +2863,7 @@ Type Attribute. At any time user defined attributes can be introduced as well.
 | IrisRandomPulseClose             | Sets frequency of iris's random closing pulse.                                                                                                                                                                                                                                                            |
 | IrisRandomPulseOpen              | Sets frequency of iris's random opening pulse.                                                                                                                                                                                                                                                            |
 | IrisMode                         | Changes modes of the device’s iris - linear, strobe, pulse.                                                                                                                                                                                                                                              |
-| Frost(n)                         | The ability to soften the fixture's spot light with a frosted lens.                                                                                                                                                                                                                                       |
+| Frost(n)                         | The ability to soften the device's spot light with a frosted lens.                                                                                                                                                                                                                                       |
 | Frost(n)PulseOpen                | Sets frequency of frost's opening pulse                                                                                                                                                                                                                                                                   |
 | Frost(n)PulseClose               | Sets frequency of frost's closing pulse.                                                                                                                                                                                                                                                                  |
 | Frost(n)Ramp                     | Sets frequency of frost's ramp.                                                                                                                                                                                                                                                                           |
@@ -2879,10 +2879,9 @@ Type Attribute. At any time user defined attributes can be introduced as well.
 | Effects(n)Pos                    | Controls angle of indexed rotation of slot/effect in effect wheel/macro (n). This is the main attribute of effect wheel/macro (n) slot/effect control.                                                                                                                                                    |
 | Effects(n)PosRotate              | Controls speed and direction of slot/effect in effect wheel (n).                                                                                                                                                                                                                                          |
 | EffectsSync                      | Sets offset between running effects and effects 2.                                                                                                                                                                                                                                                        |
-| BeamShaper                       | Activates fixture's beam shaper.                                                                                                                                                                                                                                                                          |
-| BeamShaperMacro                  | Predefined presets for fixture's beam shaper positions.                                                                                                                                                                                                                                                   |
-| BeamShaperPos                    | Indexing of fixture's beam shaper.                                                                                                                                                                                                                                                                        |
-| BeamShaperPosRotate              | Continuous rotation of fixture's beam shaper.                                                                                                                                                                                                                                                             |
+| BeamShaper                       | Activates device's beam shaper.                                                                                                                                                                                                                                                    |
+| BeamShaperMacro                  | Predefined presets for device's beam shaper positions.                                                                                                                                                                                                                                                   |
+| BeamShaperPos                    | Indexing of device's beam shaper.                                                                                                                                                                                                                                                                        |
 | Zoom                             | Controls the spread of the device's beam/spot.                                                                                                                                                                                                                                                           |
 | ZoomMode                         | Changes modes of the device´s zoom.                                                                                                                                                                                                                                                                      |
 | ZoomModeSpot                     | Selects spot mode of zoom.                                                                                                                                                                                                                                                                                |
@@ -2922,15 +2921,15 @@ Type Attribute. At any time user defined attributes can be introduced as well.
 | PositionMSpeed                   | Movement speed of the device's pan/tilt.                                                                                                                                                                                                                                                                 |
 | ColorMixMSpeed                   | Movement speed of the device's ColorMix presets.                                                                                                                                                                                                                                                         |
 | ColorWheelSelectMSpeed           | Movement speed of the device's color wheel.                                                                                                                                                                                                                                                              |
-| GoboWheel(n)MSpeed               | Movement speed of the fixture's gobo wheel (n).                                                                                                                                                                                                                                                           |
+| GoboWheel(n)MSpeed               | Movement speed of the device's gobo wheel (n).                                                                                                                                                                                                                                                           |
 | IrisMSpeed                       | Movement speed of the device's iris.                                                                                                                                                                                                                                                                     |
 | Prism(n)MSpeed                   | Movement speed of the device's prism wheel (n).                                                                                                                                                                                                                                                          |
 | FocusMSpeed                      | Movement speed of the device's focus.                                                                                                                                                                                                                                                                    |
-| Frost(n)MSpeed                   | Movement speed of the fixture's frost (n).                                                                                                                                                                                                                                                                |
+| Frost(n)MSpeed                   | Movement speed of the device's frost (n).                                                                                                                                                                                                                                                                |
 | ZoomMSpeed                       | Movement speed of the device's zoom.                                                                                                                                                                                                                                                                     |
 | FrameMSpeed                      | Movement speed of the device's shapers.                                                                                                                                                                                                                                                                  |
 | GlobalMSpeed                     | General speed of device's features.                                                                                                                                                                                                                                                                      |
-| ReflectorAdjust                  | Adjusts the fixture's reflector to change the light output distribution.                                                                                                                                                                                                                                                                    |
+| ReflectorAdjust                  | Adjusts the device's reflector to change the light output distribution.                                                                                                                                                                                                                                                                    |
 | FixtureGlobalReset               | Generally resets the entire device.                                                                                                                                                                                                                                                                      |
 | DimmerReset                      | Resets the device's dimmer.                                                                                                                                                                                                                                                                              |
 | ShutterReset                     | Resets the device's shutter.                                                                                                                                                                                                                                                                             |
@@ -2939,7 +2938,7 @@ Type Attribute. At any time user defined attributes can be introduced as well.
 | ColorWheelReset                  | Resets the device's color wheel.                                                                                                                                                                                                                                                                         |
 | FocusReset                       | Resets the device's focus.                                                                                                                                                                                                                                                                               |
 | FrameReset                       | Resets the device's shapers.                                                                                                                                                                                                                                                                             |
-| GoboWheelReset                   | Resets the fixture's gobo wheel.                                                                                                                                                                                                                                                                          |
+| GoboWheelReset                   | Resets the device's gobo wheel.                                                                                                                                                                                                                                                                          |
 | IntensityReset                   | Resets the device's intensity.                                                                                                                                                                                                                                                                           |
 | IrisReset                        | Resets the device's iris.                                                                                                                                                                                                                                                                                |
 | PositionReset                    | Resets the device's pan/tilt.                                                                                                                                                                                                                                                                            |
@@ -2949,10 +2948,10 @@ Type Attribute. At any time user defined attributes can be introduced as well.
 | CTBReset                         | Resets the device's CTB.                                                                                                                                                                                                                                                                                 |
 | CTOReset                         | Resets the device's CTO.                                                                                                                                                                                                                                                                                 |
 | CTCReset                         | Resets the device's CTC.                                                                                                                                                                                                                                                                                 |
-| AnimationSystemReset             | Resets the fixture's animation system features.                                                                                                                                                                                                                                                           |
+| AnimationSystemReset             | Resets the device's animation system features.                                                                                                                                                                                                                                                           |
 | FixtureCalibrationReset          | Resets the device's calibration.                                                                                                                                                                                                                                                                         |
 | Function                         | Generally controls features of the device.                                                                                                                                                                                                                                                               |
-| LampControl                      | Controls the fixture's lamp on/lamp off feature.                                                                                                                                                                                                                                                          |
+| LampControl                      | Controls the device's lamp on/lamp off feature.                                                                                                                                                                                                                                                          |
 | DisplayIntensity                 | Adjusts intensity of display                                                                                                                                                                                                                                                                              |
 | DMXInput                         | Selects DMX Input                                                                                                                                                                                                                                                                                         |
 | NoFeature                        | Ranges without a functionality.                                                                                                                                                                                                                                                                           |
@@ -3429,8 +3428,8 @@ not taken into account.
       Pretty="G(n)"
       ActivationGroup="Gobo(n)"
       Feature="Gobo.Gobo"
-      Definition="The fixture’s gobo wheel (n). This is the main attribute of gobo wheel’s (n) wheel control. Selects gobos in gobo wheel (n). A different channel function sets the angle of the indexed position in the selected gobo or the angular speed of its continuous rotation."
-      Explanation="Use this attribute to select gobo in a gobo wheel for fixtures that provide gobo selection on one channel and gobo rotation/indexing on another channel(s). The actual gobo selection way - continuous or steps (when continuous, you can freely index the gobo wheel) is defined via physical properties of channel sets of this attribute. If there is more than one gobo wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled."
+      Definition="The device’s gobo wheel (n). This is the main attribute of gobo wheel’s (n) wheel control. Selects gobos in gobo wheel (n). A different channel function sets the angle of the indexed position in the selected gobo or the angular speed of its continuous rotation."
+      Explanation="Use this attribute to select gobo in a gobo wheel for devices that provide gobo selection on one channel and gobo rotation/indexing on another channel(s). The actual gobo selection way - continuous or steps (when continuous, you can freely index the gobo wheel) is defined via physical properties of channel sets of this attribute. If there is more than one gobo wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled."
       Label="Gobo"
       UseEmitter="False"
       UseFilter="False"
@@ -3501,7 +3500,7 @@ not taken into account.
       ActivationGroup="Gobo(n)"
       Feature="Gobo.Gobo"
       Definition="Selects gobos which run effects in gobo wheel (n)."
-      Explanation="Use this attribute for manufacturer defined fixture specific effects on a gobo wheel. If there is more than one gobo wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled. When using this Gobo(n)SelectEffects as a Channel Function attribute, make sure that the attribute for the Logical Channel is set to Gobo(n). In case that Gobo(n) already exists in the same geometry, you can use the Gobo(n)SelectEffects as the Logical Channel attribute."
+      Explanation="Use this attribute for manufacturer defined device specific effects on a gobo wheel. If there is more than one gobo wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled. When using this Gobo(n)SelectEffects as a Channel Function attribute, make sure that the attribute for the Logical Channel is set to Gobo(n). In case that Gobo(n) already exists in the same geometry, you can use the Gobo(n)SelectEffects as the Logical Channel attribute."
       Label="Gobo Select Effects"
       UseEmitter="False"
       UseFilter="False"
@@ -3701,7 +3700,7 @@ not taken into account.
       Pretty="Anim(n)"
       Feature="Gobo.Gobo"
       Definition="This is the main attribute of the animation wheel's (n) wheel control. Selects slots in the animation wheel. A different channel function sets the angle of the indexed position in the selected slot or the angular speed of its continuous rotation. Is used for animation effects with multiple slots. If there is more than one animation wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled."
-      Explanation="Use this attribute to select one of the possible animators on an animation wheel for fixtures that provide animation selection on one channel and animation rotation/indexing on another channel(s). The actual animator selection way - continuous or steps (when continuous, you can freely index the animation wheel) is defined via physical properties of channel sets of this attribute. If there is more than one animation wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled."
+      Explanation="Use this attribute to select one of the possible animators on an animation wheel for devices that provide animation selection on one channel and animation rotation/indexing on another channel(s). The actual animator selection way - continuous or steps (when continuous, you can freely index the animation wheel) is defined via physical properties of channel sets of this attribute. If there is more than one animation wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled."
       Label="Animation Wheel"
       UseEmitter="False"
       UseFilter="False"
@@ -3743,7 +3742,7 @@ not taken into account.
       Feature="Gobo.Gobo"
       Pretty="Anim FX"
       Definition="Selects predefined effects in animation wheel (n)."
-      Explanation="This attribute allows for selecting a fixture's predefined macro functions for the AnimationWheel(n). When using this AnimationWheel(n)Macro as a Channel Function attribute, make sure that the attribute for the Logical Channel is set to AnimationWheel(n). In case that AnimationWheel(n) already exists in the same geometry, you can use the AnimationWheel(n)Macro as the Logical Channel attribute."
+      Explanation="This attribute allows for selecting a device's predefined macro functions for the AnimationWheel(n). When using this AnimationWheel(n)Macro as a Channel Function attribute, make sure that the attribute for the Logical Channel is set to AnimationWheel(n). In case that AnimationWheel(n) already exists in the same geometry, you can use the AnimationWheel(n)Macro as the Logical Channel attribute."
       Label="Animation Wheel Macro"
       UseEmitter="False"
       UseFilter="False"
@@ -3760,7 +3759,7 @@ not taken into account.
       PhysicalUnit="Frequency"
       Pretty="Anim Random"
       Definition="Controls frequency of animation wheel (n) random slot selection."
-      Explanation="Use this attribute to describe random effects of the Animation wheel prepared by the manufacturer of the fixture. When using this AnimationWheel(n)Random as a Channel Function attribute, make sure that the attribute for the Logical Channel is set to AnimationWheel(n). In case that AnimationWheel(n) already exists in the same geometry, you can use the AnimationWheel(n)Random as the Logical Channel attribute."
+      Explanation="Use this attribute to describe random effects of the Animation wheel prepared by the manufacturer of the device. When using this AnimationWheel(n)Random as a Channel Function attribute, make sure that the attribute for the Logical Channel is set to AnimationWheel(n). In case that AnimationWheel(n) already exists in the same geometry, you can use the AnimationWheel(n)Random as the Logical Channel attribute."
       Label="Animation Wheel Random"
       UseEmitter="False"
       UseFilter="False"
@@ -3781,7 +3780,7 @@ not taken into account.
       Feature="Gobo.Gobo"
       Pretty="Anim Select FX"
       Definition="Selects slots which run effects in animation wheel (n)."
-      Explanation="Use this attribute to describe some effects of the AnimationWheel(n) prepared by the manufacturer of the fixture. When using this AnimationWheel(n)SelectEffects as a Channel Function attribute, make sure that the attribute for the Logical Channel is set to AnimationWheel(n). In case that AnimationWheel(n) already exists in the same geometry, you can use the AnimationWheel(n)SelectEffects as the Logical Channel attribute."
+      Explanation="Use this attribute to describe some effects of the AnimationWheel(n) prepared by the manufacturer of the device. When using this AnimationWheel(n)SelectEffects as a Channel Function attribute, make sure that the attribute for the Logical Channel is set to AnimationWheel(n). In case that AnimationWheel(n) already exists in the same geometry, you can use the AnimationWheel(n)SelectEffects as the Logical Channel attribute."
       Label="Animation Wheel Select Effects"
       UseEmitter="False"
       UseFilter="False"
@@ -3916,8 +3915,8 @@ not taken into account.
       Feature="Gobo.Gobo"
       PhysicalUnit="Percent"
       Pretty="Anim System"
-      Definition="This is the main attribute of the animation system insertion control. Controls the insertion of the fixture's animation system in the light output. Is used for animation effects where a disk is inserted into the light output."
-      Explanation="Use this attribute to select or engage an animation wheel for fixtures that provide animation selection on one channel and animation rotation/indexing on another channel(s). The actual animator selection way - continuous or steps (when continuous, you can freely index the animation wheel) is defined via physical properties of channel sets of this attribute. If there is more than one animation wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled."
+      Definition="This is the main attribute of the animation system insertion control. Controls the insertion of the device's animation system in the light output. Is used for animation effects where a disk is inserted into the light output."
+      Explanation="Use this attribute to select or engage an animation wheel for devices that provide animation selection on one channel and animation rotation/indexing on another channel(s). The actual animator selection way - continuous or steps (when continuous, you can freely index the animation wheel) is defined via physical properties of channel sets of this attribute. If there is more than one animation wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled."
       Label="Animation System"
       UseEmitter="False"
       UseFilter="False"
@@ -4120,7 +4119,7 @@ not taken into account.
       PhysicalUnit="None"
       Pretty="Anim System Macro"
       Definition="Selects predefined effects in animation system (n)."
-      Explanation="This attribute allows for selecting a fixture's predefined macro functions for the AnimationSystem(n)"
+      Explanation="This attribute allows for selecting a device's predefined macro functions for the AnimationSystem(n)"
       Label="Animation System Macro"
       UseEmitter="False"
       UseFilter="False"
@@ -5924,7 +5923,7 @@ not taken into account.
       Name="Frost(n)"
       Pretty="Frost(n)"
       Feature="Beam.Beam"
-      Definition="The ability to soften the fixture's spot light with a frosted lens."
+      Definition="The ability to soften the device's spot light with a frosted lens."
       Explanation="For devices that allow to control insertion of frost lens or flag into the beam, to soften it, use this attribute to describe this function."
       Label="Frost"
       UseEmitter="False"
@@ -6205,7 +6204,7 @@ not taken into account.
       Pretty="Beam Shaper"
       ActivationGroup="BeamShaper"
       Feature="Beam.Beam"
-      Definition="Activates fixture's beam shaper."
+      Definition="Activates device's beam shaper."
       Explanation="Use this attribute to describe beam shaper function of the device."
       Label="Beam Shaper"
       UseEmitter="False"
@@ -6232,7 +6231,7 @@ not taken into account.
       Pretty="Beam Shaper Macro"
       ActivationGroup="BeamShaper"
       Feature="Beam.Beam"
-      Definition="Predefined presets for fixture's beam shaper positions."
+      Definition="Predefined presets for device's beam shaper positions."
       Explanation="Use this attribute to describe predefined macros of the beam shaper function of the device."
       Label="Beam Shaper Macro"
       UseEmitter="False"
@@ -6248,7 +6247,7 @@ not taken into account.
       ActivationGroup="BeamShaper"
       Feature="Beam.Beam"
       PhysicalUnit="Angle"
-      Definition="Indexing of fixture's beam shaper."
+      Definition="Indexing of device's beam shaper."
       Explanation="Use this attribute to describe indexing of the beam shaper function of the device."
       Label="Beam Shaper Pos"
       UseEmitter="False"
@@ -6264,7 +6263,7 @@ not taken into account.
       ActivationGroup="BeamShaper"
       Feature="Beam.Beam"
       PhysicalUnit="AngularSpeed"
-      Definition="Continuous rotation of fixture's beam shaper."
+      Definition="Continuous rotation of device's beam shaper."
       Explanation="Use this attribute to describe spinning/rotation of the beam shaper function of the device."
       Label="Beam Shaper Pos Rotate"
       UseEmitter="False"
@@ -6749,7 +6748,7 @@ not taken into account.
       Pretty="FollowSpot Mode"
       Feature="Control.Control"
       Definition="Selects follow spot control mode."
-      Explanation="For fixtures that allow remote enabling/disabling various types of follow spot related features, use this attribute to describe the behavior. "
+      Explanation="For devices that allow remote enabling/disabling various types of follow spot related features, use this attribute to describe the behavior. "
       Label="Follow Spot Mode"
       UseEmitter="False"
       UseFilter="False"
@@ -6832,7 +6831,7 @@ not taken into account.
       Name="GoboWheel(n)MSpeed"
       Pretty="Gobo Wheel(n) MSpeed"
       Feature="Control.Control"
-      Definition="Movement speed of the fixture's gobo wheel (n)."
+      Definition="Movement speed of the device's gobo wheel (n)."
       Explanation="Use this attribute to set a speed of movement of color wheel(s). If there is more than one gobo wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled."
       Label="Gobo Wheel Speed"
       UseEmitter="False"
@@ -6888,7 +6887,7 @@ not taken into account.
       Name="Frost(n)MSpeed"
       Pretty="Frost(n) MSpeed"
       Feature="Control.Control"
-      Definition="Movement speed of the fixture's frost (n)."
+      Definition="Movement speed of the device's frost (n)."
       Explanation="Use this attribute to set a speed of movement of frost. If there is more than one frost the wild-card (n) will be incremented and the number then indicates which frost will be controlled."
       Label="Frost Speed"
       UseEmitter="False"
@@ -6944,7 +6943,7 @@ not taken into account.
       Name="ReflectorAdjust"
       Pretty="Reflector Adj"
       Feature="Control.Control"
-      Definition="Adjusts the fixture's reflector to change the light output distribution."
+      Definition="Adjusts the device's reflector to change the light output distribution."
       Explanation="Adjustment of the reflector of the device (for example setting it to a hot-spot output or a flat-field output) is described with this attribute."
       Label="Reflector Adjust"
       UseEmitter="False"
@@ -7070,8 +7069,8 @@ not taken into account.
       Name="GoboWheelReset"
       Pretty="G Reset"
       Feature="Control.Control"
-      Definition="Resets the fixture's gobo wheel."
-      Explanation="This attribute is describing a function that allows the operator to trigger an internal reset of the fixture's gobo wheels."
+      Definition="Resets the device's gobo wheel."
+      Explanation="This attribute is describing a function that allows the operator to trigger an internal reset of the device's gobo wheels."
       Label="Gobo Wheel Reset"
       UseEmitter="False"
       UseFilter="False"
@@ -7210,8 +7209,8 @@ not taken into account.
       Name="AnimationSystemReset"
       Pretty="Anim Sytem Reset"
       Feature="Control.Control"
-      Definition="Resets the fixture's animation system features."
-      Explanation="This attribute is describing a function that allows the operator to trigger an internal reset of the fixture's animation wheels or elements."
+      Definition="Resets the device's animation system features."
+      Explanation="This attribute is describing a function that allows the operator to trigger an internal reset of the device's animation wheels or elements."
       Label="Animation System Reset"
       UseEmitter="False"
       UseFilter="False"
@@ -7252,8 +7251,8 @@ not taken into account.
       Name="LampControl"
       Pretty="Lamp Ctrl"
       Feature="Control.Control"
-      Definition="Controls the fixture's lamp on/lamp off feature."
-      Explanation="Use this attribute to describe functionality that allows to strike and douse the lamp of the fixture."
+      Definition="Controls the device's lamp on/lamp off feature."
+      Explanation="Use this attribute to describe functionality that allows to strike and douse the lamp of the device."
       Label="Lamp Control"
       UseEmitter="False"
       UseFilter="False"
@@ -7918,7 +7917,7 @@ opaque (2), and Pure White (RGB 255,255,255) is transparent (letter A).
 
 Colored gobos (3) shall use an RGB approximation. The RGB approximation
 shall be calculated on the basis of Pure White being the CCT of the
-fixture light source and the ICC color profile embedded within the PNG.
+device light source and the ICC color profile embedded within the PNG.
 (See ISO 15076-1:2010) The default shall be sRGB.
 
 ## Annex F (normative) SubPhysicalUnit precisions
@@ -8054,7 +8053,7 @@ point of view.
 
 # Annex I. Name, ShortName, LongName (informative)
 
-The [Name, ShortName, and LongName attributes](#table-3-fixture-type-node-attributes)
+The [Name, ShortName, and LongName attributes](#table-3-device-type-node-attributes)
 identify a device type and provide names for different uses.
 
 The **Name** attribute is the basis for the GDTF file name. It uses the [Name
