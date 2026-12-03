@@ -1784,8 +1784,8 @@ currently defined XML attributes of a pin patch are specified in [table
 
 | XML Attribute Name  | Value Type                               | Description                                                                                            |
 |----|----|----|
-| FromWiringObject | [Node](#user-content-attrtype-node )     | Link to the source wiring object. When `PinPatch` is a child of `ConductorBundle`, this attribute is required and the link is resolved relative to the enclosing `Cable`. When `PinPatch` is a child of `WiringObject`, omit this attribute. The parent is the source wiring object. |
-| ToWiringObject   | [Node](#user-content-attrtype-node )     | Link to the destination wiring object. When `PinPatch` is a child of `ConductorBundle`, this attribute is required and the link is resolved relative to the enclosing `Cable`. |
+| FromWiringObject | [Node](#user-content-attrtype-node )     | Link to the source wiring object. When `PinPatch` is a child of `Conductors`, this attribute is required and the link is resolved relative to the enclosing `Cable`. When `PinPatch` is a child of `WiringObject`, omit this attribute. The parent is the source wiring object. |
+| ToWiringObject   | [Node](#user-content-attrtype-node )     | Link to the destination wiring object. When `PinPatch` is a child of `Conductors`, this attribute is required and the link is resolved relative to the enclosing `Cable`. |
 | FromPin          | [Int](#user-content-attrtype-int )       | Pin number on the source wiring object. |
 | ToPin            | [Int](#user-content-attrtype-int )       | Pin number on the destination wiring object. |
 
@@ -1824,34 +1824,34 @@ The currently defined XML attributes of the cable geometry are specified in
 
 The cable geometry has the same children types as the geometry collect (see
 [table 34](#user-content-table-34 )). In addition, the cable has one or more
-`ConductorBundle` children that describe the bundled conductors or signal paths
+`Conductors` children that describe the bundled conductors or signal paths
 carried by the cable.
 
-### Node Definition: ConductorBundle
+### Node Definition: Conductors
 
 This node defines one internal conductor bundle of a cable assembly.
-The defined ConductorBundle node attributes are specified in
-[table xx](#table-conductor-bundle-attributes ).
+The defined Conductors node attributes are specified in
+[table xx](#table-conductor-attributes ).
 
-Node name: `ConductorBundle`
+Node name: `Conductors`
 
-<div id="table-conductor-bundle-attributes">
+<div id="table-conductor-attributes">
 
-#### Table XX. *ConductorBundle Attributes*
+#### Table XX. *Conductors Attributes*
 
 | XML Attribute Name | Value Type                               | Description                                                                 |
 |----|----|----|
 | Name               | [Name](#user-content-attrtype-name )     | Unique name of the conductor bundle within the cable geometry.              |
-| SignalType           | [String](#user-content-attrtype-string ) | The SignalType of the ConductorBundle. Predefined values are "Power", "DMX512", "Protocol", "AES", "AnalogVideo", "AnalogAudio", same as WiringObject SignalType. |
+| SignalType           | [String](#user-content-attrtype-string ) | The SignalType of the Conductors. Predefined values are "Power", "DMX512", "Protocol", "AES", "AnalogVideo", "AnalogAudio", same as WiringObject SignalType. |
 | CrossSection       | [Float](#user-content-attrtype-float )   | Conductor cross-section where applicable. Unit: mm². Default value: 0.      |
-| ConductorAmount    | [Int](#user-content-attrtype-int )       | Amount of conductors. Default value: 0.                                 |
+| WireCount    | [Int](#user-content-attrtype-int )       | Amount of conductors. Default value: 0.                                 |
 | Impedance          | [Float](#user-content-attrtype-float )   | Optional impedance where applicable. Unit: Ohm.|
 | VoltageRating      | [Float](#user-content-attrtype-float )   | Optional voltage rating. Unit: volt.              |
 | CurrentRating      | [Float](#user-content-attrtype-float )   | Optional current rating. Unit: ampere.         |
 
 </div>
 
-The ConductorBundle node has Pin Patch (XML node `<PinPatch>`) children.
+The Conductors node has Pin Patch (XML node `<PinPatch>`) children.
 
 ### Geometry Type Inventory
 
