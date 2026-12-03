@@ -830,8 +830,15 @@ Table xx - Cable Node attributes:
 | uuid               | [UUID](#user-content-attrtype-uuid)  | Unique identifier of the cable.                                      |
 | name               | [String](#user-content-attrtype-string)  | Cable name.                                                      |
 | length             | [Float](#user-content-attrtype-float)| Cable length. Unit: meter. Default value: 0                          |
-| GDTFSpec           | [FileName](#user-content-attrtype-filename) | Optional. The name of the GDTF or `gdtt` file containing a reusable cable catalog. |
-| GDTFMode           | [String](#user-content-attrtype-string) | Optional. The name of the cable object definition inside the GDTF file referenced by `GDTFSpec`. This has to match the name of a Mode in the GDTF file. Mandatory when `GDTFSpec` as been defined. |
+
+The child list (Table 26) contains a list of one of the following nodes:
+
+##### Table xx — *Cable Node Childs*
+
+| Child Node                              | Allowed Count | Value Type                                   | Description                                                                                                                                   |
+| --------------------------------------- | ------------- | -------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| GDTFSpec                                | 0 or 1        | [FileName](#user-content-attrtype-filename) | The name of the file containing the GDTF information for this Cable, conforming to the DIN SPEC 15800. |
+| GDTFMode                                | 0 or 1        | [String](#user-content-attrtype-string)     | The name of the used Cable. This has to match the name of a Mode in the GDTF file. Mandatory when `GDTFSpec` as been defined.                                                      |
 
 ## Other Node Definition
 
