@@ -731,7 +731,7 @@ The currently defined XML attributes of the filter are specified in
 | XML Attribute Name | Value Type                                | Description                                                                                                                                                                                                                                                                   |
 |----|----|----|
 | Name               | [Name](#user-content-attrtype-name )         | Unique Name of the filter.                                                                                                                                                                                                                                                    |
-| Color              | [ColorCIE](#user-content-attrtype-colorcie ) | Approximate absolute color point when this filter is the only item fully inserted into the beam and the fixture is at maximum intensity. For Y give relative value compared to overall output defined in property Luminous Flux of related Beam Geometry (transmissive case). |
+| Color              | [ColorCIE](#user-content-attrtype-colorcie ) | Approximate absolute color point when this filter is the only item fully inserted into the beam and the device is at maximum intensity. For Y give relative value compared to overall output defined in property Luminous Flux of related Beam Geometry (transmissive case). |
 
 
 </div>
@@ -772,7 +772,7 @@ Additional definition for subtractive color mixing: The flag is removed
 with physical value 0 and it does not affect the beam. Physical value
 100 is maximally inserted and affects the beam.
 
-Note 1: Some fixtures may vary in color response. These fixtures define
+Note 1: Some devices may vary in color response. These devices define
 multiple measurement points and corresponding interpolations.
 
 As children the Measurement Collect has an optional list of a
@@ -1179,7 +1179,7 @@ the selection of the 3D representation.
 ### Primitive Types
 
 Commonly used generic geometrical shapes and typical models of parts of
-lighting fixtures are defined and provided as part of the GDTF Spec in the
+devices are defined and provided as part of the GDTF Spec in the
 attribute PrimitiveType in [table 32](#user-content-table-32). Applications
 implementing the GDTF Spec can take and use these models. The Pigtail is
 defining the place where connector (typically Wiring Objects) are placed.
@@ -1504,7 +1504,7 @@ The beam has the same children types as the geometry collect (see
 [table 34](#user-content-table-34 )).
 
 
-Use the Geometry Type "Beam" to describe the position of the fixture's
+Use the Geometry Type "Beam" to describe the position of the device's
 light output (usually the position of the lens) and not the position of
 the light source inside the device. The origin of the Geometry Type
 "Beam" is the origin of the rendered beam. The origin of the Geometry
@@ -2237,8 +2237,8 @@ currently defined XML attributes of channel function are specified in
 | Min                | [Float](#user-content-attrtype-float )       | Minimum Physical Value that will be used for the DMX Profile. Default: Value from PhysicalFrom                                                                |
 | Max                | [Float](#user-content-attrtype-float )       | Maximum Physical Value that will be used for the DMX Profile. Default: Value from PhysicalTo                                                                  |
 | CustomName         | [String](#user-content-attrtype-string )     | Custom Name that can he used do adress this channel function with other command based protocols like OSC. Default: Node Name of the Channel function Example: Head_Dimmer.Dimmer.Dimmer   |
-| PhotometricFrom         | [Resource](#user-content-attrtype-resource )         | Optional. IES or LDT file name without extension containing the spectral data for the start for the Active Channel Function for all Beams of the fixture. |
-| PhotometricTo         | [Resource](#user-content-attrtype-resource )         | Optional. IES or LDT file name without extension containing the spectral data for the end for the Active Channel Function for all Beams of the fixture. |
+| PhotometricFrom         | [Resource](#user-content-attrtype-resource )         | Optional. IES or LDT file name without extension containing the spectral data for the start for the Active Channel Function for all Beams of the device. |
+| PhotometricTo         | [Resource](#user-content-attrtype-resource )         | Optional. IES or LDT file name without extension containing the spectral data for the end for the Active Channel Function for all Beams of the device. |
 
 
 
