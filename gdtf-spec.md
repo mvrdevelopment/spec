@@ -1009,8 +1009,8 @@ are specified in [table 28](#user-content-table-28 ).
 | [OperatingTemperature](#user-content-operatingtemperature ) | 0 or 1 | Temperature range in which the device can be operated. |
 | [Weight](#user-content-weight )                             | 0 or 1 | Weight of the device including all accessories.        |
 | [LegHeight](#user-content-legheight )                       | 0 or 1 | Height of the legs.                                    |
-| [Ratings](#user-content-ratings )                         | 0 or 1 | Various ratings of the device.                               |
-| [Distances](#user-content-distances )   | 0 or 1 | Distances from other objects or devices.             |
+| [Rating](#user-content-rating )                         | 0 or 1 | Various ratings of the device.                               |
+| [Distance](#user-content-distance )   | 0 or 1 | Distances from other objects or devices.             |
 
 </div>
 
@@ -1072,15 +1072,15 @@ currently defined XML attributes of the LegHeight are specified in
 
 The LegHeight currently does not have any children.
 
-#### Ratings
+#### Rating
 
-This section defines Ratings of the device (XML node `<Ratings>`). The
-currently defined XML attributes of the Ratings are specified in [table
+This section defines Ratings of the device (XML node `<Rating>`). The
+currently defined XML attributes of the Rating are specified in [table
 xx](#user-content-table-xx ).
 
 <div id="table-xx">
 
-#### Table xx. *Ratings Attributes*
+#### Table xx. *Rating Attributes*
 
 | XML Attribute Name | Value Type                          | Description                                                            |
 |----|----|----|
@@ -1091,15 +1091,15 @@ xx](#user-content-table-xx ).
 
 The Ratings currently does not have any children.
 
-#### Distances
+#### Distance
 
-This section defines information about required distances from the device (XML node
-`<Distances>`). The currently defined XML attributes of the Distances are
+This section defines information about required distance from the device (XML node
+`<Distances>`). The currently defined XML attributes of the Distance are
 specified in [table xx](#user-content-table-xx ).
 
 <div id="table-xx">
 
-#### Table xx. *Distances Attributes*
+#### Table xx. *Distance Attributes*
 
 | XML Attribute Name | Value Type                          | Description                                                            |
 |----|----|----|
