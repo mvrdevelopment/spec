@@ -477,8 +477,8 @@ in [table 9](#user-content-table-9 ).
 | UseFilter          | [Enum](#user-content-attrtype-enum )         | Indication whether this attribute typically utilizes [Filters](#user-content-filter-collect ). The currently defined values are: "True", "False". Default: "False". |
 | UseWheel           | [Enum](#user-content-attrtype-enum )         | Indication whether this attribute typically utilizes [Wheels](#user-content-wheel-collect ). The currently defined values are: "True", "False". Default: "False". |
 | UseWheelSlot       | [Enum](#user-content-attrtype-enum )         | Indication whether this attribute typically utilizes [WheelSlots](#user-content-wheel-slot ). The currently defined values are: "True", "False". Default: "False". |
-| UseGamut           | [Enum](#user-content-attrtype-enum )         | Indication whether this attribute typically utilizes [Gamuts](#user-content-gamuts ). The currently defined values are: "True", "False". Default: "False" |
-| UseColorSpace      | [Enum](#user-content-attrtype-enum )         | Indication whether this attribute typically utilizes [ColorSpaces](#user-content-color-space ). The currently defined values are: "True", "False". Default: "False". |
+| UseGamut           | [Enum](#user-content-attrtype-enum )         | Indication whether this attribute typically utilizes [Gamuts](#user-content-gamut-collect ). The currently defined values are: "True", "False". Default: "False" |
+| UseColorSpace      | [Enum](#user-content-attrtype-enum )         | Indication whether this attribute typically utilizes [ColorSpaces](#user-content-color-space-collect ). The currently defined values are: "True", "False". Default: "False". |
 | UseThumbnailExchange | [Enum](#user-content-attrtype-enum )       | Indication whether this attribute typically utilizes the exchange of media content thumbnails [WheelSlots](#user-content-wheel-slot ). The currently defined values are: "True", "False". Default: "False". |
 </div>
 
@@ -664,8 +664,8 @@ in [table 15](#user-content-table-15 ).
 |----|----|----|
 | [Emitters](#user-content-emitter-collect )       | No        | Describes device emitters                                                           |
 | [Filters](#user-content-filter-collect )         | No        | Describes device filters                                                            |
-| [ColorSpaces](#user-content-color-spaces )   | No        | Describes device color spaces                                                        |
-| [Gamuts](#user-content-gamuts )   | No        | Describes device gamuts                                                        |
+| [ColorSpaces](#user-content-color-space-collect )   | No        | Describes device color spaces                                                        |
+| [Gamuts](#user-content-gamut-collect )   | No        | Describes device gamuts                                                        |
 | [DMXProfiles](#user-content-dmx-profile-collect) | No        | Describes nonlinear correlation between DMX input and physical output of a channel. |
 | [CRIs](#user-content-color-rendering-index-collect)               | No        | Describes color rendering with IES TM-30-15 (99 color samples).                     |
 | [Properties](#user-content-properties-collect )   | No        | Describes physical properties of the device.                                        |
