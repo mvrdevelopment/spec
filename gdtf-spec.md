@@ -321,14 +321,10 @@ sections is mandatory as specified in [table 4](#user-content-table-4 ).
 
 ### General
 
-This section defines the attribute definitions for the Device Type
-Attributes.
+This section defines the attribute definitions. Each attribute represents a single physical function of a device that can be controlled via DMX. The standardized GDTF attribute set ensures that equivalent functions are represented consistently by a single attribute rather than by multiple manufacturer-specific names.
 
-Note 1: More information on the definitions of attributes can be found in Annex
-A "Attribute Definitions"". 
-
-Note 2: All currently defined Device Type Attributes can be found in Annex B
-"Attribute Listing".
+Note 1: All currently defined Device Type Attributes can be found in [Annex A
+"Attribute Listing"](#user-content-annex-a-normative-attribute-definitions).
 
 Note 3: All currently defined activation groups can be found in Annex B
 "Attribute Listing". 
@@ -463,16 +459,16 @@ in [table 9](#user-content-table-9 ).
 
 | XML Attribute Name | Value Type | Description |
 |----|----|----|
-| Name               | [Name](#user-content-attrtype-name )         | The unique name of the attribute.                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Label              | [String](#user-content-attrtype-string )     | Name of the attribute for the user.                                                                                                                                                                                                                                                                                                                                          |
-| Pretty             | [String](#user-content-attrtype-string )     | The short name of the attribute .                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ActivationGroup    | [Node](#user-content-attrtype-node )         | Optional link to the activation group. The starting point is the [activation groups](#user-content-activation-groups ) node.                                                                                                                                                                                                                                                                                                            |
-| Feature            | [Node](#user-content-attrtype-node )         | Link to the corresponding feature. The starting point is the [feature groups](#user-content-feature-groups ) node.                                                                                                                                                                                                                                                                                                                      |
-| MainAttribute      | [Node](#user-content-attrtype-node )         | Optional link to the main attribute. The starting point is the [attribute](#user-content-attribute ) node.                                                                                                                                                                                                                                                                                                                              |
+| Name               | [Name](#user-content-attrtype-name )         | The unique name of the attribute. |
+| Label              | [String](#user-content-attrtype-string )     | Name of the attribute for the user. |
+| Pretty             | [String](#user-content-attrtype-string )     | The short name of the attribute. |
+| ActivationGroup    | [Node](#user-content-attrtype-node )         | Optional link to the activation group. The starting point is the [activation groups](#user-content-activation-groups ) node. |
+| Feature            | [Node](#user-content-attrtype-node )         | Link to the corresponding feature. The starting point is the [feature groups](#user-content-feature-groups ) node. |
+| MainAttribute      | [Node](#user-content-attrtype-node )         | Optional link to the main attribute. The starting point is the [attribute](#user-content-attribute ) node. |
 | PhysicalUnit       | [Enum](#user-content-attrtype-enum )         | The currently defined unit values are: “None”, “Percent”, “Length” (m), “Mass” (kg), “Time” (s), “Temperature” (K), “LuminousIntensity”(cd), “Angle” (degree), “Force” (N), “Frequency” (Hz), “Current” (A), “Voltage” (V), “Power” (W), “Energy” (J), “Area” (m2), “Volume” (m3), “Speed” (m/s), “Acceleration” (m/s2), “AngularSpeed” (degree/s), “AngularAccc” (degree/s2), “WaveLength” (nm), “ColorComponent”. Default: “None”. |
-| Color              | [ColorCIE](#user-content-attrtype-colorcie ) | Optional. Defines the color for the attribute.                                                                                                                                                                                                                                                                                                                                                                                       |
-| Definition         | [String](#user-content-attrtype-string )     | Optional. Description of what the attribute defines.                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Explanation        | [String](#user-content-attrtype-string )     | Optional. Longer form explanation of what the attribute defines with focus on the user.                                                                                                                                                                                                                                                                                                                                          |
+| Color              | [ColorCIE](#user-content-attrtype-colorcie ) | Optional. Defines the color for the attribute. |
+| Definition         | [String](#user-content-attrtype-string )     | Optional. Description of what the attribute defines.  |
+| Explanation        | [String](#user-content-attrtype-string )     | Optional. Longer form explanation of what the attribute defines with focus on the user.  |
 | UseEmitter         | [Enum](#user-content-attrtype-enum )         | Indication whether this attribute typically utilizes [Emitters](#user-content-emitter-collect ). The currently defined values are: "True", "False". Default: "False". |
 | UseFilter          | [Enum](#user-content-attrtype-enum )         | Indication whether this attribute typically utilizes [Filters](#user-content-filter-collect ). The currently defined values are: "True", "False". Default: "False". |
 | UseWheel           | [Enum](#user-content-attrtype-enum )         | Indication whether this attribute typically utilizes [Wheels](#user-content-wheel-collect ). The currently defined values are: "True", "False". Default: "False". |
@@ -482,28 +478,29 @@ in [table 9](#user-content-table-9 ).
 | UseThumbnailExchange | [Enum](#user-content-attrtype-enum )       | Indication whether this attribute typically utilizes the exchange of media content thumbnails [WheelSlots](#user-content-wheel-slot ). The currently defined values are: "True", "False". Default: "False". |
 </div>
 
-As children the attribute node has a list of a [subphysical units](#user-content-subphysical-unit ).
+As children the attribute node can have a list of a [Visualization Attribute](#user-content-visualization-attribute ).
 
-##### Subphysical Unit
+##### Visualisation Attribute
 
-This section defines the Attribute Subphysical Unit (XML node `<SubPhysicalUnit>`).
-The currently defined XML attributes of the subphysical unit are specified in [table 10](#user-content-table-10 ).
+A VisualizationAttribute(XML node `<VisualizationAttribute>`) defines an additional physical property required to visualize the behavior of an Attribute. It supplements the primary physical quantity of the parent Attribute with information needed to reproduce the function accurately. For example, the Duration and TimeOffset VisualizationAttributes of ShutterStrobe describe the timing of the open phase within each strobe period.
+
+The currently defined XML attributes of the visualization attribute are specified in [table 10](#user-content-table-10 ).
 
 <div id="table-10">
 
-#### Table 10. *XML Attributes of the Subphysical Unit*
+#### Table 10. *XML Attributes of the Visualization Attribute*
 
 | XML Attribute Name | Value Type                                | Description                                                                                             |
 |----|----|----|
-| Type               | [Enum](#user-content-attrtype-enum )      | The currently defined values are: "PlacementOffset", "Amplitude", "AmplitudeMin", "AmplitudeMax", "Duration", "DutyCycle",  "TimeOffset", "MinimumOpening", "Value", "RatioHorizontal", "RatioVertical".  |
-| PhysicalUnit       | [Enum](#user-content-attrtype-enum )      | The currently defined unit values are: “None”, “Percent”, “Length” (m), “Mass” (kg), “Time” (s), “Temperature” (K), “LuminousIntensity”(cd), “Angle” (degree), “Force” (N), “Frequency” (Hz), “Current” (A), “Voltage” (V), “Power” (W), “Energy” (J), “Area” (m2), “Volume” (m3), “Speed” (m/s), “Acceleration” (m/s2), “AngularSpeed” (degree/s), “AngularAccc” (degree/s2), “WaveLength” (nm), “ColorComponent”. Default: “None”. |
+| Name               | [Enum](#user-content-attrtype-enum )      | Unique Name of the visualization attribute. The currently defined values are: "PlacementOffset", "Amplitude", "AmplitudeMin", "AmplitudeMax", "Duration", "DutyCycle",  "TimeOffset", "MinimumOpening", "Value", "RatioHorizontal", "RatioVertical". |
+| PhysicalUnit       | [Enum](#user-content-attrtype-enum )      | The currently defined unit values are: “Percent”, “Length” (m), “Mass” (kg), “Time” (s), “Temperature” (K), “LuminousIntensity”(cd), “Angle” (degree), “Force” (N), “Frequency” (Hz), “Current” (A), “Voltage” (V), “Power” (W), “Energy” (J), “Area” (m2), “Volume” (m3), “Speed” (m/s), “Acceleration” (m/s2), “AngularSpeed” (degree/s), “AngularAccc” (degree/s2), “WaveLength” (nm), “ColorComponent”. |
 | PhysicalFrom       | [Float](#user-content-attrtype-float )    | The default physical from of the subphysical unit; Unit: as defined in PhysicalUnit; Default value: 0   |
 | PhysicalTo         | [Float](#user-content-attrtype-float )    | The default physical to of the subphysical unit; Unit: as defined in PhysicalUnit; Default value: 1     |
 
 
 </div>
 
-The subphysical unit does not have any children.
+The visualization attribute does not have any children.
 
 ## Wheel Collect
   
@@ -2259,77 +2256,83 @@ Where:
 - FLOAT_VALUE_PERCENT is the percent value that the device should adopt. The values can be between 0 and 100.
 
 
-As children the channel function has list of a [channel
-sets](#user-content-channel-set ) and a [subchannel
-sets](#user-content-sub-channel-set ).
+Each channel function can have one or more children. The currently defined children types of channel function specified in [table xx](#user-content-table-xx ).
+
+<div id="table-xx">
+
+#### Table xx. *Channel function children types*
+| XML node | Amount | Description |
+|----|----|----|
+| [ChannelSet](#user-content-chennel-set ) | Any    | Describes a predefined channel set which can be used for current channel function|
+| [VisualizationSet](#user-content-visualization-set ) | Any    | Describes a predefined set with additional information for visualiser.|
+| [PhotometricSet](#user-content-photometric-set ) | Any | Describes a protometric set for current channel function. |
 
 ###### Channel Set
 
 This section defines the channel sets of the channel function (XML node
-<ChannelSet>). The currently defined XML attributes of the channel set
+`<ChannelSet>`). The currently defined XML attributes of the channel set
 are specified in [table 62](#user-content-table-62 ).
 
 <div id="table-62">
 
 #### Table 62. *Channel Set Attributes*
 
-| XML Attribute Name | Value Type                                | Description                                                                                                                                                                                                                                                   |
+| XML Attribute Name | Value Type | Description |
 |----|----|----|
-| Name               | [Name](#user-content-attrtype-name )         | The name of the channel set. Default: Empty                                                                                                                                             |
-| DMXFrom            | [DMXValue](#user-content-attrtype-dmxvalue ) | Start DMX value; The end DMX value is calculated as a DMXFrom of the next channel set – 1 or the maximum value of the current channel function; Default value: 0/1                      |
-| PhysicalFrom       | [Float](#user-content-attrtype-float )       | Physical start value. Default value is the PhysicalFrom from the parent channel function.                                                                                               |
-| PhysicalTo         | [Float](#user-content-attrtype-float )       | Physical end value. Default value is the PhysicalTo from the parent channel function.                                                                                                   |
-| WheelSlotIndex     | [Int](#user-content-attrtype-int )           | Optional. If the channel function has a link to a wheel and if the channel function attribute indicates wheel slot usage, a corresponding slot index shall be specified. The wheel slot index results from the order of slots of the wheel which is linked in the channel function. The wheel slot index is normalized to 1. Size: 4 bytes |
+| Name | [Name](#user-content-attrtype-name ) | The name of the channel set. |
+| DMXFrom | [DMXValue](#user-content-attrtype-dmxvalue ) | Start DMX value; The end DMX value is calculated as a DMXFrom of the next channel set – 1 or the maximum value of the current channel function; Default value: 0/1 |
+| PhysicalFrom | [Float](#user-content-attrtype-float ) | Physical start value. Default value is the PhysicalFrom from the parent channel function. |
+| PhysicalTo | [Float](#user-content-attrtype-float ) | Physical end value. Default value is the PhysicalTo from the parent channel function. |
+| WheelSlotIndex | [Int](#user-content-attrtype-int ) | Optional. If the channel function has a link to a wheel and if the channel function attribute indicates wheel slot usage, a corresponding slot index shall be specified. The wheel slot index results from the order of slots of the wheel which is linked in the channel function. The wheel slot index is normalized to 1. Size: 4 bytes |
 
 
 </div>
 
 The channel set does not have any children.
 
-###### SubChannel Set
+###### Visualization Set
 
-This section defines the subchannel sets of the channel function (XML node
-<SubChannelSet>). The currently defined XML attributes of the sub channel set
-are specified in [table 63](#user-content-table-63 ).
+A Visualization Set(XML node `<VisualSet>`) defines the physical value range of a visualization attribute for a channel function. It supplements the primary physical range of the channel function with the information required to visualize the resulting device behavior accurately.  The currently defined XML attributes of the visualization set are specified in [table 63](#user-content-table-63 ).
 
 <div id="table-63">
 
-#### Table 63. *SubChannel Set Attributes*
+#### Table 63. *Visualization Set Attributes*
 
-| XML Attribute Name | Value Type                                | Description                                                                                                                                                                                                                                                     |
+| XML Attribute Name | Value Type | Description |
 |----|----|----|
-| Name               | [Name](#user-content-attrtype-name )         | The name of the subchannel set. Default: Empty                                                                                                                                                                                                              |
-| PhysicalFrom       | [Float](#user-content-attrtype-float )       | Physical start value                                                                                                                                                                                                                                         |
-| PhysicalTo         | [Float](#user-content-attrtype-float )       | Physical end value                                                                                                                                                                                                                                           |
-| SubPhysicalUnit    | [Node](#user-content-attrtype-node )         | Link to the subphysical unit; Starting Point: Attribute                                                                                                                                                                                                     |
-| DMXProfile         | [Node](#user-content-attrtype-node )         | Optional link to the DMX Profile; Starting Point: DMX Profile Collect                                                                                                                                                                                        |
+| Name | [Name](#user-content-attrtype-name ) | The name of the visualization set. |
+| PhysicalFrom | [Float](#user-content-attrtype-float ) | Physical start value |
+| PhysicalTo | [Float](#user-content-attrtype-float ) | Physical end value |
+| VisualizationAttribute | [Node](#user-content-attrtype-node ) | Link to the visualization attribute. Starting Point: Attribute |
+| DMXProfile | [Node](#user-content-attrtype-node ) | Optional link to the DMX Profile; Starting Point: DMX Profile Collect |
 
 
 </div>
 
-The subchannel set does not have any children.
+The visualization set does not have any children.
 
-###### PhotometricSet
+###### Photometric Set
 
-This section defines the PhotometricSets of the channel function (XML node
-<PhotometricSet>). The currently defined XML attributes of the PhotometricSet
+This section defines the photometric sets of the channel function (XML node
+`<PhotometricSet>`). The currently defined XML attributes of the photometric set
 are specified in [table 62](#user-content-table-62 ).
 
 <div id="table-62">
 
 #### Table 62. *PhotometricSet Attributes*
 
-| XML Attribute Name | Value Type                                | Description                                                                                                                                                                                                                                                     |
+| XML Attribute Name | Value Type | Description |
 |----|----|----|
-| Beam         | [Name](#user-content-attrtype-name )         | Optional link to the Beam Geometry this is for |
-| DMXFrom            | [DMXValue](#user-content-attrtype-dmxvalue ) | Start DMX value; The end DMX value is calculated as a DMXFrom of the next PhotometricSet – 1 or the maximum value of the current channel function; Default value: 0/1                      |
-| PhotometricFrom       | [Node](#user-content-attrtype-node)       | Photometric start value to start interpolating to. function.                                                                                               |
-| PhotometricTo         | [Node](#user-content-attrtype-node)       | Photometric end value.  function.                                                                                                   |
+| DMXFrom | [DMXValue](#user-content-attrtype-dmxvalue ) | Start DMX value; The end DMX value is calculated as a DMXFrom of the next PhotometricSet – 1 or the maximum value of the current channel function; Default value: 0/1 |
+| PhotometricFrom | [Node](#user-content-attrtype-node) | Photometric start value to start interpolating to. function. |
+| PhotometricTo | [Node](#user-content-attrtype-node) | Photometric end value.  function. |
+| Beam | [Name](#user-content-attrtype-name ) | Optional link to the Beam Geometry this is for |
+
 
 
 </div>
 
-The PhotometricSet does not have any children.
+The photometric set does not have any children.
 
 
 #### Relation Collect
@@ -2683,18 +2686,18 @@ This is intentionally left empty. Future settings for custom OpenSoundControl be
 
 This section has not yet been defined (XML node `<CITP>`).
 
-## Annex A. (normative) Attribute Definitions
+## Annex A. (normative) Standard Attribute List
 
-To describe the device types attributes are used. Attributes define the
-function. (n) and (m) are wildcards for the enumeration of attributes
+(n) and (m) are wildcards for the enumeration of attributes
 like Gobo(n) - Gobo1 and Gobo2 or VideoEffect(n)Parameter(m) -
 VideoEffect1Parameter1 and VideoEffect1Parameter2. Device Type
 Attributes without wildcards (n) or (m) are not enumerated. The
-enumeration starts with 1. The currently defined Device Type Attributes
+enumeration starts with 1. Attributes names are
+considered as normalized. The upper and lower case of attribute names is
+not taken into account. The currently defined Device Type Attributes
 are specified in [table A1](#user-content-table-a1).
 
-Note 1: The predefined Device Type Attributes are the preferred to use Device
-Type Attribute. At any time user defined attributes can be introduced as well.
+Note 1: The predefined Device Type Attributes are the preferred to use. At any time user defined attributes can be introduced as well.
 
 <div id="table-a1">
 
@@ -2984,15 +2987,15 @@ Type Attribute. At any time user defined attributes can be introduced as well.
 </div>
 
 
-## Annex B (normative) Attribute Listing
+## Annex B (normative) Standard Attribute Definition
 
-(n) and (m) are wildcards for enumeration of attributes e.g., Gobo(n) -
-Gobo1 and Gobo2 or VideoEffect(n)Parameter(m) - VideoEffect1Parameter1
-and VideoEffect1Parameter2. Attributes without the wildcards (n) or (m)
-are not enumerated. The enumeration starts with 1. Attributes names are
+(n) and (m) are wildcards for the enumeration of attributes
+like Gobo(n) - Gobo1 and Gobo2 or VideoEffect(n)Parameter(m) -
+VideoEffect1Parameter1 and VideoEffect1Parameter2. Device Type
+Attributes without wildcards (n) or (m) are not enumerated. The
+enumeration starts with 1. Attributes names are
 considered as normalized. The upper and lower case of attribute names is
 not taken into account.
-
 ```
 
 <?xml version="1.0"?>
