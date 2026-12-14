@@ -323,17 +323,11 @@ sections is mandatory as specified in [table 4](#user-content-table-4 ).
 
 This section defines the attribute definitions. Each attribute represents a single physical function of a device that can be controlled via DMX. The standardized GDTF attribute set ensures that equivalent functions are represented consistently by a single attribute rather than by multiple manufacturer-specific names.
 
-Note 1: All currently defined Device Type Attributes can be found in [Annex A
-"Attribute Listing"](#user-content-annex-a-normative-attribute-definitions).
+Note 1: All currently defined Device Type Attributes can be found in [Annex A "Standard Attribute List"](#user-content-annex-a-normative-standard-attribute-list).
 
-Note 3: All currently defined activation groups can be found in Annex B
-"Attribute Listing". 
+Note 2: Currently defined attribute definition be found in [Annex B "Standard Attribute Definition"](#user-content-annex-a-normative-standard-attribute-definition). 
 
-Note 4: All currently defined feature groups can be found in Annex B "Attribute
-Listing".
-
-The current attribute definition node does not have any XML attributes
-(XML node `<AttributeDefinitions>`). Children of the attribute definition
+The current attribute definition node(XML node `<AttributeDefinitions>`) does not have any XML attributes. Children of the attribute definition
 are specified in [table 5](#user-content-table-5 ).
 
 <div id="table-5">
@@ -480,9 +474,9 @@ in [table 9](#user-content-table-9 ).
 
 As children the attribute node can have a list of a [Visualization Attribute](#user-content-visualization-attribute ).
 
-##### Visualisation Attribute
+##### Visualization Attribute
 
-A VisualizationAttribute(XML node `<VisualizationAttribute>`) defines an additional physical property required to visualize the behavior of an Attribute. It supplements the primary physical quantity of the parent Attribute with information needed to reproduce the function accurately. For example, the Duration and TimeOffset VisualizationAttributes of ShutterStrobe describe the timing of the open phase within each strobe period.
+A Visualization Attribute(XML node `<VisualizationAttribute>`) defines an additional physical property required to visualize the behavior of an Attribute. It supplements the primary physical quantity of the parent Attribute with information needed to reproduce the function accurately. For example, the Duration and TimeOffset VisualizationAttributes of ShutterStrobe describe the timing of the open phase within each strobe period.
 
 The currently defined XML attributes of the visualization attribute are specified in [table 10](#user-content-table-10 ).
 
