@@ -2258,7 +2258,7 @@ Each channel function can have one or more children. The currently defined child
 #### Table xx. *Channel function children types*
 | XML node | Amount | Description |
 |----|----|----|
-| [ChannelSet](#user-content-chennel-set ) | Any    | Describes a predefined channel set which can be used for current channel function|
+| [ChannelSet](#user-content-channel-set ) | Any    | Describes a predefined channel set which can be used for current channel function|
 | [VisualizationSet](#user-content-visualization-set ) | Any    | Describes a predefined set with additional information for visualiser.|
 | [PhotometricSet](#user-content-photometric-set ) | Any | Describes a protometric set for current channel function. |
 
@@ -3437,7 +3437,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="PlacementOffset"
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3459,7 +3459,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="PlacementOffset"
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3481,12 +3481,12 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="PlacementOffset"
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
     <VisualizationAttribute
-      Type="Amplitude"
+      Name="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
       PhysicalTo="20"
@@ -3525,7 +3525,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="PlacementOffset"
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3547,7 +3547,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="PlacementOffset"
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3569,12 +3569,12 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="PlacementOffset"
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
     <VisualizationAttribute
-      Type="Amplitude"
+      Name="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
       PhysicalTo="20"
@@ -3597,7 +3597,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="PlacementOffset"
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3618,7 +3618,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="PlacementOffset"
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3687,7 +3687,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="Amplitude"
+      Name="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
       PhysicalTo="20"
@@ -3708,7 +3708,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="PlacementOffset"
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3729,7 +3729,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="PlacementOffset"
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3767,7 +3767,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="PlacementOffset"
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3805,12 +3805,12 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="PlacementOffset"
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
     <VisualizationAttribute
-      Type="Amplitude"
+      Name="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
       PhysicalTo="20"
@@ -3833,7 +3833,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="PlacementOffset"
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3902,7 +3902,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="Amplitude"
+      Name="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
       PhysicalTo="20"
@@ -3941,19 +3941,19 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="DutyCycle"
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="50"
       PhysicalTo="50"
       Description="This defines the duration of the ramp in relation to the period."/>
     <VisualizationAttribute
-      Type="AmplitudeMin"
+      Name="AmplitudeMin"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
       Description="This defines the minimum position in relation to the whole way of the spline"/>
     <VisualizationAttribute
-      Type="AmplitudeMax"
+      Name="AmplitudeMax"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -3976,13 +3976,13 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="AmplitudeMin"
+      Name="AmplitudeMin"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
       Description="This defines the minimum position in relation to the whole way of the spline"/>
     <VisualizationAttribute
-      Type="AmplitudeMax"
+      Name="AmplitudeMax"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -4072,7 +4072,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="Amplitude"
+      Name="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -4273,7 +4273,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="PlacementOffset"
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -4295,7 +4295,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="PlacementOffset"
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -4317,7 +4317,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="PlacementOffset"
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -4339,7 +4339,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="PlacementOffset"
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -4360,7 +4360,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="PlacementOffset"
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -5534,13 +5534,13 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="Duration"
+      Name="Duration"
       PhysicalUnit="Time"
       PhysicalFrom="0.025"
       PhysicalTo="0.025"
       Description="This defines the duration of the on time of the strobe."/>
     <VisualizationAttribute
-      Type="TimeOffset"
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -5562,13 +5562,13 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="DutyCycle"
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse is on."/>
     <VisualizationAttribute
-      Type="TimeOffset"
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -5590,13 +5590,13 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="DutyCycle"
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the ramp is on."/>
     <VisualizationAttribute
-      Type="TimeOffset"
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -5618,13 +5618,13 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="DutyCycle"
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the ramp is on."/>
     <VisualizationAttribute
-      Type="TimeOffset"
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -5646,7 +5646,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="Duration"
+      Name="Duration"
       PhysicalUnit="Time"
       PhysicalFrom="0.025"
       PhysicalTo="0.025"
@@ -5746,19 +5746,19 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="Duration"
+      Name="Duration"
       PhysicalUnit="Time"
       PhysicalFrom="0.3"
       PhysicalTo="0.3"
       Description="This defines the duration of the on time of the iris."/>
     <VisualizationAttribute
-      Type="TimeOffset"
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the offset of the end of the strobe from the start as percentage of the total period."/>
     <VisualizationAttribute
-      Type="MinimumOpening"
+      Name="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
@@ -5780,13 +5780,13 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="Duration"
+      Name="Duration"
       PhysicalUnit="Time"
       PhysicalFrom="0.3"
       PhysicalTo="0.3"
       Description="This defines the duration of the on time of the iris."/>
     <VisualizationAttribute
-      Type="MinimumOpening"
+      Name="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
@@ -5808,19 +5808,19 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="DutyCycle"
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse of the iris is on."/>
     <VisualizationAttribute
-      Type="TimeOffset"
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the offset of the end of the pulse from the start as percentage of the total period."/>
     <VisualizationAttribute
-      Type="MinimumOpening"
+      Name="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
@@ -5842,19 +5842,19 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="DutyCycle"
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse of the iris is on."/>
     <VisualizationAttribute
-      Type="TimeOffset"
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the offset of the end of the pulse from the start as percentage of the total period."/>
     <VisualizationAttribute
-      Type="MinimumOpening"
+      Name="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
@@ -5876,7 +5876,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="MinimumOpening"
+      Name="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
@@ -5898,7 +5898,7 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="MinimumOpening"
+      Name="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
@@ -5948,13 +5948,13 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="DutyCycle"
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse of the frost is on."/>
     <VisualizationAttribute
-      Type="TimeOffset"
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -5976,13 +5976,13 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="DutyCycle"
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse of the frost is on."/>
     <VisualizationAttribute
-      Type="TimeOffset"
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -6004,13 +6004,13 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="DutyCycle"
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the ramp of the frost is on."/>
     <VisualizationAttribute
-      Type="TimeOffset"
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -6213,13 +6213,13 @@ not taken into account.
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
     <VisualizationAttribute
-      Type="RatioHorizontal"
+      Name="RatioHorizontal"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the size of the beam compared to the original size."/>
     <VisualizationAttribute
-      Type="RatioVertical"
+      Name="RatioVertical"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
