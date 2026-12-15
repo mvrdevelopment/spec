@@ -2262,6 +2262,8 @@ Each channel function can have one or more children. The currently defined child
 | [VisualizationSet](#user-content-visualization-set ) | Any    | Describes a predefined set with additional information for visualiser.|
 | [PhotometricSet](#user-content-photometric-set ) | Any | Describes a protometric set for current channel function. |
 
+</div>
+
 ###### Channel Set
 
 This section defines the channel sets of the channel function (XML node
