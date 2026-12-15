@@ -3436,7 +3436,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
@@ -3458,7 +3458,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
@@ -3480,12 +3480,12 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
@@ -3524,7 +3524,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
@@ -3546,7 +3546,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
@@ -3568,12 +3568,12 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
@@ -3596,7 +3596,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
@@ -3617,7 +3617,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
@@ -3686,7 +3686,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
@@ -3707,7 +3707,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
@@ -3728,7 +3728,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
@@ -3766,7 +3766,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
@@ -3804,12 +3804,12 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
@@ -3832,7 +3832,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
@@ -3901,7 +3901,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
@@ -3940,19 +3940,19 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="50"
       PhysicalTo="50"
       Description="This defines the duration of the ramp in relation to the period."/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="AmplitudeMin"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
       Description="This defines the minimum position in relation to the whole way of the spline"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="AmplitudeMax"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
@@ -3975,13 +3975,13 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="AmplitudeMin"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
       Description="This defines the minimum position in relation to the whole way of the spline"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="AmplitudeMax"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
@@ -4071,7 +4071,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
@@ -4272,7 +4272,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
@@ -4294,7 +4294,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
@@ -4316,7 +4316,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
@@ -4338,7 +4338,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
@@ -4359,7 +4359,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
@@ -5533,13 +5533,13 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="Duration"
       PhysicalUnit="Time"
       PhysicalFrom="0.025"
       PhysicalTo="0.025"
       Description="This defines the duration of the on time of the strobe."/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
@@ -5561,13 +5561,13 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse is on."/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
@@ -5589,13 +5589,13 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the ramp is on."/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
@@ -5617,13 +5617,13 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the ramp is on."/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
@@ -5645,7 +5645,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="Duration"
       PhysicalUnit="Time"
       PhysicalFrom="0.025"
@@ -5745,19 +5745,19 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="Duration"
       PhysicalUnit="Time"
       PhysicalFrom="0.3"
       PhysicalTo="0.3"
       Description="This defines the duration of the on time of the iris."/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the offset of the end of the strobe from the start as percentage of the total period."/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
@@ -5779,13 +5779,13 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="Duration"
       PhysicalUnit="Time"
       PhysicalFrom="0.3"
       PhysicalTo="0.3"
       Description="This defines the duration of the on time of the iris."/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
@@ -5807,19 +5807,19 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse of the iris is on."/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the offset of the end of the pulse from the start as percentage of the total period."/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
@@ -5841,19 +5841,19 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse of the iris is on."/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the offset of the end of the pulse from the start as percentage of the total period."/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
@@ -5875,7 +5875,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
@@ -5897,7 +5897,7 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
@@ -5947,13 +5947,13 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse of the frost is on."/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
@@ -5975,13 +5975,13 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse of the frost is on."/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
@@ -6003,13 +6003,13 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the ramp of the frost is on."/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
@@ -6212,13 +6212,13 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="RatioHorizontal"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the size of the beam compared to the original size."/>
-    <SubPhysicalUnit
+    <VisualizationAttribute
       Type="RatioVertical"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
@@ -7925,54 +7925,54 @@ device light source and the ICC color profile embedded within the PNG.
 Some attributes are named "[EFFECT]Pulse" (for example Shutter(n)StrobePulse). They should behave like a triangular function. Here is how they are defined:
 - The main PhysicalUnit is a **frequency** which allows to modify the duration of the period T.
 - t = 0s corresponds to the activation of the channel function.
-- The **TimeOffset** SubPhysicalUnit is the offset of the end of the pulse from 0, the activation of the channel function, as a percentage of the period T.
-- The **DutyCycle** SubPhysicalUnit corresponds to the fraction of one period in which the value is not 0.
+- The **TimeOffset** VisualizationAttribute is the offset of the end of the pulse from 0, the activation of the channel function, as a percentage of the period T.
+- The **DutyCycle** VisualizationAttribute corresponds to the fraction of one period in which the value is not 0.
 
-![Graph of a Pulse-like attribute and their SubPhysicalUnits](media/Pulse.png "Pulse-like attribute and their SubPhysicalUnits")
+![Graph of a Pulse-like attribute and their VisualizationAttribute](media/Pulse.png "Pulse-like attribute and their VisualizationAttribute")
 
-*Figure 5. Pulse-like attribute and their SubPhysicalUnits*
+*Figure 5. Pulse-like attribute and their VisualizationAttribute*
 
-If there aren't any value given by the user, the TimeOffset and DutyCycle SubPhysicalUnits are defaulted to 100%:
+If there aren't any value given by the user, the TimeOffset and DutyCycle VisualizationAttribute are defaulted to 100%:
 
-![Graph of a default Pulse-like attribute and their SubPhysicalUnits](media/Pulse\_Default.png "default Pulse-like attribute and their SubPhysicalUnits")
+![Graph of a default Pulse-like attribute and their VisualizationAttribute](media/Pulse\_Default.png "default Pulse-like attribute and their VisualizationAttribute")
 
-*Figure 6. Default Pulse-like attribute and their SubPhysicalUnits*
+*Figure 6. Default Pulse-like attribute and their VisualizationAttribute*
 
 ### PulseClose
 
 Some attributes are named "[EFFECT]PulseClose" (for example IrisPulseClose). They should behave like a decreasing ramp. Here is how they are defined:
 - The main PhysicalUnit is a **frequency** which allows to modify the duration of the period T.
 - t = 0s corresponds to the activation of the channel function.
-- The **TimeOffset** SubPhysicalUnit is the offset of the end of the pulse from 0, the activation of the channel function, as a percentage of the period T.
-- The **DutyCycle** SubPhysicalUnit corresponds to the fraction of one period in which the value is not 0.
+- The **TimeOffset** VisualizationAttribute is the offset of the end of the pulse from 0, the activation of the channel function, as a percentage of the period T.
+- The **DutyCycle** VisualizationAttribute corresponds to the fraction of one period in which the value is not 0.
 
-![Graph of a PulseClose-like attribute and their SubPhysicalUnits](media/PulseClose.png "PulseClose-like attribute and their SubPhysicalUnits")
+![Graph of a PulseClose-like attribute and their VisualizationAttribute](media/PulseClose.png "PulseClose-like attribute and their VisualizationAttribute")
 
-*Figure 7. PulseClose-like attribute and their SubPhysicalUnits*
+*Figure 7. PulseClose-like attribute and their VisualizationAttribute*
 
-If there aren't any value given by the user, the TimeOffset and DutyCycle SubPhysicalUnits are defaulted to 100%:
+If there aren't any value given by the user, the TimeOffset and DutyCycle VisualizationAttribute are defaulted to 100%:
 
-![Graph of a default PulseClose-like attribute and their SubPhysicalUnits](media/PulseClose\_Default.png "default PulseClose-like attribute and their SubPhysicalUnits")
+![Graph of a default PulseClose-like attribute and their VisualizationAttribute](media/PulseClose\_Default.png "default PulseClose-like attribute and their VisualizationAttribute")
 
-*Figure 8. Default PulseClose-like attribute and their SubPhysicalUnits*
+*Figure 8. Default PulseClose-like attribute and their VisualizationAttribute*
 
 ### PulseOpen
 
 Some attributes are named "[EFFECT]PulseOpen" (for example Frost(n)PulseOpen). They should behave like an increasing ramp. Here is how they are defined:
 - The main PhysicalUnit is a **frequency** which allows to modify the duration of the period T.
 - t = 0s corresponds to the activation of the channel function.
-- The **TimeOffset** SubPhysicalUnit is the offset of the end of the pulse from 0, the activation of the channel function, as a percentage of the period T.
-- The **DutyCycle** SubPhysicalUnit corresponds to the fraction of one period in which the value is not 0.
+- The **TimeOffset** VisualizationAttribute is the offset of the end of the pulse from 0, the activation of the channel function, as a percentage of the period T.
+- The **DutyCycle** VisualizationAttribute corresponds to the fraction of one period in which the value is not 0.
 
-![Graph of a PulseOpen-like attribute and their SubPhysicalUnits](media/PulseOpen.png "PulseOpen-like attribute and their SubPhysicalUnits")
+![Graph of a PulseOpen-like attribute and their VisualizationAttribute](media/PulseOpen.png "PulseOpen-like attribute and their VisualizationAttribute")
 
-*Figure 9. PulseOpen-like attribute and their SubPhysicalUnits*
+*Figure 9. PulseOpen-like attribute and their VisualizationAttribute*
 
-If there aren't any value given by the user, the TimeOffset and DutyCycle SubPhysicalUnits are defaulted to 100%:
+If there aren't any value given by the user, the TimeOffset and DutyCycle VisualizationAttribute are defaulted to 100%:
 
-![Graph of a default PulseOpen-like attribute and their SubPhysicalUnits](media/PulseOpen\_Default.png "default PulseOpen-like attribute and their SubPhysicalUnits")
+![Graph of a default PulseOpen-like attribute and their VisualizationAttribute](media/PulseOpen\_Default.png "default PulseOpen-like attribute and their VisualizationAttribute")
 
-*Figure 10. Default PulseOpen-like attribute and their SubPhysicalUnits*
+*Figure 10. Default PulseOpen-like attribute and their VisualizationAttribute*
 
 # Annex G. Virtual Channels, Virtual Dimmers, Visual Channels (informative)
 
