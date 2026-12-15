@@ -190,7 +190,7 @@ The ZIP archive name is recommended to be specified as follows:
 Example: `generic@led@comment`
 
 It is recommended to limit the filename to the POSIX "Fully Portable Filenames"
-character set: [A-Z], [a-z], [0-9], the symbols '_' (U+005F), '-' (U+002D) and
+character set: \[A-Z\], \[a-z\], \[0-9\], the symbols '_' (U+005F), '-' (U+002D) and
 a maximum of one '.' (U+002E), if needed, use '_' (U+005F) or '-' (U+002D) to
 replace unsupported characters.
 
@@ -206,7 +206,7 @@ specified in [Table 1](#user-content-table-1 ).
 
 <div id="table-1">
 
-##### Table 1 — *XML Attribute Value Types*
+##### Table 1 *XML Attribute Value Types*
 
 | Value Type                            | Format                | Description           |
 |----|----|----|
@@ -325,7 +325,7 @@ This section defines the attribute definitions. Each attribute represents a sing
 
 Note 1: All currently defined Device Type Attributes can be found in [Annex A "Standard Attribute List"](#user-content-annex-a-normative-standard-attribute-list).
 
-Note 2: Currently defined attribute definition be found in [Annex B "Standard Attribute Definition"](#user-content-annex-a-normative-standard-attribute-definition). 
+Note 2: Currently defined attribute definition be found in [Annex B "Standard Attribute Definition"](#user-content-annex-b-normative-standard-attribute-definition). 
 
 The current attribute definition node(XML node `<AttributeDefinitions>`) does not have any XML attributes. Children of the attribute definition
 are specified in [table 5](#user-content-table-5 ).
@@ -476,7 +476,7 @@ As children the attribute node can have a list of a [Visualization Attribute](#u
 
 ##### Visualization Attribute
 
-A Visualization Attribute(XML node `<VisualizationAttribute>`) defines an additional physical property required to visualize the behavior of an Attribute. It supplements the primary physical quantity of the parent Attribute with information needed to reproduce the function accurately. For example, the Duration and TimeOffset VisualizationAttributes of ShutterStrobe describe the timing of the open phase within each strobe period.
+A Visualization Attribute(XML node `<VisualizationAttribute>`) defines an additional physical property required to visualize the behavior of an Attribute. It supplements the primary physical quantity of the parent Attribute with information needed to reproduce the function accurately. For example, the Duration and TimeOffset VisualizationAttributes of ShutterStrobe describe the timing of the open phase within each strobe period. More about examples of visualization attribute could be found in [Annex F "Visualization Attributes for Periodic Functions"](#user-content-annex-f-normative-visualization-attributes-for-periodic-functions).
 
 The currently defined XML attributes of the visualization attribute are specified in [table 10](#user-content-table-10 ).
 
@@ -7918,7 +7918,7 @@ shall be calculated on the basis of Pure White being the CCT of the
 device light source and the ICC color profile embedded within the PNG.
 (See ISO 15076-1:2010) The default shall be sRGB.
 
-## Annex F (normative) SubPhysicalUnit precisions
+## Annex F (normative) Visualization Attributes for Periodic Functions
 
 ### Pulse
 
