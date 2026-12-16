@@ -565,7 +565,7 @@ currently defined XML attributes of the wheel slot are specified in
 | FPS                | [Uint](#user-content-attrtype-uint )      | Optional. Number of individual images shown per second in a media content. |
 </div>
 
-As children the attribute node can have a list of [Prism
+As children the wheel slot node can have a list of [Prism
 Facet](#user-content-prism-facet) or [Animation
 System](#user-content-animation-system).
 
@@ -606,7 +606,7 @@ defined XML attributes of the prism facet are specified in [table
 
 <div id="table-13">
 
-#### Table 13. *Wheel Slot Attributes*
+#### Table 13. *Prism Facet Attributes*
 
 | XML Attribute Name | Value Type                                | Description                                                           |
 |----|----|----|
@@ -774,7 +774,7 @@ with physical value 0 and it does not affect the beam. Physical value
 Note 1: Some devices may vary in color response. These devices define
 multiple measurement points and corresponding interpolations.
 
-As children the Measurement Collect has an optional list of a
+As children the Measurement has an optional list of a
 [measurement point](#user-content-measurement-point ).
 
 #### Measurement Point
@@ -929,7 +929,7 @@ are specified in [table 24](#user-content-table-24 ).
 
 Find the Point with the biggest DMXPercentage below or equal x. If there is none, the output is expected to be 0.
 
-Output(x) = CFC3 * (x - DMXPercent)³ + CFC2 * (x - DMXPercent)² + CFC1 * (x - DMXPercent) + CFC0
+Output(x) = CFC3 * (x - DMXPercentage)³ + CFC2 * (x - DMXPercentage)² + CFC1 * (x - DMXPercentage) + CFC0
 
 Here is an example where the output follows a function f for 75% of the DMX Range and another function g for the last 25%. The Point attributes are given to illustrate how they are defined.
 
@@ -972,7 +972,7 @@ As children, the CRIGroup has an optional list of [Color Rendering Index](#user-
 ##### Color Rendering Index
 
 This section defines the CRI for one of the 99 color samples (XML node
-`<CRI>`). The currently defined XML attributes of the measurement point
+`<CRI>`). The currently defined XML attributes of the color rendering index
 are specified in [table 26](#user-content-table-26 ).
 
 <div id="table-26">
@@ -1094,7 +1094,7 @@ The Ratings currently does not have any children.
 #### Distance
 
 This section defines information about required distance from the device (XML node
-`<Distances>`). The currently defined XML attributes of the Distance are
+`<Distance>`). The currently defined XML attributes of the Distance are
 specified in [table xx](#user-content-table-xx ).
 
 <div id="table-xx">
@@ -1249,7 +1249,7 @@ ratio of the mesh file. The mesh is explicitly scaled to this dimension.
 The length defines the dimension of the model on the X axis, the width
 on the Y axis and the height on the Z axis.
 
-SVG use viewboxes to align their content. The viewbox is always defined ny the
+SVG use viewboxes to align their content. The viewbox is always defined by the
 top left of the bounding box. With the attributes `SVG_VIEW_Offset_XY` you can
 define the insertion point in relation to the view box.
 
@@ -1261,7 +1261,7 @@ this color, any software can replace it with another color.
 | Top View  | View from top in -Z direction. | `svg` |
 | Bottom View  | View from  bottom in Z direction  | `svg_bottom` |
 | Front View  | View from  front in Y direction | `svg_front` |
-| Side View  | View from  front in -X direction  | `svg_side` |
+| Side View  | View from the right side in -X direction  | `svg_side` |
 
 
 ![Base](media/svg/non-symetric/base.svg)
@@ -1485,7 +1485,7 @@ the Beam are specified in [table 41](#user-content-table-41 ).
 | Position            | [Matrix](#user-content-attrtype-matrix ) | Relative position of geometry; Default value: Identity Matrix                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | LampType            | [Enum](#user-content-attrtype-enum )     | Defines type of the light source; The currently defined types are: Discharge, Tungsten, Halogen, LED, Plasma, Laser, Other; Default value “Discharge”                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | PowerConsumption    | [Float](#user-content-attrtype-float )   | Power consumption; Default value: 1000; Unit: Watt                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| LuminousFlux        | [Float](#user-content-attrtype-float )   | Intensity of all the represented light emitters; Default value: 10000; Unit: lumen                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| LuminousFlux        | [Float](#user-content-attrtype-float )   | Total luminous flux at the light output of this beam geometry (after the optical system), for all light sources it represents; Default value: 10000; Unit: lumen                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
 | ColorTemperature    | [Float](#user-content-attrtype-float )   | Color temperature; Default value: 6000; Unit: kelvin                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
 | BeamAngle           | [Float](#user-content-attrtype-float )   | Beam angle; Default value: 25.0; Unit: degree                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | FieldAngle          | [Float](#user-content-attrtype-float )   | Field angle; Default value: 25.0; Unit: degree                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
@@ -1692,18 +1692,18 @@ for these geometries.
 | Position           | [Matrix](#user-content-attrtype-matrix ) | Relative position of geometry; Default value: Identity Matrix                                                                                                                                                                                                                                              |
 | Geometry           | [Name](#user-content-attrtype-name )     | Name of the referenced geometry. Only top level geometries are allowed to be referenced.                                                                                                                                                                                                                   |
 | Model              | [Name](#user-content-attrtype-name )     | Optional. Link to the corresponding model. The model only replaces the model of the parent of the referenced geometry. The models of the children of the referenced geometry are not affected. The starting point is Models Collect. If model is not set, the model is taken from the referenced geometry. |
-| Photometric              | [Resource](#user-content-attrtype-resource )     | Optional. File name without extension and without subfolder containing description of the IES or EULUMDAT file in the subfolder `./photometric/`.   The Photometric only replaces the Photometric of the parent of the referenced geometry. The Photometric of the children of the referenced geometry are not affected. The starting point is Models Collect. If Photometric is not set, the Photometric is taken from the referenced geometry. |
+| Photometric              | [Resource](#user-content-attrtype-resource )     | Optional. File name without extension and without subfolder containing description of the IES or EULUMDAT file in the subfolder `./photometric/`.   The Photometric only replaces the Photometric of the parent of the referenced geometry. The Photometric of the children of the referenced geometry are not affected. If Photometric is not set, the Photometric is taken from the referenced geometry. |
 
 
 </div>
 
 As children, the Geometry Type Reference has a list of [Breaks](#break). The
 count of the children depends on the number of different breaks in the DMX
-channels of the referenced geometry. [Listing
+channels of the referenced geometry. The breaks are collected across all modes of the device type. Each mode uses only the breaks children that correspond to the DMX breaks of its own DMX channels. [Listing
 Breaks](#user-content-listing-breaks) shows an example where referenced
-geometry has DMX channels with DMX break 2 and 4, the geometry reference has to
-have 2 children. The first child with DMX offset for DMX break 2 and the second
-child for DMX break 4.
+geometry has DMX channels with DMX break 1 and 2, the geometry reference has to
+have 2 children. The first child with DMX offset for DMX break 1 and the second
+child for DMX break 2.
 
 <div id="listing-breaks">
 
@@ -1768,16 +1768,16 @@ defined XML attributes of a wiring object geometry are specified in [table 50](#
 | Model               | [Name](#user-content-attrtype-name )      | Link to the corresponding model.                                                                  |
 | ConnectorType   <a id="attrtype-connectortype" />    | [Name](#user-content-attrtype-name )      | The type of the connector. Find a list of predefined types in [Annex D](#user-content-table-d1 ). This is not applicable for Component Types Fuses. Custom type of connector can also be defined, for example "Loose End".|
 | Position            | [Matrix](#user-content-attrtype-matrix )  | Relative position of geometry; Default value: Identity Matrix                                     |
-| ComponentType       | [Enum](#user-content-attrtype-enum )      | The type of the electrical component used. Defined values are "Input", "Output", "PowerSource", "Consumer", "Fuse", "NetworkProvider", "NetworkInput", "NetworkOutput", "NetworkInOut". |
+| ComponentType <a id="attrtype-сomponent-type" />       | [Enum](#user-content-attrtype-enum )      | The type of the electrical component used. Defined values are "Input", "Output", "PowerSource", "Consumer", "Fuse", "NetworkProvider", "NetworkInput", "NetworkOutput", "NetworkInOut". |
 | SignalType          | [String](#user-content-attrtype-string )  | The type of the signal used. Predefinded values are "Power", "PowerDC", "DMX512", "Protocol", "AES", "AnalogVideo", "AnalogAudio". When you have a custom protocol, you can add it here.        |
 | PinCount            | [Int](#user-content-attrtype-int )        | The number of available pins of the connector type to connect internal wiring to it.              |
-| ElectricalPayLoad   | [Float](#user-content-attrtype-float )    | The electrical consumption in Watts. Only for [Consumers](#user-content-attrtype-connectortype ). Unit: Watt.                                         |
-| VoltageRangeMax     | [Float](#user-content-attrtype-float )    | The voltage range's maximum value. Only for [Consumers](#user-content-attrtype-connectortype ). Unit:volt.                                           |
-| VoltageRangeMin     | [Float](#user-content-attrtype-float )    | The voltage range's minimum value. Only for [Consumers](#user-content-attrtype-connectortype ). Unit: volt.                                            |
-| FrequencyRangeMax     | [Float](#user-content-attrtype-float )    | The Frequency range's maximum value. Only for [Consumers](#user-content-attrtype-connectortype ). Unit: hertz.                                           |
-| FrequencyRangeMin     | [Float](#user-content-attrtype-float )    | The Frequency range's minimum value. Only for [Consumers](#user-content-attrtype-connectortype ). Unit: hertz.                                            |
-| MaxPayLoad          | [Float](#user-content-attrtype-float )    | The maximum electrical payload that this power source can handle. Only for [Power Sources](#user-content-attrtype-connectortype ). Unit: voltampere.        |
-| Voltage             | [Float](#user-content-attrtype-float )    | The voltage output that this power source can handle. Only for [Power Sources](#user-content-attrtype-connectortype ). Unit: volt.                     |
+| ElectricalPayLoad   | [Float](#user-content-attrtype-float )    | The electrical consumption in Watts. Only for [Consumers](#user-content-attrtype-сomponent-type ). Unit: Watt.                                         |
+| VoltageRangeMax     | [Float](#user-content-attrtype-float )    | The voltage range's maximum value. Only for [Consumers](#user-content-attrtype-сomponent-type ). Unit:volt.                                           |
+| VoltageRangeMin     | [Float](#user-content-attrtype-float )    | The voltage range's minimum value. Only for [Consumers](#user-content-attrtype-сomponent-type ). Unit: volt.                                            |
+| FrequencyRangeMax     | [Float](#user-content-attrtype-float )    | The Frequency range's maximum value. Only for [Consumers](#user-content-attrtype-сomponent-type ). Unit: hertz.                                           |
+| FrequencyRangeMin     | [Float](#user-content-attrtype-float )    | The Frequency range's minimum value. Only for [Consumers](#user-content-attrtype-сomponent-type ). Unit: hertz.                                            |
+| MaxPayLoad          | [Float](#user-content-attrtype-float )    | The maximum electrical payload that this power source can handle. Only for [Power Sources](#user-content-attrtype-сomponent-type ). Unit: voltampere.        |
+| Voltage             | [Float](#user-content-attrtype-float )    | The voltage output that this power source can handle. Only for [Power Sources](#user-content-attrtype-сomponent-type ). Unit: volt.                     |
 | SignalLayer         | [Integer](#user-content-attrtype-integer )  | The layer of the Signal Type. In one device, all wiring geometry that use the same Signal Layers are connected. Special value 0: Connected to all geometries. |
 | CosPhi              | [Float](#user-content-attrtype-float )    | The Power Factor of the device. Only for consumers.                                               |
 | FuseCurrent         | [Float](#user-content-attrtype-float )    | The fuse value. Only for fuses. Unit: ampere.                                                                   |
