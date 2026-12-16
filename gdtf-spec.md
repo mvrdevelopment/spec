@@ -2363,12 +2363,12 @@ XML attributes of the relations are specified in [table 64](#user-content-table-
 </div>
 
 The relation does not have any children. [Listing
-DMX Mode With Relations](#listing-dmx-mode-with-relations) shows an example of a simple Mode
+Mode With Relations](#listing-mode-with-relations) shows an example of a simple Mode
 described in XML.
 
-<div id="listing-dmx-mode-with-relations">
+<div id="listing-mode-with-relations">
 
-#### Listing *DMX Mode With Relations*
+#### Listing *Mode With Relations*
 
 ```
 <Mode Name="Default" Geometry="Body">
@@ -2436,7 +2436,7 @@ defined XML attributes of the macro are specified in [table
 | XML Attribute Name | Value Type                        | Description                   |
 |----|----|----|
 | Name               | [Name](#user-content-attrtype-name ) | The unique name of the macro. |
-| ChannelFunction    | [Node](#user-content-attrtype-node ) | Optional. Link to channel function; Starting point [DMX Mode](#user-content-dmx-mode) |
+| ChannelFunction    | [Node](#user-content-attrtype-node ) | Optional. Link to channel function; Starting point [Mode](#user-content-mode) |
 
 
 </div>
@@ -7987,7 +7987,7 @@ it can have an effect on it's linked Geometry in a visualizer.
 A Virtual Channel can contain (multiple)
 [Relations](#user-content-relation-collect), for example to color mixing
 channels, which creates a **Virtual Dimmer**. See example in [Listing
-DMX Mode With Relations](#listing-dmx-mode-with-relations). Through linking to other DMX Channels,
+Mode With Relations](#listing-mode-with-relations). Through linking to other DMX Channels,
 the Virtual Dimmer can have a real world effect.
 
 A Virtual Channel with Logical Channel Attribute set as NoFeature and with
