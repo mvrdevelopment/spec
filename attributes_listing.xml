@@ -380,8 +380,8 @@
       UseWheelSlot="True"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -401,8 +401,8 @@
       UseWheelSlot="True"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -422,13 +422,13 @@
       UseWheelSlot="True"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
-    <SubPhysicalUnit
-      Type="Amplitude"
+    <VisualizationAttribute
+      Name="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
       PhysicalTo="20"
@@ -464,8 +464,8 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -485,8 +485,8 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -506,13 +506,13 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
-    <SubPhysicalUnit
-      Type="Amplitude"
+    <VisualizationAttribute
+      Name="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
       PhysicalTo="20"
@@ -533,8 +533,8 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -553,8 +553,8 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -605,8 +605,8 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="Amplitude"
+    <VisualizationAttribute
+      Name="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
       PhysicalTo="20"
@@ -625,8 +625,8 @@
       UseWheelSlot="True"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -645,8 +645,8 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -681,8 +681,8 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -717,13 +717,13 @@
       UseWheelSlot="True"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
-    <SubPhysicalUnit
-      Type="Amplitude"
+    <VisualizationAttribute
+      Name="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
       PhysicalTo="20"
@@ -744,8 +744,8 @@
       UseWheelSlot="True"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -796,8 +796,8 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="Amplitude"
+    <VisualizationAttribute
+      Name="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
       PhysicalTo="20"
@@ -833,20 +833,20 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="DutyCycle"
+    <VisualizationAttribute
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="50"
       PhysicalTo="50"
       Description="This defines the duration of the ramp in relation to the period."/>
-    <SubPhysicalUnit
-      Type="AmplitudeMin"
+    <VisualizationAttribute
+      Name="AmplitudeMin"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
       Description="This defines the minimum position in relation to the whole way of the spline"/>
-    <SubPhysicalUnit
-      Type="AmplitudeMax"
+    <VisualizationAttribute
+      Name="AmplitudeMax"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -867,14 +867,14 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="AmplitudeMin"
+    <VisualizationAttribute
+      Name="AmplitudeMin"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
       Description="This defines the minimum position in relation to the whole way of the spline"/>
-    <SubPhysicalUnit
-      Type="AmplitudeMax"
+    <VisualizationAttribute
+      Name="AmplitudeMax"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -958,8 +958,8 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="Amplitude"
+    <VisualizationAttribute
+      Name="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -1146,8 +1146,8 @@
       UseWheelSlot="True"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -1167,8 +1167,8 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -1188,8 +1188,8 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -1209,8 +1209,8 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -1229,8 +1229,8 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -2250,14 +2250,14 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="Duration"
+    <VisualizationAttribute
+      Name="Duration"
       PhysicalUnit="Time"
       PhysicalFrom="0.025"
       PhysicalTo="0.025"
       Description="This defines the duration of the on time of the strobe."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -2277,14 +2277,14 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="DutyCycle"
+    <VisualizationAttribute
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse is on."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -2304,14 +2304,14 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="DutyCycle"
+    <VisualizationAttribute
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the ramp is on."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -2331,14 +2331,14 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="DutyCycle"
+    <VisualizationAttribute
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the ramp is on."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -2358,8 +2358,8 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="Duration"
+    <VisualizationAttribute
+      Name="Duration"
       PhysicalUnit="Time"
       PhysicalFrom="0.025"
       PhysicalTo="0.025"
@@ -2452,20 +2452,20 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="Duration"
+    <VisualizationAttribute
+      Name="Duration"
       PhysicalUnit="Time"
       PhysicalFrom="0.3"
       PhysicalTo="0.3"
       Description="This defines the duration of the on time of the iris."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the offset of the end of the strobe from the start as percentage of the total period."/>
-    <SubPhysicalUnit
-      Type="MinimumOpening"
+    <VisualizationAttribute
+      Name="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
@@ -2485,14 +2485,14 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="Duration"
+    <VisualizationAttribute
+      Name="Duration"
       PhysicalUnit="Time"
       PhysicalFrom="0.3"
       PhysicalTo="0.3"
       Description="This defines the duration of the on time of the iris."/>
-    <SubPhysicalUnit
-      Type="MinimumOpening"
+    <VisualizationAttribute
+      Name="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
@@ -2512,20 +2512,20 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="DutyCycle"
+    <VisualizationAttribute
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse of the iris is on."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the offset of the end of the pulse from the start as percentage of the total period."/>
-    <SubPhysicalUnit
-      Type="MinimumOpening"
+    <VisualizationAttribute
+      Name="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
@@ -2545,20 +2545,20 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="DutyCycle"
+    <VisualizationAttribute
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse of the iris is on."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the offset of the end of the pulse from the start as percentage of the total period."/>
-    <SubPhysicalUnit
-      Type="MinimumOpening"
+    <VisualizationAttribute
+      Name="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
@@ -2578,8 +2578,8 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="MinimumOpening"
+    <VisualizationAttribute
+      Name="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
@@ -2599,8 +2599,8 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="MinimumOpening"
+    <VisualizationAttribute
+      Name="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
@@ -2633,14 +2633,14 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="DutyCycle"
+    <VisualizationAttribute
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse of the frost is on."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -2660,14 +2660,14 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="DutyCycle"
+    <VisualizationAttribute
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse of the frost is on."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -2687,14 +2687,14 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="DutyCycle"
+    <VisualizationAttribute
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the ramp of the frost is on."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -2883,14 +2883,14 @@
       UseWheelSlot="False"
       UseGamut="False"
       UseColorSpace="False"/>
-    <SubPhysicalUnit
-      Type="RatioHorizontal"
+    <VisualizationAttribute
+      Name="RatioHorizontal"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the size of the beam compared to the original size."/>
-    <SubPhysicalUnit
-      Type="RatioVertical"
+    <VisualizationAttribute
+      Name="RatioVertical"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
