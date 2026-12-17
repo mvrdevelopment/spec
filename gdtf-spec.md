@@ -2731,6 +2731,7 @@ Type Attribute. At any time user defined attributes can be introduced as well.
 | Gobo(n)WheelIndex                | Controls angle of indexed rotation of gobo wheel (n).                                                                                                                                                                                                                                                     |
 | Gobo(n)WheelSpin                 | Controls the speed and direction of continuous rotation of gobo wheel (n).                                                                                                                                                                                                                                |
 | Gobo(n)WheelShake                | Controls frequency of the shake of gobo wheel (n).                                                                                                                                                                                                                                                        |
+| Gobo(n)WheelShakeAmplitude       | Controls how far the selected gobo moves to either side of its centered position during a shake.  (n).                                                                                                                                                                                                                                                        |
 | Gobo(n)WheelRandom               | Controls speed of gobo wheel´s (n) random gobo slot selection.                                                                                                                                                                                                                                            |
 | Gobo(n)WheelAudio                | Controls audio-controlled functionality of gobo wheel (n).                                                                                                                                                                                                                                                |
 | Gobo(n)WheelMode                 | Changes control between selecting, indexing, and rotating the gobos of gobo wheel (n).                                                                                                                                                                                                                    |
@@ -3623,6 +3624,29 @@ not taken into account.
       PhysicalFrom="20"
       PhysicalTo="20"
       Description="This is the amount of shake as a percentage of the image size and defines the peak amplitude of the shake"/>
+    <Attribute
+      Name="Gobo(n)WheelShakeAmplitude"
+      Pretty="Wheel Shake Amplitude"
+      MainAttribute="Gobo(n)"
+      ActivationGroup="Gobo(n)"
+      Feature="Gobo.Gobo"
+      PhysicalUnit="Percent"
+      Definition="Controls how far the selected gobo moves to either side of its centered position during a shake."
+      Explanation="For gobo wheel that provides wheel shaking function, this attribute allows to set the amplitude of the shake. If there is more than one gobo wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled. When using this Gobo(n)WheelShake as a Channel Function attribute, make sure that the attribute for the Logical Channel is set to Gobo(n). In case that Gobo(n) already exists in the same geometry, you can use the Gobo(n)WheelShakeAmplitude as the Logical Channel attribute. PhysicalFrom and PhysicalTo specify the amount of travel. At position 0, the gobo is centered in the optical aperture and its full pattern is visible. At positions −100 and +100, the gobo is fully outside the aperture on either side and its pattern is no longer visible."
+      Label="Gobo Wheel Shake Amplitude"
+      UseEmitter="False"
+      UseFilter="False"
+      UseWheel="True"
+      UseWheelSlot="False"
+      UseGamut="False"
+      UseColorSpace="False"
+      UseThumbnailExchange="False"/>
+    <SubPhysicalUnit
+      Type="PlacementOffset"
+      PhysicalUnit="Degree"
+      PhysicalFrom="270"
+      PhysicalTo="270"/>
+    </Attribute>
     <Attribute
       Name="Gobo(n)WheelRandom"
       Pretty="Wheel Random"
