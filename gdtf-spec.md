@@ -611,10 +611,11 @@ defined XML attributes of the prism facet are specified in [table
 | XML Attribute Name | Value Type                                | Description                                                           |
 |----|----|----|
 | Color              | [ColorCIE](#user-content-attrtype-colorcie ) | Color of prism facet, Default value: {0.3127, 0.3290, 100.0 } (white) |
-| Rotation           | [Rotation](#user-content-attrtype-rotation ) | Specify the rotation, translation and scaling for the facet.          |
-
+| Rotation           | [Rotation](#user-content-attrtype-rotation ) | 2D homogeneous transformation of the facet's beam relative to the unaltered beam: {M11,M12,0},{M21,M22,0},{offsetX,offsetY,1}. offsetX/offsetY: offset of the center of the facet's light spot from the center of the unaltered beam, divided by the radius of the unaltered beam. M11–M22: rotation and scaling relative to the unaltered beam. |
 
 </div>
+
+Note 1: Measurement conditions: Project onto a flat surface perpendicular to the beam axis. Keep the projection distance and the zoom setting the same for the measurement with and without the prism. The diameter of the unaltered beam on the surface shall be at least 10 times the diameter of the exit lens.
 
 The prism facet cannot have any children.
 
