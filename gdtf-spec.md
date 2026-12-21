@@ -2312,11 +2312,11 @@ The visualization set does not have any children.
 
 This section defines the photometric sets of the channel function (XML node
 `<PhotometricSet>`). The currently defined XML attributes of the photometric set
-are specified in [table 62](#user-content-table-62 ).
+are specified in [table xx](#user-content-table-xx ).
 
-<div id="table-62">
+<div id="table-xx">
 
-#### Table 62. *PhotometricSet Attributes*
+#### Table xx. *PhotometricSet Attributes*
 
 | XML Attribute Name | Value Type | Description |
 |----|----|----|
