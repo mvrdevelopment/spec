@@ -2323,7 +2323,7 @@ are specified in [table xx](#user-content-table-xx ).
 | DMXFrom | [DMXValue](#user-content-attrtype-dmxvalue ) | Start DMX value; The end DMX value is calculated as a DMXFrom of the next PhotometricSet – 1 or the maximum value of the current channel function; Default value: 0/1 |
 | PhotometricFrom | [Node](#user-content-attrtype-node) | Photometric start value to start interpolating to. function. |
 | PhotometricTo | [Node](#user-content-attrtype-node) | Photometric end value.  function. |
-| Beam | [Node](#user-content-attrtype-node ) | Optional link to the Beam Geometry this is for |
+| Beam | [Node](#user-content-attrtype-node ) | Optional. Link to the beam geometry this photometric set applies to; Starting point: Geometry Collect |
 
 
 
