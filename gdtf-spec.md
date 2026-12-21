@@ -2552,6 +2552,7 @@ protocol collect currently does not have any XML attributes (XML node
 | [DTRDM](#user-content-rdm-section )                           | No   |  0 or 1     | Describes Device Type RDM information |
 | [Art-Net](#user-content-art-net-section )                     | No   |  0 or 1     | Describes Art-Net information          |
 | [sACN](#user-content-streaming-acn-section )                  | No   |  0 or 1     | Describes sACN information             |
+| Sig-Net](#user-content-sig-net-section )                      | No   |  0 or 1     | Describes Sig-Net information          |
 | [PosiStageNet](#user-content-posi-stage-net-section )         | No   |  0 or 1     | Describes PosiStageNet information     |
 | [OpenSoundControl](#user-content-open-sound-control-section ) | No   |  0 or 1     | Describes OpenSoundControl information |
 | [CITP](#user-content-citp-section )                           | No   |  0 or 1     | Describes CITP information             |
@@ -2670,6 +2671,34 @@ To define a custom mapping between Streaming ACN values and DMX Stream values yo
 [table 74](#user-content-table-74 ).
 
 By default, it is assumed that all the values are mapped 1:1, so only when you differ from that you can add a custom map.
+
+### Sig-Net Section
+  
+#### General
+
+If the device supports the Sig-Net protocol, this section defines the
+corresponding information (XML node `<Sig-Net>`).
+
+As children the Sig-Net has a list of [Maps](#user-content-map).
+
+To define a custom mapping between Sig-Net values and DMX Stream values you can add an XML node
+`<Map>` as a child. The currently defined XML attributes are specified in
+[table 74](#user-content-table-74 ).
+
+By default, it is assumed that all the values are mapped 1:1, so only when you differ from that you can add a custom map.
+
+#### Map
+
+<div id="table-74">
+
+#### Table 74. *Map Attributes*
+
+| XML Attribute Name  | Value Type                            | Description                                                       |
+|----|----|----|
+| Key                 | [Uint](#user-content-attrtype-uint )  | Value of the Sig-Net value.                                        |
+| Value               | [Uint](#user-content-attrtype-uint )  | Value of the DMX value.                                           |
+
+</div>
 
 ### Posi Stage Net Section
 
