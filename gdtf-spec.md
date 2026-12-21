@@ -2260,7 +2260,7 @@ Each channel function can have one or more children. The currently defined child
 |----|----|----|
 | [ChannelSet](#user-content-channel-set ) | Any    | Describes a predefined channel set which can be used for current channel function|
 | [VisualizationSet](#user-content-visualization-set ) | Any    | Describes a predefined set with additional information for visualiser.|
-| [PhotometricSet](#user-content-photometric-set ) | Any | Describes a protometric set for current channel function. |
+| [PhotometricSet](#user-content-photometric-set ) | Any | Describes a photometric set for current channel function. |
 
 </div>
 
