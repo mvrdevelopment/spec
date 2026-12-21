@@ -2145,7 +2145,7 @@ defined XML attributes of the DMX channel are specified in [table
 | Offset             | [Array of Int](#user-content-attrtype-int )  | Relative addresses of the current DMX channel from highest to least significant; Separator of values is ","; Special value: “None” – does not have any addresses; Default value: “None”; Size per int: 4 bytes |
 | InitialFunction    | [Node](#user-content-attrtype-node )         | Link to the channel function that will be activated by default for this DMXChannel. Default value is the first channel function of the first logical channel of this DMX channel.                                                                                                                            |
 | Highlight          | [DMXValue](#user-content-attrtype-dmxvalue ) | Highlight value for current channel; Special value: “None”. Default value: “None”.                                                                                                                             |
-| Geometry           | [Node](#user-content-attrtype-node )         |  Link to the geometry the current channel controls; Starting point: Geometry Collect |
+| Geometry           | [Node](#user-content-attrtype-node )         | Link to the geometry the current channel controls; Starting point: Geometry Collect |
 
 If the Offset is set as None the resolution for the DMX Channel is 16bit.
 
