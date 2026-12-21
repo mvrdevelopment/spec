@@ -1864,7 +1864,7 @@ Node name: `Conductors`
 | XML Attribute Name | Value Type                               | Description                                                                 |
 |----|----|----|
 | Name               | [Name](#user-content-attrtype-name )     | Unique name of the conductor bundle within the cable geometry.              |
-| SignalType           | [String](#user-content-attrtype-string ) | The SignalType of the Conductors. Predefined values are "Power", "DMX512", "Protocol", "AES", "AnalogVideo", "AnalogAudio", same as WiringObject SignalType. |
+| SignalType           | [String](#user-content-attrtype-string ) | The SignalType of the Conductors. Predefined values are "Power", "PowerDC", "DMX512", "Protocol", "AES", "AnalogVideo", "AnalogAudio", same as WiringObject SignalType. |
 | CrossSection       | [Float](#user-content-attrtype-float )   | Conductor cross-section where applicable. Unit: mm². Default value: 0.      |
 | WireCount    | [Int](#user-content-attrtype-int )       | Amount of conductors. Default value: 0.                                 |
 | Impedance          | [Float](#user-content-attrtype-float )   | Optional impedance where applicable. Unit: Ohm.|
@@ -2184,7 +2184,7 @@ only one logical channel with the same attribute can reference the same
 geometry at a time. The name of a Logical Channel cannot be user-defined
 and is equal to the linked attribute name. The XML node of the logical
 channel is `<LogicalChannel>`. The currently defined XML attributes of the
-logical channel are specified in [table 59](#user-content-table-59 ).
+logical channel are specified in [table 59](#user-content-table-60 ).
 
 <div id="table-60">
 
