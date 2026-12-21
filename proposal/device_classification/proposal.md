@@ -47,7 +47,7 @@ Truss with an LED tape:
         <Subtype Value="Truss"/>
     </Primary>
     <Secondary Type="Fixture">
-        <Subtype Value="Static"/>
+        <Subtype Value="LEDTape"/>
     </Secondary>
 </Classification>
 
@@ -71,9 +71,17 @@ Network gateway:
     </Primary>
 </Classification>
 
+Speaker:
+
+<Classification>
+    <Primary Type="Audio">
+        <Subtype Value="Speaker"/>
+    </Primary>
+</Classification>
+
 Proposed list of Classification types and subtypes:
 
-Fixture
+Fixture (Lighting?)
     Static
     MovingYoke
     MovingMirror
@@ -82,6 +90,8 @@ Fixture
     Profile
     Hybrid
     FollowSpot
+    LEDTape
+    LEDBar
     Conventional
     Laser
     Strobe
@@ -152,7 +162,6 @@ Power
     Distribution
     Battery
     UPS
-    PowerSupply
 
 Scenic
     Drive
@@ -161,6 +170,11 @@ Scenic
     Turntable
     Lift
     Screen
+    Floor
+    Chair
+    Table
+    Wall
+    Ceiling
 
 Data
     Distribution
@@ -203,6 +217,7 @@ Control
     LightingConsole
     RemoteControl
     Interface
+    Tracking
 
 Test
     ProtocolAnalyzer
