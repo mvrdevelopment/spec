@@ -325,9 +325,9 @@ This section defines the attribute definitions. Each attribute represents a sing
 
 Note 1: All currently defined Device Type Attributes can be found in [Annex A "Standard Attribute List"](#user-content-annex-a-normative-standard-attribute-list).
 
-Note 2: Currently defined attribute definition be found in [Annex B "Standard Attribute Definition"](#user-content-annex-b-normative-standard-attribute-definition). 
+Note 2: All currently defined attribute definitions can be found in [Annex B "Standard Attribute Definition"](#user-content-annex-b-normative-standard-attribute-definition). 
 
-The current attribute definition node(XML node `<AttributeDefinitions>`) does not have any XML attributes. Children of the attribute definition
+The current attribute definition node (XML node `<AttributeDefinitions>`) does not have any XML attributes. Children of the attribute definition
 are specified in [table 5](#user-content-table-5 ).
 
 <div id="table-5">
@@ -476,7 +476,7 @@ As children the attribute node can have a list of a [Visualization Attribute](#u
 
 ##### Visualization Attribute
 
-A Visualization Attribute(XML node `<VisualizationAttribute>`) defines an additional physical property required to visualize the behavior of an Attribute. It supplements the primary physical quantity of the parent Attribute with information needed to reproduce the function accurately. For example, the Duration and TimeOffset VisualizationAttributes of ShutterStrobe describe the timing of the open phase within each strobe period. More about examples of visualization attribute could be found in [Annex F "Visualization Attributes for Periodic Functions"](#user-content-annex-f-normative-visualization-attributes-for-periodic-functions).
+A Visualization Attribute (XML node `<VisualizationAttribute>`) defines an additional physical property required to visualize the behavior of an Attribute. It supplements the primary physical quantity of the parent Attribute with information needed to reproduce the function accurately. For example, the Duration and TimeOffset VisualizationAttributes of ShutterStrobe describe the timing of the open phase within each strobe period. More examples of visualization attributes can be found in [Annex F "Visualization Attributes for Periodic Functions"](#user-content-annex-f-normative-visualization-attributes-for-periodic-functions).
 
 The currently defined XML attributes of the visualization attribute are specified in [table 10](#user-content-table-10 ).
 
@@ -488,8 +488,8 @@ The currently defined XML attributes of the visualization attribute are specifie
 |----|----|----|
 | Name               | [Enum](#user-content-attrtype-enum )      | Unique Name of the visualization attribute. The currently defined values are: "PlacementOffset", "Amplitude", "AmplitudeMin", "AmplitudeMax", "Duration", "DutyCycle",  "TimeOffset", "MinimumOpening", "Value", "RatioHorizontal", "RatioVertical". |
 | PhysicalUnit       | [Enum](#user-content-attrtype-enum )      | The currently defined unit values are: “None”, “Percent”, “Length” (m), “Mass” (kg), “Time” (s), “Temperature” (K), “LuminousIntensity”(cd), “Angle” (degree), “Force” (N), “Frequency” (Hz), “Current” (A), “Voltage” (V), “Power” (W), “Energy” (J), “Area” (m2), “Volume” (m3), “Speed” (m/s), “Acceleration” (m/s2), “AngularSpeed” (degree/s), “AngularAccc” (degree/s2), “WaveLength” (nm), “ColorComponent”. Default: “None”.|
-| PhysicalFrom       | [Float](#user-content-attrtype-float )    | The default physical from of the visualization attribute; Unit: as defined in PhysicalUnit; Default value: 0   |
-| PhysicalTo         | [Float](#user-content-attrtype-float )    | The default physical to of the visualization attribute; Unit: as defined in PhysicalUnit; Default value: 1     |
+| PhysicalFrom       | [Float](#user-content-attrtype-float )    | Default lower physical value of the visualization attribute; Unit: as defined in PhysicalUnit; Default value: 0   |
+| PhysicalTo         | [Float](#user-content-attrtype-float )    | Default upper physical value of the visualization attribute; Unit: as defined in PhysicalUnit; Default value: 1     |
 
 
 </div>
@@ -1230,7 +1230,7 @@ The offsets are to be defined by the position matrix of the according geometry
 It is important that the axis of rotation of each device part is exactly
 positioned (see Figure 4).The direction of rotation is defined by the Right-
 handed Cartesian Coordinates XYZ ([table
-1](#table-1--xml-attribute-value-types), the green and the blue round arrows
+1](#user-content-table-1 ), the green and the blue round arrows
 are indicating positive rotation. See another example in [Annex H. (normative)
 Blade Attributes Definition](#annex-h-normative-blade-attributes-definition).
 
@@ -2251,7 +2251,7 @@ Where:
 - FLOAT_VALUE_PERCENT is the percent value that the device should adopt. The values can be between 0 and 100.
 
 
-Each channel function can have one or more children. The currently defined children types of channel function specified in [table xx](#user-content-table-xx ).
+A channel function can have children. The currently defined children types of a channel function are specified in [table xx](#user-content-table-xx ).
 
 <div id="table-xx">
 
@@ -2280,7 +2280,7 @@ are specified in [table 62](#user-content-table-62 ).
 | DMXFrom | [DMXValue](#user-content-attrtype-dmxvalue ) | Start DMX value; The end DMX value is calculated as a DMXFrom of the next channel set – 1 or the maximum value of the current channel function; Default value: 0/1 |
 | PhysicalFrom | [Float](#user-content-attrtype-float ) | Physical start value. Default value is the PhysicalFrom from the parent channel function. |
 | PhysicalTo | [Float](#user-content-attrtype-float ) | Physical end value. Default value is the PhysicalTo from the parent channel function. |
-| WheelSlotIndex | [Int](#user-content-attrtype-int ) | Optional. If the channel function has a link to a wheel and if the channel function attribute indicates wheel slot usage, a corresponding slot index shall be specified. The wheel slot index results from the order of slots of the wheel which is linked in the channel function. The wheel slot index is normalized to 1. Size: 4 bytes |
+| WheelSlotIndex | [Int](#user-content-attrtype-int ) | Optional. If the channel function has a link to a wheel and if the channel function attribute indicates wheel slot usage, a corresponding slot index shall be specified. The wheel slot index results from the order of slots of the wheel which is linked in the channel function. The wheel slot index is 1-based (the first slot has index 1). Size: 4 bytes |
 
 
 </div>
@@ -2289,7 +2289,7 @@ The channel set does not have any children.
 
 ###### Visualization Set
 
-A Visualization Set(XML node `<VisualizationSet>`) defines the physical value range of a visualization attribute for a channel function. It supplements the primary physical range of the channel function with the information required to visualize the resulting device behavior accurately.  The currently defined XML attributes of the visualization set are specified in [table 63](#user-content-table-63 ).
+A Visualization Set (XML node `<VisualizationSet>`) defines the physical value range of a visualization attribute for a channel function. It supplements the primary physical range of the channel function with the information required to visualize the resulting device behavior accurately.  The currently defined XML attributes of the visualization set are specified in [table 63](#user-content-table-63 ).
 
 <div id="table-63">
 
@@ -2689,12 +2689,12 @@ This section has not yet been defined (XML node `<CITP>`).
 like Gobo(n) - Gobo1 and Gobo2 or VideoEffect(n)Parameter(m) -
 VideoEffect1Parameter1 and VideoEffect1Parameter2. Device Type
 Attributes without wildcards (n) or (m) are not enumerated. The
-enumeration starts with 1. Attributes names are
+enumeration starts with 1. Attribute names are
 considered as normalized. The upper and lower case of attribute names is
 not taken into account. The currently defined Device Type Attributes
 are specified in [table A1](#user-content-table-a1).
 
-Note 1: The predefined Device Type Attributes are the preferred to use. At any time user defined attributes can be introduced as well.
+Note 1: The predefined Device Type Attributes are preferred. At any time user defined attributes can be introduced as well.
 
 <div id="table-a1">
 
@@ -2990,7 +2990,7 @@ Note 1: The predefined Device Type Attributes are the preferred to use. At any t
 like Gobo(n) - Gobo1 and Gobo2 or VideoEffect(n)Parameter(m) -
 VideoEffect1Parameter1 and VideoEffect1Parameter2. Device Type
 Attributes without wildcards (n) or (m) are not enumerated. The
-enumeration starts with 1. Attributes names are
+enumeration starts with 1. Attribute names are
 considered as normalized. The upper and lower case of attribute names is
 not taken into account.
 ```
@@ -7930,15 +7930,15 @@ Some attributes are named "[EFFECT]Pulse" (for example Shutter(n)StrobePulse). T
 - The **TimeOffset** VisualizationAttribute is the offset of the end of the pulse from 0, the activation of the channel function, as a percentage of the period T.
 - The **DutyCycle** VisualizationAttribute corresponds to the fraction of one period in which the value is not 0.
 
-![Graph of a Pulse-like attribute and their VisualizationAttribute](media/Pulse.png "Pulse-like attribute and their VisualizationAttribute")
+![Graph of a Pulse-like attribute and their visualization attributes](media/Pulse.png "Pulse-like attribute and their visualization attributes")
 
-*Figure 5. Pulse-like attribute and their VisualizationAttribute*
+*Figure 5. Pulse-like attribute and their visualization attributes*
 
-If there aren't any value given by the user, the TimeOffset and DutyCycle VisualizationAttribute are defaulted to 100%:
+If no value is given by the user, the TimeOffset and DutyCycle visualization attributes default to 100%:
 
-![Graph of a default Pulse-like attribute and their VisualizationAttribute](media/Pulse\_Default.png "default Pulse-like attribute and their VisualizationAttribute")
+![Graph of a default Pulse-like attribute and their visualization attributes](media/Pulse\_Default.png "default Pulse-like attribute and their visualization attributes")
 
-*Figure 6. Default Pulse-like attribute and their VisualizationAttribute*
+*Figure 6. Default Pulse-like attribute and their visualization attributes*
 
 ### PulseClose
 
@@ -7948,15 +7948,15 @@ Some attributes are named "[EFFECT]PulseClose" (for example IrisPulseClose). The
 - The **TimeOffset** VisualizationAttribute is the offset of the end of the pulse from 0, the activation of the channel function, as a percentage of the period T.
 - The **DutyCycle** VisualizationAttribute corresponds to the fraction of one period in which the value is not 0.
 
-![Graph of a PulseClose-like attribute and their VisualizationAttribute](media/PulseClose.png "PulseClose-like attribute and their VisualizationAttribute")
+![Graph of a PulseClose-like attribute and their visualization attributes](media/PulseClose.png "PulseClose-like attribute and their visualization attributes")
 
-*Figure 7. PulseClose-like attribute and their VisualizationAttribute*
+*Figure 7. PulseClose-like attribute and their visualization attributes*
 
-If there aren't any value given by the user, the TimeOffset and DutyCycle VisualizationAttribute are defaulted to 100%:
+If no value is given by the user, the TimeOffset and DutyCycle visualization attributes default to 100%:
 
-![Graph of a default PulseClose-like attribute and their VisualizationAttribute](media/PulseClose\_Default.png "default PulseClose-like attribute and their VisualizationAttribute")
+![Graph of a default PulseClose-like attribute and their visualization attributes](media/PulseClose\_Default.png "default PulseClose-like attribute and their visualization attributes")
 
-*Figure 8. Default PulseClose-like attribute and their VisualizationAttribute*
+*Figure 8. Default PulseClose-like attribute and their visualization attributes*
 
 ### PulseOpen
 
@@ -7966,15 +7966,15 @@ Some attributes are named "[EFFECT]PulseOpen" (for example Frost(n)PulseOpen). T
 - The **TimeOffset** VisualizationAttribute is the offset of the end of the pulse from 0, the activation of the channel function, as a percentage of the period T.
 - The **DutyCycle** VisualizationAttribute corresponds to the fraction of one period in which the value is not 0.
 
-![Graph of a PulseOpen-like attribute and their VisualizationAttribute](media/PulseOpen.png "PulseOpen-like attribute and their VisualizationAttribute")
+![Graph of a PulseOpen-like attribute and their visualization attributes](media/PulseOpen.png "PulseOpen-like attribute and their visualization attributes")
 
-*Figure 9. PulseOpen-like attribute and their VisualizationAttribute*
+*Figure 9. PulseOpen-like attribute and their visualization attributes*
 
-If there aren't any value given by the user, the TimeOffset and DutyCycle VisualizationAttribute are defaulted to 100%:
+If no value is given by the user, the TimeOffset and DutyCycle visualization attributes default to 100%:
 
-![Graph of a default PulseOpen-like attribute and their VisualizationAttribute](media/PulseOpen\_Default.png "default PulseOpen-like attribute and their VisualizationAttribute")
+![Graph of a default PulseOpen-like attribute and their visualization attributes](media/PulseOpen\_Default.png "default PulseOpen-like attribute and their visualization attributes")
 
-*Figure 10. Default PulseOpen-like attribute and their VisualizationAttribute*
+*Figure 10. Default PulseOpen-like attribute and their visualization attributes*
 
 # Annex G. Virtual Channels, Virtual Dimmers, Visual Channels (informative)
 
