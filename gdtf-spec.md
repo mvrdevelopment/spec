@@ -217,7 +217,7 @@ specified in [Table 1](#user-content-table-1 ).
 |String<a id="attrtype-string" />                   | Literal               | Text|
 |Name<a id="attrtype-name" />                       | restricted Literal    | Unique object names; The allowed characters are listed in [AnnexC](#user-content-table-c1) Default value: object type with an index in parent.|
 |Date<a id="attrtype-date" />                       | yyyy-mm-ddThh:mm:ss   |  Date and time corresponding to UTC +00:00 (Coordinated Universal Time): yyyy – year, mm – month, dd – day, hh – hours (24 format), mm – minutes, ss – seconds. Example: “2016-06-21T11:22:48” |
-|Node<a id="attrtype-node" />                       | Name.Name.Name...     | Link to an element: “Name” is the value of the attribute “Name” of a defined XML node. The starting point defines each attribute separately. |
+|Node<a id="attrtype-node" />                       | Name.Name.Name...     | Link to an element: “Name” is the value of the attribute “Name” of a defined XML node. The starting point is given in the description of each XML attribute of type Node. |
 |ColorCIE<a id="attrtype-colorcie" />               | floatx, floaty,floatY       | CIE color representation xyY 1931|
 |Vector3<a id="attrtype-vector3" />                 |  {float,float,float} | Vector with 3 float components|
 |Matrix<a id="attrtype-matrix" />                   |  {float,float,float,float} <br/>{float,float,float,float} <br/>{float,float,float,float} <br/>{float,float,float,float} |  The transformation matrix consists 4 x 4 floats. Stored in a row-major order. For example, each row of the matrix is stored as a 4- component vector. The mathematical definition of the matrix is in a column-major order. For example, the matrix rotation is stored in the first three columns, and the translation is stored in the 4th column. The metric system consists of the Right- handed Cartesian Coordinates XYZ:<br/>X – from left (-X) to right (+X),<br/>Y – from the outside of the monitor (-Y) to the inside of the monitor (+Y),<br/>Z – from bottom (-Z) to top (+Z). 0,0,0 – center base. |
@@ -456,9 +456,9 @@ in [table 9](#user-content-table-9 ).
 | Name               | [Name](#user-content-attrtype-name )         | The unique name of the attribute. |
 | Label              | [String](#user-content-attrtype-string )     | Name of the attribute for the user. |
 | Pretty             | [String](#user-content-attrtype-string )     | The short name of the attribute. |
-| ActivationGroup    | [Node](#user-content-attrtype-node )         | Optional link to the activation group. The starting point is the [activation groups](#user-content-activation-groups ) node. |
-| Feature            | [Node](#user-content-attrtype-node )         | Link to the corresponding feature. The starting point is the [feature groups](#user-content-feature-groups ) node. |
-| MainAttribute      | [Node](#user-content-attrtype-node )         | Optional link to the main attribute. The starting point is the [attribute](#user-content-attribute ) node. |
+| ActivationGroup    | [Node](#user-content-attrtype-node )         | Optional. Link to the activation group. Starting point: [activation groups](#user-content-activation-groups ). |
+| Feature            | [Node](#user-content-attrtype-node )         | Link to the corresponding feature. Starting point: [feature groups](#user-content-feature-groups-1 ). |
+| MainAttribute      | [Node](#user-content-attrtype-node )         | Optional. Link to the main attribute. Starting point: [attributes](#user-content-attributes ). |
 | PhysicalUnit       | [Enum](#user-content-attrtype-enum )         | The currently defined unit values are: “None”, “Percent”, “Length” (m), “Mass” (kg), “Time” (s), “Temperature” (K), “LuminousIntensity”(cd), “Angle” (degree), “Force” (N), “Frequency” (Hz), “Current” (A), “Voltage” (V), “Power” (W), “Energy” (J), “Area” (m2), “Volume” (m3), “Speed” (m/s), “Acceleration” (m/s2), “AngularSpeed” (degree/s), “AngularAccc” (degree/s2), “WaveLength” (nm), “ColorComponent”. Default: “None”. |
 | Color              | [ColorCIE](#user-content-attrtype-colorcie ) | Optional. Defines the color for the attribute. |
 | Definition         | [String](#user-content-attrtype-string )     | Optional. Description of what the attribute defines.  |
@@ -547,7 +547,7 @@ currently defined XML attributes of the wheel slot are specified in
 |----|----|----|
 | Name               | [String](#user-content-attrtype-string )        | The name of the wheel slot                                                                                                                                                                                                                                                                                                 |
 | Color              | [ColorCIE](#user-content-attrtype-colorcie )   | Color of the wheel slot, Default value: {0.3127, 0.3290, 100.0 } (white) For Y give relative value compared to overall output defined in property Luminous Flux of related Beam Geometry (transmissive case).                                                                                                                     |
-| Filter             | [Node](#user-content-attrtype-node )       | Optional. Link to filter in the physical description, Starting point: Filter Collect                                                                                                                                                                                                       |
+| Filter             | [Node](#user-content-attrtype-node )       | Optional. Link to a filter in the physical description. Starting point: [filter collect](#user-content-filter-collect ). |
 | MediaFileName      | [Resource](#user-content-attrtype-resource ) | Optional. PNG file name without extension containing image for specific gobos etc. <br />- Maximum resolution of picture: 1024x1024<br />- Recommended resolution of gobo: 256x256<br />- Recommended resolution of animation wheel: 256x256<br /> - Recommended resolution of media server content thumbnails: 256x256<br />These resource files are located in a folder called `./wheels` in the zip archive. Default value: empty. |
 | BeamInfluence      | [Enum](#user-content-attrtype-enum )   | Optional. Describes how the slot is affecting the beam. Currently defined values are "Open" - the slot is not affecting the beam, "Closed" - the slot is completely blocking the beam.|
 | Duration           | [Float](#user-content-attrtype-float )    | Optional. Duration of a media content. The decimal places represent milliseconds, not frames. Unit: seconds |
@@ -574,7 +574,7 @@ called [Prism Facet](#user-content-prism-facet ). If the wheel slot describes
 an AnimationSystem it has to have one child called
 [AnimationSystem](#user-content-animation-system).
 
-The [attribute](#annex-a-normative-attribute-definitions) of a parent channel
+The [attribute](#user-content-annex-a-normative-standard-attribute-list ) of a parent channel
 function in the linked channel set defines which XML attributes of a wheel slot
 should be used and in what order of importance:
 
@@ -1485,7 +1485,7 @@ the Beam are specified in [table 41](#user-content-table-41 ).
 | BeamRadius          | [Float](#user-content-attrtype-float )   | Beam radius on starting point. Default value: 0.05; Unit: meter.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | BeamType            | [Enum](#user-content-attrtype-enum )     | Beam Type; Specified values: "Wash", "Spot", "None", "Rectangle", "PC", "Fresnel", "Glow". Default value "Wash"
 | ColorRenderingIndex | [Uint](#user-content-attrtype-uint )     | The CRI according to TM-30 is a quantitative measure of the ability of the light source showing the object color naturally as it does as daylight reference. Size 1 byte. Default value 100.                                                                                                                                                                                                                                                                                                                                                             |
-| EmitterSpectrum     | [Node](#user-content-attrtype-node )     | Optional link to emitter in the physical description; use this to define the white light source of a subtractive color mixing system or the color for the beam when no color mixing is defined. Starting point: Emitter Collect; Default spectrum is a Black-Body with the defined ColorTemperature.                                                                                                                                                                                                                                                                                                                                                                   |
+| EmitterSpectrum     | [Node](#user-content-attrtype-node )     | Optional. Link to an emitter in the physical description. Use this to define the white light source of a subtractive color mixing system or the color of the beam when no color mixing is defined. Default value: a blackbody spectrum with the defined ColorTemperature. Starting point: [emitter collect](#user-content-emitter-collect ). |
 | Photometric     | [Resource](#user-content-attrtype-resource )     | Optional. File name without extension and without subfolder containing description of the IES or EULUMDAT file in the subfolder `./photometric/`.                                                                                                                                                                                                                                                                                                                                                                |
 
 </div>
@@ -1630,7 +1630,7 @@ defined XML attributes of the laser are specified in [table 46](#user-content-ta
 | ColorType <a id="attrtype-colortype" />         | [Enum](#user-content-attrtype-enum )      | The currently defined unit values are: “RGB”, “SingleWaveLength”,  Default: RGB.                               |
 | Color              | [Float](#user-content-attrtype-float)     | Required if [ColorType](#user-content-attrtype-colortype) is "SingleWaveLength"; Unit:nm (nanometers)                                            |
 | OutputStrength     | [Float](#user-content-attrtype-float)     | Output Strength of the Laser; Unit: Watt                                                              |
-| Emitter            | [Node](#user-content-attrtype-node )      | Optional link to the emitter group. The starting point is the [Emitter Collect](#user-content-emitter-collect ). |
+| Emitter            | [Node](#user-content-attrtype-node )      | Optional. Link to an emitter in the physical description. Starting point: [emitter collect](#user-content-emitter-collect ). |
 | BeamDiameter       | [Float](#user-content-attrtype-float)     | Beam diameter where it leaves the projector; Unit: meter                                            |
 | BeamDivergenceMin  | [Float](#user-content-attrtype-float)     | Minimum beam divergence; Unit: mrad  (milliradian)                                                             |
 | BeamDivergenceMax  | [Float](#user-content-attrtype-float)     | Maximum beam divergence; Unit: mrad  (milliradian)                                                             |
@@ -1796,8 +1796,8 @@ currently defined XML attributes of a pin patch are specified in [table
 
 | XML Attribute Name  | Value Type                               | Description                                                                                            |
 |----|----|----|
-| FromWiringObject | [Node](#user-content-attrtype-node )     | Link to the source wiring object. When `PinPatch` is a child of `Conductors`, this attribute is required and the link is resolved relative to the enclosing `Cable`. When `PinPatch` is a child of `WiringObject`, omit this attribute. The parent is the source wiring object. |
-| ToWiringObject   | [Node](#user-content-attrtype-node )     | Link to the destination wiring object. When `PinPatch` is a child of `Conductors`, this attribute is required and the link is resolved relative to the enclosing `Cable`. |
+| FromWiringObject | [Name](#user-content-attrtype-name )     | Name of the source wiring object. When `PinPatch` is a child of `Conductors`, this attribute is required. When `PinPatch` is a child of `WiringObject`, omit this attribute. The parent is the source wiring object. |
+| ToWiringObject   | [Name](#user-content-attrtype-name )     | Name of the destination wiring object. When `PinPatch` is a child of `Conductors`, this attribute is required. |
 | FromPin          | [Int](#user-content-attrtype-int )       | Pin number on the source wiring object. |
 | ToPin            | [Int](#user-content-attrtype-int )       | Pin number on the destination wiring object. |
 
@@ -2143,7 +2143,7 @@ defined XML attributes of the DMX channel are specified in [table
 |----|----|----|
 | DMXBreak           | [Uint](#user-content-attrtype-uint )         | Number of the DMXBreak; Default value: 1; Special value: “Overwrite” – means that this number will be overwritten by Geometry Reference; Size: 1 byte                                                         |
 | Offset             | [Array of Int](#user-content-attrtype-int )  | Relative addresses of the current DMX channel from highest to least significant; Separator of values is ","; Special value: “None” – does not have any addresses; Default value: “None”; Size per int: 4 bytes |
-| InitialFunction    | [Node](#user-content-attrtype-node )         | Link to the channel function that will be activated by default for this DMXChannel. Default value is the first channel function of the first logical channel of this DMX channel.                                                                                                                            |
+| InitialFunction    | [Node](#user-content-attrtype-node )         | Link to the channel function that is activated by default for this DMX channel. Default value: the first channel function of the first logical channel of this DMX channel. Starting point: [DMX channel collect](#user-content-dmx-channel-collect ) of the same mode. |
 | Highlight          | [DMXValue](#user-content-attrtype-dmxvalue ) | Highlight value for current channel; Special value: “None”. Default value: “None”.                                                                                                                             |
 | Geometry           | [Name](#user-content-attrtype-name )         | Name of the geometry the current channel controls. |
 
@@ -2182,7 +2182,7 @@ logical channel are specified in [table 59](#user-content-table-59 ).
 
 | XML Attribute Name | Value Type                          | Description                                                                                                                                                                                  |
 |----|----|----|
-| Attribute          | [Node](#user-content-attrtype-node )   | Link to the attribute; The starting point is the Attribute Collect (see [Annex A](#user-content-annex-a-normative-attribute-definitions)).                                                              |
+| Attribute          | [Node](#user-content-attrtype-node )   | Link to the attribute. Standard attributes are listed in [Annex A](#user-content-annex-a-normative-standard-attribute-list ). Starting point: [attributes](#user-content-attributes ). |
 | Snap               | [Enum](#user-content-attrtype-enum )   | If snap is enabled, the logical channel will not fade between values. Instead, it will jump directly to the new value.; Value: “Yes”, “No”, “On”, “Off”. Default value: “No”                 |
 | Master             | [Enum](#user-content-attrtype-enum )   | Defines if all the subordinate channel functions react to a Group Control defined by the control system. Values: “None”, “Grand”, “Group”; Default value: “None”.                            |
 | MibFade            | [Float](#user-content-attrtype-float ) | Minimum fade time for moves in black action. MibFade is defined for the complete DMX range. Default value: 0; Unit: second                                                                   |
@@ -2208,7 +2208,7 @@ currently defined XML attributes of channel function are specified in
 | XML Attribute Name | Value Type                                   | Description                                                                                                                                                   |
 |----|----|----|
 | Name               | [Name](#user-content-attrtype-name )         | Unique name; Default value: Name of Attribute and 1-based index of Channel Function inside the Logical Channel, separated by a space; Example: "Dimmer 1".                                                                                 |
-| Attribute          | [Node](#user-content-attrtype-node )         | Link to attribute; Starting point is the attributes node. Default value: “NoFeature”.                                                                         |
+| Attribute          | [Node](#user-content-attrtype-node )         | Link to the attribute. Default value: “NoFeature”. Starting point: [attributes](#user-content-attributes ). |
 | OriginalAttribute  | [String](#user-content-attrtype-string )     | The manufacturer's original name of the attribute; Default: empty                                                                                             |
 | DMXFrom            | [DMXValue](#user-content-attrtype-dmxvalue ) | Start DMX value; The end DMX value is calculated as a DMXFrom of the next channel function – 1 or the maximum value of the DMX channel. Default value: "0/1". |
 | Default            | [DMXValue](#user-content-attrtype-dmxvalue ) | Default DMX value of channel function when activated by the control system. Default value: value of the DMXFrom field                                         |
@@ -2216,16 +2216,16 @@ currently defined XML attributes of channel function are specified in
 | PhysicalTo         | [Float](#user-content-attrtype-float )       | Physical end value; Default value: 1                                                                                                                          |
 | RealFade           | [Float](#user-content-attrtype-float )       | Time in seconds to move from min to max of the Channel Function; Default value: 0                                                                             |
 | RealAcceleration   | [Float](#user-content-attrtype-float )       | Time in seconds to accelerate from stop to maximum velocity; Default value: 0                                                                                 |
-| Wheel              | [Node](#user-content-attrtype-node )         | Optional. Link to a wheel; Starting point: Wheel Collect                                                                                                      |
-| Emitter            | [Node](#user-content-attrtype-node )         | Optional. Link to an emitter in the physical description; Starting point: Emitter Collect                                                                     |
-| Filter             | [Node](#user-content-attrtype-node )         | Optional. Link to a filter in the physical description; Starting point: Filter Collect                                                                        |
-| ColorSpace         | [Node](#user-content-attrtype-node )         | Optional. Link to a color space in the physical description; Starting point: Physical Descriptions Collect                                                    |
-| Gamut              | [Node](#user-content-attrtype-node )         | Optional. Link to a gamut in the physical description; Starting point: Gamut Collect                                                                          |
-| ModeMaster         | [Node](#user-content-attrtype-node )         | Optional. Link to DMX Channel or Channel Function; Starting point Mode.                                                                                   |
+| Wheel              | [Node](#user-content-attrtype-node )         | Optional. Link to a wheel. Starting point: [wheel collect](#user-content-wheel-collect ). |
+| Emitter            | [Node](#user-content-attrtype-node )         | Optional. Link to an emitter in the physical description. Starting point: [emitter collect](#user-content-emitter-collect ). |
+| Filter             | [Node](#user-content-attrtype-node )         | Optional. Link to a filter in the physical description. Starting point: [filter collect](#user-content-filter-collect ). |
+| ColorSpace         | [Node](#user-content-attrtype-node )         | Optional. Link to a color space in the physical description. Starting point: [color space collect](#user-content-color-space-collect ). |
+| Gamut              | [Node](#user-content-attrtype-node )         | Optional. Link to a gamut in the physical description. Starting point: [gamut collect](#user-content-gamut-collect ). |
+| ModeMaster         | [Node](#user-content-attrtype-node )         | Optional. Link to a DMX channel or a channel function. Starting point: [DMX channel collect](#user-content-dmx-channel-collect ) of the same mode. |
 | ModeFrom           | [DMXValue](#user-content-attrtype-dmxvalue ) | Only used together with ModeMaster; DMX start value; Default value: 0/1                                                                                       |
 | ModeTo             | [DMXValue](#user-content-attrtype-dmxvalue ) | Only used together with ModeMaster; DMX end value; Default value: 0/1                                                                                         |
 | ModeDefault        | [DMXValue](#user-content-attrtype-dmxvalue ) | Only used together with ModeMaster; DMX default value for the DMX Channel or Channel Function linked via ModeMaster. This value is applied only if the DMX value cannot be determined based on physical value or wheel slot index; Default value: 0/1                                                                                         |
-| DMXProfile         | [Node](#user-content-attrtype-node )         | Optional link to DMX Profile; Starting point: DMX Profile Collect                                                                                             |
+| DMXProfile         | [Node](#user-content-attrtype-node )         | Optional. Link to a DMX profile. Starting point: [DMX profile collect](#user-content-dmx-profile-collect ). |
 | Min                | [Float](#user-content-attrtype-float )       | Minimum Physical Value that will be used for the DMX Profile. Default: Value from PhysicalFrom                                                                |
 | Max                | [Float](#user-content-attrtype-float )       | Maximum Physical Value that will be used for the DMX Profile. Default: Value from PhysicalTo                                                                  |
 | CustomName         | [String](#user-content-attrtype-string )     | Custom Name that can he used do adress this channel function with other command based protocols like OSC. Default: Node Name of the Channel function Example: Head_Dimmer.Dimmer.Dimmer   |
@@ -2300,8 +2300,8 @@ A Visualization Set(XML node `<VisualizationSet>`) defines the physical value ra
 | Name | [Name](#user-content-attrtype-name ) | The name of the visualization set. |
 | PhysicalFrom | [Float](#user-content-attrtype-float ) | Physical start value |
 | PhysicalTo | [Float](#user-content-attrtype-float ) | Physical end value |
-| VisualizationAttribute | [Node](#user-content-attrtype-node ) | Link to the visualization attribute. Starting Point: Attribute |
-| DMXProfile | [Node](#user-content-attrtype-node ) | Optional link to the DMX Profile; Starting Point: DMX Profile Collect |
+| VisualizationAttribute | [Name](#user-content-attrtype-name ) | Name of a [visualization attribute](#user-content-visualization-attribute ) of the attribute that is linked by the parent channel function. |
+| DMXProfile | [Node](#user-content-attrtype-node ) | Optional. Link to a DMX profile. Starting point: [DMX profile collect](#user-content-dmx-profile-collect ). |
 
 
 </div>
@@ -2354,8 +2354,8 @@ XML attributes of the relations are specified in [table 64](#user-content-table-
 | XML Attribute Name | Value Type                               | Description                                                      |
 |----|----|----|
 | Name               | [Name](#user-content-attrtype-name )     | The unique name of the relation                                  |
-| Master             | [Node](#user-content-attrtype-node )     | Link to the master DMX channel; Starting point: Mode         |
-| Follower           | [Node](#user-content-attrtype-node )     | Link to the following channel function; Starting point: Mode |
+| Master             | [Node](#user-content-attrtype-node )     | Link to the master DMX channel. Starting point: [DMX channel collect](#user-content-dmx-channel-collect ) of the same mode. |
+| Follower           | [Node](#user-content-attrtype-node )     | Link to the following channel function. Starting point: [DMX channel collect](#user-content-dmx-channel-collect ) of the same mode. |
 | Type               | [Enum](#user-content-attrtype-enum )     | Type of the relation; Values: “Multiply”, “Override”             |
 
 
@@ -2435,7 +2435,7 @@ defined XML attributes of the macro are specified in [table
 | XML Attribute Name | Value Type                        | Description                   |
 |----|----|----|
 | Name               | [Name](#user-content-attrtype-name ) | The unique name of the macro. |
-| ChannelFunction    | [Node](#user-content-attrtype-node ) | Optional. Link to channel function; Starting point [DMX Mode](#user-content-dmx-mode) |
+| ChannelFunction    | [Node](#user-content-attrtype-node ) | Optional. Link to a channel function. Starting point: [DMX channel collect](#user-content-dmx-channel-collect ) of the same mode. |
 
 
 </div>
@@ -2492,7 +2492,7 @@ are specified in [table 68](#user-content-table-68 ).
 | XML Attribute Name | Value Type                                | Description                                                                                  |
 |----|----|----|
 | Value              | [DMXValue](#user-content-attrtype-dmxvalue ) | Value of the DMX channel                                                                     |
-| DMXChannel         | [Node](#user-content-attrtype-node )         | Link to a DMX channel. Starting node [DMX Channel collect](#user-content-dmx-channel-collect ). |
+| DMXChannel         | [Node](#user-content-attrtype-node )         | Link to a DMX channel. Starting point: [DMX channel collect](#user-content-dmx-channel-collect ) of the same mode. |
 
 
 </div>
