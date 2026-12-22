@@ -2346,7 +2346,7 @@ relation collect has a list of a [relation](#user-content-relation ).
 ##### Relation
 
 This section defines the relation between the master DMX channel and the
-following logical channel (XML node `<Relation>`). The currently defined
+following channel function (XML node `<Relation>`). The currently defined
 XML attributes of the relations are specified in [table 64](#user-content-table-64 ).
 
 <div id="table-64">
