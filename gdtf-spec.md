@@ -2145,7 +2145,7 @@ defined XML attributes of the DMX channel are specified in [table
 | Offset             | [Array of Int](#user-content-attrtype-int )  | Relative addresses of the current DMX channel from highest to least significant; Separator of values is ","; Special value: “None” – does not have any addresses; Default value: “None”; Size per int: 4 bytes |
 | InitialFunction    | [Node](#user-content-attrtype-node )         | Link to the channel function that will be activated by default for this DMXChannel. Default value is the first channel function of the first logical channel of this DMX channel.                                                                                                                            |
 | Highlight          | [DMXValue](#user-content-attrtype-dmxvalue ) | Highlight value for current channel; Special value: “None”. Default value: “None”.                                                                                                                             |
-| Geometry           | [Node](#user-content-attrtype-node )         | Link to the geometry the current channel controls; Starting point: Geometry Collect |
+| Geometry           | [Name](#user-content-attrtype-name )         | Name of the geometry the current channel controls. |
 
 If the Offset is set as None the resolution for the DMX Channel is 16bit.
 
@@ -2323,7 +2323,7 @@ are specified in [table xx](#user-content-table-xx ).
 | DMXFrom | [DMXValue](#user-content-attrtype-dmxvalue ) | Start DMX value; The end DMX value is calculated as a DMXFrom of the next PhotometricSet – 1 or the maximum value of the current channel function; Default value: 0/1 |
 | PhotometricFrom | [Node](#user-content-attrtype-node) | Photometric start value to start interpolating to. function. |
 | PhotometricTo | [Node](#user-content-attrtype-node) | Photometric end value.  function. |
-| Beam | [Node](#user-content-attrtype-node ) | Optional. Link to the beam geometry this photometric set applies to; Starting point: Geometry Collect |
+| Beam | [Name](#user-content-attrtype-name ) | Optional. Name of the beam geometry this photometric set applies to. |
 
 
 
