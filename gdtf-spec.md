@@ -144,11 +144,19 @@ Only the STORE (no compression, method 0) and DEFLATE (method 8) compression met
 No other compression methods are permitted.
 The archive shall not use encryption, password protection, or digital signature features.
 Some of the resource files are located in a folder
-structure. There are two folders defined: "./wheels" and "./models". The
-folder "./models" has subfolders for a better structural overview:
+structure. There are three folders defined: "./wheels", "./models" and
+"./photometric". The folder "./models" has subfolders for a better structural
+overview:
 - ./models/3ds
+- ./models/3ds_low
+- ./models/3ds_high
 - ./models/gltf
+- ./models/gltf_low
+- ./models/gltf_high
 - ./models/svg
+- ./models/svg_side
+- ./models/svg_front
+- ./models/svg_bottom
 
 The description.xml file
 contains the description of the device type and all Modes as well as
@@ -178,6 +186,8 @@ all firmware revisions of the device.
 ./models/svg_side/yoke.svg
 ./models/svg_front/base.svg
 ./models/svg_front/yoke.svg
+./models/svg_bottom/base.svg
+./models/svg_bottom/yoke.svg
 ./photometric/lamp1.ies
 ./photometric/lamp1.ldt
 
@@ -1700,7 +1710,7 @@ for these geometries.
 
 As children, the Geometry Type Reference has a list of [Breaks](#break). The
 count of the children depends on the number of different breaks in the DMX
-channels of the referenced geometry. The breaks are collected across all modes of the device type. Each mode uses only the breaks children that correspond to the DMX breaks of its own DMX channels. [Listing
+channels of the referenced geometry. The breaks are collected across all modes of the device type. Each mode uses only the break children that correspond to the DMX breaks of its own DMX channels. [Listing
 Breaks](#user-content-listing-breaks) shows an example where referenced
 geometry has DMX channels with DMX break 1 and 2, the geometry reference has to
 have 2 children. The first child with DMX offset for DMX break 1 and the second
@@ -1719,7 +1729,8 @@ child for DMX break 2.
 
 If one or more of the DMX channels of the referenced geometry have the special
 value “Overwrite” as a DMX break, the DMX break for those channels and the DMX
-offsets need to be defined and it must be the last child of the list of Breaks.
+offsets need to be defined in an additional `<Break>`, which must be the last child
+of the geometry reference.
 
 <div id="listing-breaks-overwrite">
 
@@ -1729,7 +1740,7 @@ offsets need to be defined and it must be the last child of the list of Breaks.
 <GeometryReference Geometry="Pixel" Name="Reference 1" Position="{1.000000,0.000000,0.000000,0.000000}{0.000000,1.000000,0.000000,0.000000}{0.000000,0.000000,1.000000,0.000000}{0,0,0,1}">
     <Break DMXBreak="1" DMXOffset="1"/>
     <Break DMXBreak="2" DMXOffset="1"/>
-    <Break DMXBreak="1" DMXOffset="2"/>
+    <Break DMXBreak="1" DMXOffset="2"/> <!-- Overwrite: used for the DMX channels with DMXBreak="Overwrite" -->
 </GeometryReference>
 ```
 
@@ -1838,7 +1849,7 @@ The currently defined XML attributes of the cable geometry are specified in
 | LengthMax          | [Float](#user-content-attrtype-float )   | Maximum supported cable length. Unit: meter. Default value: 0.             |
 | LengthArbitrary    | [Enum](#user-content-attrtype-enum )     | Indication whether an arbitrary length is available. The currently defined values are: "True", "False". Default: "False". |
 | Diameter           | [Float](#user-content-attrtype-float )   | Outer shell diameter. Unit: meter. Default value: 0.             |
-| WeightPerMeter     | [Float](#user-content-attrtype-float )   | Optional. Weight per meter. Unit: kilogram.         |
+| WeightPerMeter     | [Float](#user-content-attrtype-float )   | Optional. Weight per meter. Unit: kilogram per meter (kg/m).         |
 | AvailableLengths   | [Array of Float](#user-content-attrtype-float )  | Optional. Array of available cable lengths. Unit: meter. Separator of values is ",". |
 | InstallationRating | [String](#user-content-attrtype-string ) | Optional rating such as plenum, riser, outdoor, touring, or manufacturer-specific text. |
 
@@ -2184,7 +2195,7 @@ only one logical channel with the same attribute can reference the same
 geometry at a time. The name of a Logical Channel cannot be user-defined
 and is equal to the linked attribute name. The XML node of the logical
 channel is `<LogicalChannel>`. The currently defined XML attributes of the
-logical channel are specified in [table 59](#user-content-table-60 ).
+logical channel are specified in [table 60](#user-content-table-60 ).
 
 <div id="table-60">
 
@@ -2371,7 +2382,7 @@ described in XML.
 
 #### Listing *Mode With Relations*
 
-```
+```xml
 <Mode Name="Default" Geometry="Body">
 
    <DMXChannels>  
@@ -2384,19 +2395,19 @@ described in XML.
                </ChannelFunction>  
            </LogicalChannel>  
        </DMXChannel>  
-       <DMXChannel DMXBreak="Overwrite" Offset="1" Default="255/1" Highlight="255/1" Geometry="Pixel">  
+       <DMXChannel DMXBreak="Overwrite" Offset="1" Highlight="255/1" Geometry="Pixel">  
            <LogicalChannel Attribute="ColorAdd_R">  
-               <ChannelFunction Attribute="ColorAdd_R" DMXFrom="0/1"/>  
+               <ChannelFunction Attribute="ColorAdd_R" DMXFrom="0/1" Default="255/1"/>  
            </LogicalChannel>  
        </DMXChannel>  
-       <DMXChannel DMXBreak="Overwrite" Offset="2" Default="255/1" Highlight="255/1" Geometry="Pixel">  
+       <DMXChannel DMXBreak="Overwrite" Offset="2" Highlight="255/1" Geometry="Pixel">  
            <LogicalChannel Attribute="ColorAdd_G">  
-               <ChannelFunction Attribute="ColorAdd_G" DMXFrom="0/1"/>  
+               <ChannelFunction Attribute="ColorAdd_G" DMXFrom="0/1" Default="255/1"/>  
            </LogicalChannel>  
        </DMXChannel>  
-       <DMXChannel DMXBreak="Overwrite" Offset="3" Default="255/1" Highlight="255/1" Geometry="Pixel">  
+       <DMXChannel DMXBreak="Overwrite" Offset="3" Highlight="255/1" Geometry="Pixel">  
            <LogicalChannel Attribute="ColorAdd_B">  
-               <ChannelFunction Attribute="ColorAdd_B" DMXFrom="0/1"/>  
+               <ChannelFunction Attribute="ColorAdd_B" DMXFrom="0/1" Default="255/1"/>  
            </LogicalChannel>  
        </DMXChannel>  
    </DMXChannels>  
@@ -2562,8 +2573,11 @@ protocol collect currently does not have any XML attributes (XML node
 ### RDM Section
 
 If the device supports the RDM protocol, this section defines the
-corresponding information (XML node `<DTRDM>`). The currently defined XML
-attributes of RDM are specified in [table 71](#user-content-table-71 ).
+corresponding information (XML node `<DTRDM>`). The RDM section is optional.
+If it is present, the attributes ManufacturerID and DeviceModelID are
+required, and the section must contain at least one `<SoftwareVersionID>`.
+The currently defined XML attributes of RDM are specified in
+[table 71](#user-content-table-71 ).
 
 <div id="table-71">
 
@@ -2583,7 +2597,7 @@ The ManufacturerID corresponds to the RDM "ESTA Manufacturer ID".
 The DeviceModelID corresponds to the RDM "Device Model ID" in PID 0x0060 DEVICE_INFO.
 
 
-As children the DTRDM has a list of `SoftwareVersionID`.
+As children the DTRDM has a list of `SoftwareVersionID`, with at least one entry.
 
 #### SoftwareVersionID
   
@@ -2605,12 +2619,13 @@ The currently defined XML attributes are specified in [table 72](#user-content-t
 
 The Value of SoftwareVersionID corresponds to the RDM "Software Version ID" in PID 0x0060 DEVICE_INFO.
 
-As children the SoftwareVersionID has a list of `DMXPersonality`.
+As children the SoftwareVersionID has an optional list of `DMXPersonality`.
 
 ##### DMXPersonality
 
-To define the supported software versions add an XML node
-`<DMXPersonality>`. The currently defined XML attributes are specified in
+DMXPersonality is optional. To define the DMX personalities supported by a
+software version, add an XML node `<DMXPersonality>` for each personality.
+The currently defined XML attributes are specified in
 [table 73](#user-content-table-73 ).
 
 <div id="table-73">
@@ -2620,7 +2635,7 @@ To define the supported software versions add an XML node
 | XML Attribute Name | Value Type                        | Description                                                       |
 |----|----|----|
 | Value              | [Hex](#user-content-attrtype-hex )   | Hex Value of the DMXPersonality                                   |
-| Mode            | [Name](#user-content-attrtype-name ) | Link to the Mode that can be used with this software version. |
+| Mode            | [Name](#user-content-attrtype-name ) | Link to the Mode that corresponds to this DMX personality.    |
 
 
 </div>
@@ -2723,7 +2738,7 @@ Type Attribute. At any time user defined attributes can be introduced as well.
 | Rot\_Z                           | Defines rotation around Z axis.                                                                                                                                                                                                                                                                           |
 | Scale\_X                         | Scaling on X axis.                                                                                                                                                                                                                                                                                        |
 | Scale\_Y                         | Scaling on Y axis.                                                                                                                                                                                                                                                                                        |
-| Scale\_Z                         | Scaling on Y axis.                                                                                                                                                                                                                                                                                        |
+| Scale\_Z                         | Scaling on Z axis.                                                                                                                                                                                                                                                                                        |
 | Scale\_XYZ                       | Unified scaling on all axis.                                                                                                                                                                                                                                                                              |
 | Gobo(n)                          | The device's gobo wheel (n). This is the main attribute of gobo wheel’s (n) wheel control. Selects gobos in gobo wheel (n). A different channel function sets the angle of the indexed position in the selected gobo or the angular speed of its continuous rotation.                                    |
 | Gobo(n)SelectSpin                | Selects gobos whose rotation is continuous in gobo wheel (n) and controls the angular speed of the gobo’s spin within the same channel function. If there is more than one gobo wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled.                 |
@@ -2872,7 +2887,7 @@ Type Attribute. At any time user defined attributes can be introduced as well.
 | Prism(n)                         | The device’s prism wheel (n). Selects prisms in prism wheel (n). A different channel function sets the angle of the indexed position in the selected prism or the angular speed of its continuous rotation. This is the main attribute of prism wheel’s (n) wheel control.                               |
 | Prism(n)SelectSpin               | Selects prisms whose rotation is continuous in prism wheel (n) and controls the angular speed of the prism’s spin within the same channel function.                                                                                                                                                       |
 | Prism(n)Macro                    | Macro functions of prism wheel (n).                                                                                                                                                                                                                                                                       |
-| Prism(n)Pos                      | Controls angle of indexed rotation of prisms in prism wheel (n). This is the main attribute of prism wheel’s 1 wheel slot control.                                                                                                                                                                        |
+| Prism(n)Pos                      | Controls angle of indexed rotation of prisms in prism wheel (n). This is the main attribute of prism wheel (n) wheel slot control.                                                                                                                                                                        |
 | Prism(n)PosRotate                | Controls the speed and direction of continuous rotation of prisms in prism wheel (n).                                                                                                                                                                                                                     |
 | Effects(n)                       | Generically predefined macros and effects of a device.                                                                                                                                                                                                                                                   |
 | Effects(n)Rate                   | Frequency of running effects.                                                                                                                                                                                                                                                                             |
@@ -2884,6 +2899,7 @@ Type Attribute. At any time user defined attributes can be introduced as well.
 | BeamShaper                       | Activates device's beam shaper.                                                                                                                                                                                                                                                    |
 | BeamShaperMacro                  | Predefined presets for device's beam shaper positions.                                                                                                                                                                                                                                                   |
 | BeamShaperPos                    | Indexing of device's beam shaper.                                                                                                                                                                                                                                                                        |
+| BeamShaperPosRotate              | Continuous rotation of device's beam shaper.                                                                                                                                                                                                                                                             |
 | Zoom                             | Controls the spread of the device's beam/spot.                                                                                                                                                                                                                                                           |
 | ZoomMode                         | Changes modes of the device´s zoom.                                                                                                                                                                                                                                                                      |
 | ZoomModeSpot                     | Selects spot mode of zoom.                                                                                                                                                                                                                                                                                |
@@ -3199,7 +3215,7 @@ not taken into account.
       Name="TiltMode"
       Pretty="Tilt Mode"
       Feature="Position.PanTilt"
-      Definition="Selects device's pan mode. Selects between a limited tilt range (e.g. -130 to 130) or a continuous tilt range."
+      Definition="Selects device's tilt mode. Selects between a limited tilt range (e.g. -130 to 130) or a continuous tilt range."
       Explanation="For devices that allow different modes of tilt behavior, use this attribute to describe the behavior."
       Label="Tilt Mode"
       UseEmitter="False"
@@ -3918,7 +3934,7 @@ not taken into account.
       PhysicalUnit="Percent"
       Pretty="Anim System"
       Definition="This is the main attribute of the animation system insertion control. Controls the insertion of the device's animation system in the light output. Is used for animation effects where a disk is inserted into the light output."
-      Explanation="Use this attribute to select or engage an animation wheel for devices that provide animation selection on one channel and animation rotation/indexing on another channel(s). The actual animator selection way - continuous or steps (when continuous, you can freely index the animation wheel) is defined via physical properties of channel sets of this attribute. If there is more than one animation wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled."
+      Explanation="Use this attribute to select or engage an animation system for devices that provide animation selection on one channel and animation rotation/indexing on another channel(s). The actual animator selection way - continuous or steps (when continuous, you can freely index the animation system) is defined via physical properties of channel sets of this attribute. If there is more than one animation system the wild-card (n) will be incremented and the number then indicates which animation system will be controlled."
       Label="Animation System"
       UseEmitter="False"
       UseFilter="False"
@@ -4032,7 +4048,7 @@ not taken into account.
       PhysicalUnit="Angle"
       Pretty="Anim System Pos"
       Definition="This is the main attribute of the animation system spinning control. Controls angle of indexed rotation of animation system (n) disk."
-      Explanation="This attribute allows to set indexed position (angle) of a animation wheel and is typically used together with AnimationSystem(n) attribute which selects/engages the animation. If there is more than one animation wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled."
+      Explanation="This attribute allows to set indexed position (angle) of an animation system and is typically used together with AnimationSystem(n) attribute which selects/engages the animation. If there is more than one animation system the wild-card (n) will be incremented and the number then indicates which animation system will be controlled."
       Label="Animation System Pos"
       UseEmitter="False"
       UseFilter="False"
@@ -4049,7 +4065,7 @@ not taken into account.
       PhysicalUnit="AngularSpeed"
       Pretty="Anim System Rotate"
       Definition="Controls the speed and direction of continuous rotation of animation system (n) disk."
-      Explanation="This attribute allows to set speed and direction of continuous rotation of an animation wheel and is typically used together with AnimationSystem(n) attribute which selects/engages the animation. If there is more than one animation wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled. When using this AnimationSystem(n)PosRotate as a Channel Function attribute, make sure that the attribute for the Logical Channel is set to AnimationSystem(n)Pos. In case that AnimationSystem(n)Pos already exists in the same geometry, you can use the AnimationSystem(n)PosRotate as the Logical Channel attribute."
+      Explanation="This attribute allows to set speed and direction of continuous rotation of an animation system and is typically used together with AnimationSystem(n) attribute which selects/engages the animation. If there is more than one animation system the wild-card (n) will be incremented and the number then indicates which animation system will be controlled. When using this AnimationSystem(n)PosRotate as a Channel Function attribute, make sure that the attribute for the Logical Channel is set to AnimationSystem(n)Pos. In case that AnimationSystem(n)Pos already exists in the same geometry, you can use the AnimationSystem(n)PosRotate as the Logical Channel attribute."
       Label="Animation System Pos Rotate"
       UseEmitter="False"
       UseFilter="False"
@@ -4164,7 +4180,7 @@ not taken into account.
       Feature="Gobo.Media"
       PhysicalUnit="None"
       Definition="Selects folder that contains 3D model content. For example 3D meshes for mapping."
-      Explanation="This attribute is selects specifically one of multiple folders for 3D content. Any folder selection process is possible with this attribute. If there is more than one folder the wild-card (n) will be incremented and the number then indicates which wheel will be controlled."
+      Explanation="This attribute is selects specifically one of multiple folders for 3D content. Any folder selection process is possible with this attribute. If there is more than one folder the wild-card (n) will be incremented and the number then indicates which folder will be controlled."
       Label="Model Folder"
       UseEmitter="False"
       UseFilter="False"
@@ -4179,7 +4195,7 @@ not taken into account.
       Feature="Gobo.Media"
       PhysicalUnit="None"
       Definition="Selects file with 3D model content."
-      Explanation="This attribute selects a 3D model that usually is located in one of the 3D folders selected. Any content selection process is possible with this attribute. If there is more than one content folder the wild-card (n) will be incremented and the number then indicates which wheel will be controlled."
+      Explanation="This attribute selects a 3D model that usually is located in one of the 3D folders selected. Any content selection process is possible with this attribute. If there is more than one content folder the wild-card (n) will be incremented and the number then indicates which folder will be controlled."
       Label="Model Content"
       UseEmitter="False"
       UseFilter="False"
@@ -5153,7 +5169,7 @@ not taken into account.
       PhysicalUnit="None"
       Color="0.15,0.06,7.2"
       Definition="Adjusts color boost blue of content."
-      Explanation="Use this attribute to describe a function that allows to raise up intensity of green color in the media content."
+      Explanation="Use this attribute to describe a function that allows to raise up intensity of blue color in the media content."
       Label="Video Boost Blue"
       UseEmitter="False"
       UseFilter="False"
@@ -5262,7 +5278,7 @@ not taken into account.
       Definition="Adjusts blue color for color keying."
       Color="0.15,0.06,7.2"
       Explanation="Use this attribute to describe a function that provides media content color keying by blue color."
-      Label="Video Color Key Blue"
+      Label="Video Key Color Blue"
       UseEmitter="False"
       UseFilter="False"
       UseWheel="False"
@@ -5870,7 +5886,7 @@ not taken into account.
       Feature="Beam.Beam"
       PhysicalUnit="Frequency"
       Definition="Sets frequency of iris's random closing pulse."
-      Explanation="A function that allows to enable an iris based strobing in random intervals where the iris pulses with slower opening and faster closing behavior. When using this IrisRandomPulseClose as a Channel Function attribute, make sure that the attribute for the Logical Channel is set to Iris. In case that Iris already exists in the same geometry, you can use the IrisRandomPulseClose as the Logical Channel attribute."
+      Explanation="A function that allows to enable an iris based strobing in random intervals where the iris pulses with slower closing and faster opening behavior. When using this IrisRandomPulseClose as a Channel Function attribute, make sure that the attribute for the Logical Channel is set to Iris. In case that Iris already exists in the same geometry, you can use the IrisRandomPulseClose as the Logical Channel attribute."
       Label="Iris Random Pulse Close"
       UseEmitter="False"
       UseFilter="False"
@@ -5892,7 +5908,7 @@ not taken into account.
       Feature="Beam.Beam"
       PhysicalUnit="Frequency"
       Definition="Sets frequency of iris's random opening pulse."
-      Explanation="A function that allows to enable an iris based strobing in random intervals where the iris pulses with slower closing and faster opening behavior. When using this IrisRandomPulseOpen as a Channel Function attribute, make sure that the attribute for the Logical Channel is set to Iris. In case that Iris already exists in the same geometry, you can use the IrisRandomPulseOpen as the Logical Channel attribute."
+      Explanation="A function that allows to enable an iris based strobing in random intervals where the iris pulses with slower opening and faster closing behavior. When using this IrisRandomPulseOpen as a Channel Function attribute, make sure that the attribute for the Logical Channel is set to Iris. In case that Iris already exists in the same geometry, you can use the IrisRandomPulseOpen as the Logical Channel attribute."
       Label="Iris Random Pulse Open"
       UseEmitter="False"
       UseFilter="False"
@@ -6072,7 +6088,7 @@ not taken into account.
       Pretty="Prism(n) Pos"
       Feature="Beam.Beam"
       PhysicalUnit="AngularSpeed"
-      Definition="Controls angle of indexed rotation of prisms in prism wheel (n). This is the main attribute of prism wheel’s 1 wheel slot control."
+      Definition="Controls angle of indexed rotation of prisms in prism wheel (n). This is the main attribute of prism wheel (n) wheel slot control."
       Explanation="This attribute allows to set indexed position (angle) of a prism in a prism wheel and is typically used together with Prism(n) attribute which selects the prism. If there is more than one prism wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled."
       Label="Prism Pos"
       UseEmitter="False"
@@ -6834,7 +6850,7 @@ not taken into account.
       Pretty="Gobo Wheel(n) MSpeed"
       Feature="Control.Control"
       Definition="Movement speed of the device's gobo wheel (n)."
-      Explanation="Use this attribute to set a speed of movement of color wheel(s). If there is more than one gobo wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled."
+      Explanation="Use this attribute to set a speed of movement of gobo wheel(s). If there is more than one gobo wheel the wild-card (n) will be incremented and the number then indicates which wheel will be controlled."
       Label="Gobo Wheel Speed"
       UseEmitter="False"
       UseFilter="False"
@@ -7044,7 +7060,7 @@ not taken into account.
       Pretty="Focus Reset"
       Feature="Control.Control"
       Definition="Resets the device's focus."
-      Explanation="This attribute is describing a function that allows the operator to trigger an internal reset of the device's framing shutter or focus lenses or elements."
+      Explanation="This attribute is describing a function that allows the operator to trigger an internal reset of the device's focus lenses or elements."
       Label="Focus Reset"
       UseEmitter="False"
       UseFilter="False"
@@ -7209,7 +7225,7 @@ not taken into account.
       UseThumbnailExchange="False"/>
     <Attribute
       Name="AnimationSystemReset"
-      Pretty="Anim Sytem Reset"
+      Pretty="Anim System Reset"
       Feature="Control.Control"
       Definition="Resets the device's animation system features."
       Explanation="This attribute is describing a function that allows the operator to trigger an internal reset of the device's animation wheels or elements."
@@ -7499,7 +7515,7 @@ not taken into account.
       Feature="Shapers.Shapers"
       PhysicalUnit="None"
       Definition="1 of 2 soft edge blades that shape the top/right/bottom/left of the beam."
-      Explanation="Use this attribute to describe soft edge framing shutters or barndoors of the device. When only the Blade(n)A is used, it is controlling insertion of the complete framing shutter by moving the long edge. If both Blade(n)A and Blade(n)B are used, the Blade(n)A is controlling one corner and the Blade(n)B is controlling the second corner of the framing shutter. Use the (n) enumerator to set correct blade - when looking at the projection, 1 is bottom (from positive to negative values in Y axis), 2 is left (from negative to positive values on the X axis), 3 is top (from negative to positive values on the Y axis) and 4 is right (from positive to negative values on the X axis). (When looking into the device lens, 1 is top, 2 is left, 3 is bottom, 4 is right). The physical values describe the amount of insertion, where at 0 the blade is completely out of the beam and at 1 the blade is fully covering the diameter of the beam."
+      Explanation="Use this attribute to describe soft edge framing shutters or barndoors of the device. When only the BladeSoft(n)A is used, it is controlling insertion of the complete framing shutter by moving the long edge. If both BladeSoft(n)A and BladeSoft(n)B are used, the BladeSoft(n)A is controlling one corner and the BladeSoft(n)B is controlling the second corner of the framing shutter. Use the (n) enumerator to set correct blade - when looking at the projection, 1 is bottom (from positive to negative values in Y axis), 2 is left (from negative to positive values on the X axis), 3 is top (from negative to positive values on the Y axis) and 4 is right (from positive to negative values on the X axis). (When looking into the device lens, 1 is top, 2 is left, 3 is bottom, 4 is right). The physical values describe the amount of insertion, where at 0 the blade is completely out of the beam and at 1 the blade is fully covering the diameter of the beam."
       Label="Blade Soft A"
       UseEmitter="False"
       UseFilter="False"
@@ -7514,7 +7530,7 @@ not taken into account.
       Feature="Shapers.Shapers"
       PhysicalUnit="None"
       Definition="2 of 2 soft edge blades that shape the top/right/bottom/left of the beam."
-      Explanation="Use this attribute to describe soft edge framing shutters or barndoors of the device in which the framing shutter in controlled by adjusting it's corners. This Blade(n)B is used in conjunction with the Blade(n)A attribute, where the Blade(n)A is controlling one corner and the Blade(n)B is controlling the second corner of the framing shutter. Use the (n) enumerator to set correct blade - when looking at the projection, 1 is bottom (from positive to negative values in Y axis), 2 is left (from negative to positive values on the X axis), 3 is top (from negative to positive values on the Y axis) and 4 is right (from positive to negative values on the X axis). (When looking into the device lens, 1 is top, 2 is left, 3 is bottom, 4 is right). The physical values describe the amount of insertion, where at 0 the blade is completely out of the beam and at 1 the blade is fully covering the diameter of the beam."
+      Explanation="Use this attribute to describe soft edge framing shutters or barndoors of the device in which the framing shutter is controlled by adjusting its corners. This BladeSoft(n)B is used in conjunction with the BladeSoft(n)A attribute, where the BladeSoft(n)A is controlling one corner and the BladeSoft(n)B is controlling the second corner of the framing shutter. Use the (n) enumerator to set correct blade - when looking at the projection, 1 is bottom (from positive to negative values in Y axis), 2 is left (from negative to positive values on the X axis), 3 is top (from negative to positive values on the Y axis) and 4 is right (from positive to negative values on the X axis). (When looking into the device lens, 1 is top, 2 is left, 3 is bottom, 4 is right). The physical values describe the amount of insertion, where at 0 the blade is completely out of the beam and at 1 the blade is fully covering the diameter of the beam."
       Label="Blade Soft B"
       UseEmitter="False"
       UseFilter="False"
@@ -7914,8 +7930,9 @@ the Image and place the provided PNG over an arbitrary GUI background without
 additional processing.
 
 The Background region, the equivalent of gobo holder, is defined by full
-transparency (Alpha 0). In the Image region, Pure Black (RGB 0,0,0) is
-opaque (2), and Pure White (RGB 255,255,255) is transparent (letter A).
+transparency (Alpha 0). In the Image region, Pure Black (RGB 0,0,0)
+blocks the light (2), and Pure White (RGB 255,255,255) lets the light pass
+(letter A).
 
 Colored gobos (3) shall use an RGB approximation. The RGB approximation
 shall be calculated on the basis of Pure White being the CCT of the
