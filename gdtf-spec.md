@@ -195,14 +195,20 @@ all firmware revisions of the device.
 
 The ZIP archive name is recommended to be specified as follows:
 
-`<ManufacturerName>@<DeviceTypeName>@<OptionalComment>`
+`<ManufacturerName>@<DeviceTypeName>[@<Comment>].gdtf`
 
-Example: `generic@led@comment`
+`<ManufacturerName>` is the value of the `Manufacturer` attribute and
+`<DeviceTypeName>` is the value of the `Name` attribute of the
+[device type node](#user-content-table-3 ). The comment and the separator
+before it are optional.
 
-It is recommended to limit the filename to the POSIX "Fully Portable Filenames"
-character set: [A-Z], [a-z], [0-9], the symbols '_' (U+005F), '-' (U+002D) and
-a maximum of one '.' (U+002E), if needed, use '_' (U+005F) or '-' (U+002D) to
-replace unsupported characters.
+Examples: `generic@led.gdtf`, `generic@led@comment.gdtf`
+
+The character '@' (U+0040) is used only as the separator between the parts.
+It is recommended to limit each part to the POSIX "Fully Portable Filenames"
+character set: \[A-Z\], \[a-z\], \[0-9\], the symbols '_' (U+005F) and '-' (U+002D);
+if needed, use '_' (U+005F) or '-' (U+002D) to replace unsupported characters.
+The only period in the file name is the one before the extension.
 
 
 UTF-8 has to be used to encode the XML file. Each XML file internally
@@ -211,7 +217,9 @@ children. Each XML attribute has a value. If a XML attribute is not
 specified, the default value of this XML attribute will be used. If the
 XML attribute value is specified as a string, the format of the string
 will depend on the XML attribute type. All XML attribute types are
-specified in [Table 1](#user-content-table-1 ).
+specified in [Table 1](#user-content-table-1 ). The description of an XML
+attribute can define special values in addition to its value type. Special
+values are written as text.
 
 
 <div id="table-1">
@@ -253,11 +261,13 @@ DataVersion: `<GDTF DataVersion="2.0">`
 
 The example above shows the XML node for GDTF version 2.0 .
 
-From GDTF Spec version 2.0, GDTF Spec uses Semantic Versioning 2.0, where given
-a version number MAJOR.MINOR, the numbers mean:
+From version 2.0, the GDTF version number has the form MAJOR.MINOR. It follows
+the rules of Semantic Versioning 2.0 for these two components:
 
-- MAJOR version for incompatible API changes
-- MINOR version for added functionality in a backward compatible manner
+- MAJOR version is increased for changes to the file format that are not
+  backward compatible
+- MINOR version is increased for additions to the file format that are
+  backward compatible
 
 <div id="table-2">
 
@@ -2168,7 +2178,9 @@ defined XML attributes of the DMX channel are specified in [table
 | Highlight          | [DMXValue](#user-content-attrtype-dmxvalue ) | Highlight value for current channel; Special value: “None”. Default value: “None”.                                                                                                                             |
 | Geometry           | [Name](#user-content-attrtype-name )         | Name of the geometry the current channel controls.                                                                                                                                                             |
 
-If the Offset is set as None the resolution for the DMX Channel is 16bit.
+If the Offset is set as None, the DMX channel is a virtual channel (see
+[Annex G](#user-content-annex-g-virtual-channels-virtual-dimmers-visual-channels-informative )).
+The resolution of a virtual channel is 16 bit.
 
 </div>
 
@@ -2179,9 +2191,10 @@ level geometry of the geometry tree. Attributes follow a trickle down
 principle, so they are inherited from top down.
 
 In a Mode, DMX Channels must form a continuous sequence of Offsets without
-gaps. If a specific DMX Offset is unused, a corresponding DMX Channel shall
-still be defined at that Offset, and its associated LogicalChannel shall have
-the NoFeature Device Type Attribute assigned.
+gaps within each DMX break. If a specific DMX Offset is unused, a
+corresponding DMX Channel shall still be defined at that Offset, and its
+associated LogicalChannel shall have the NoFeature Device Type Attribute
+assigned.
 
 As children the DMX channel has a list of [logical
 channels](#user-content-logical-channel ).
@@ -8075,14 +8088,16 @@ point of view.
 The [Name, ShortName, and LongName attributes](#table-3-device-type-node-attributes)
 identify a device type and provide names for different uses.
 
-The **Name** attribute is the basis for the GDTF file name. It uses the [Name
+The **Name** attribute is the basis for the `<DeviceTypeName>` part of the
+GDTF file name (see [File Format Definition](#user-content-file-format-definition )).
+It uses the [Name
 value type](#user-content-attrtype-name), so its value follows the character
-restrictions defined in [Annex C](#user-content-table-c1). When deriving a file
-name from this value, characters that are unsuitable for file names are
-typically replaced with underscores (`_`). To maximize portability, it is
-recommended to use only the POSIX "Fully Portable Filenames" character set:
-`A–Z`, `a–z`, `0–9`, `_` (U+005F), `-` (U+002D), and at most one period (`.`
-U+002E). For example: `My-Fixture_5.gdtf`.
+restrictions defined in [Annex C](#user-content-table-c1). When deriving the
+`<DeviceTypeName>` part from this value, characters that are unsuitable for
+file names are typically replaced with underscores (`_`). To maximize
+portability, it is recommended to use only the POSIX "Fully Portable
+Filenames" character set: `A–Z`, `a–z`, `0–9`, `_` (U+005F) and `-` (U+002D).
+For example: `generic@my-fixture_5.gdtf`.
 
 The **LongName** attribute provides the detailed, complete name of the device
 type. It may include any characters or symbols and is recommended for device
