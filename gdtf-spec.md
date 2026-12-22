@@ -190,7 +190,7 @@ The ZIP archive name is recommended to be specified as follows:
 Example: `generic@led@comment`
 
 It is recommended to limit the filename to the POSIX "Fully Portable Filenames"
-character set: [A-Z], [a-z], [0-9], the symbols '_' (U+005F), '-' (U+002D) and
+character set: \[A-Z\], \[a-z\], \[0-9\], the symbols '_' (U+005F), '-' (U+002D) and
 a maximum of one '.' (U+002E), if needed, use '_' (U+005F) or '-' (U+002D) to
 replace unsupported characters.
 
@@ -206,7 +206,7 @@ specified in [Table 1](#user-content-table-1 ).
 
 <div id="table-1">
 
-##### Table 1 — *XML Attribute Value Types*
+##### Table 1 *XML Attribute Value Types*
 
 | Value Type                            | Format                | Description           |
 |----|----|----|
@@ -217,7 +217,7 @@ specified in [Table 1](#user-content-table-1 ).
 |String<a id="attrtype-string" />                   | Literal               | Text|
 |Name<a id="attrtype-name" />                       | restricted Literal    | Unique object names; The allowed characters are listed in [AnnexC](#user-content-table-c1) Default value: object type with an index in parent.|
 |Date<a id="attrtype-date" />                       | yyyy-mm-ddThh:mm:ss   |  Date and time corresponding to UTC +00:00 (Coordinated Universal Time): yyyy – year, mm – month, dd – day, hh – hours (24 format), mm – minutes, ss – seconds. Example: “2016-06-21T11:22:48” |
-|Node<a id="attrtype-node" />                       | Name.Name.Name...     | Link to an element: “Name” is the value of the attribute “Name” of a defined XML node. The starting point defines each attribute separately. |
+|Node<a id="attrtype-node" />                       | Name.Name.Name...     | Link to an element: “Name” is the value of the attribute “Name” of a defined XML node. The starting point is given in the description of each XML attribute of type Node. |
 |ColorCIE<a id="attrtype-colorcie" />               | floatx, floaty,floatY       | CIE color representation xyY 1931|
 |Vector3<a id="attrtype-vector3" />                 |  {float,float,float} | Vector with 3 float components|
 |Matrix<a id="attrtype-matrix" />                   |  {float,float,float,float} <br/>{float,float,float,float} <br/>{float,float,float,float} <br/>{float,float,float,float} |  The transformation matrix consists 4 x 4 floats. Stored in a row-major order. For example, each row of the matrix is stored as a 4- component vector. The mathematical definition of the matrix is in a column-major order. For example, the matrix rotation is stored in the first three columns, and the translation is stored in the 4th column. The metric system consists of the Right- handed Cartesian Coordinates XYZ:<br/>X – from left (-X) to right (+X),<br/>Y – from the outside of the monitor (-Y) to the inside of the monitor (+Y),<br/>Z – from bottom (-Z) to top (+Z). 0,0,0 – center base. |
@@ -321,23 +321,13 @@ sections is mandatory as specified in [table 4](#user-content-table-4 ).
 
 ### General
 
-This section defines the attribute definitions for the Device Type
-Attributes.
+This section defines the attribute definitions. Each attribute represents a single physical function of a device that can be controlled via DMX. The standardized GDTF attribute set ensures that equivalent functions are represented consistently by a single attribute rather than by multiple manufacturer-specific names.
 
-Note 1: More information on the definitions of attributes can be found in Annex
-A "Attribute Definitions"". 
+Note 1: All currently defined Device Type Attributes can be found in [Annex A "Standard Attribute List"](#user-content-annex-a-normative-standard-attribute-list).
 
-Note 2: All currently defined Device Type Attributes can be found in Annex B
-"Attribute Listing".
+Note 2: All currently defined attribute definitions can be found in [Annex B "Standard Attribute Definition"](#user-content-annex-b-normative-standard-attribute-definition). 
 
-Note 3: All currently defined activation groups can be found in Annex B
-"Attribute Listing". 
-
-Note 4: All currently defined feature groups can be found in Annex B "Attribute
-Listing".
-
-The current attribute definition node does not have any XML attributes
-(XML node `<AttributeDefinitions>`). Children of the attribute definition
+The current attribute definition node (XML node `<AttributeDefinitions>`) does not have any XML attributes. Children of the attribute definition
 are specified in [table 5](#user-content-table-5 ).
 
 <div id="table-5">
@@ -463,16 +453,16 @@ in [table 9](#user-content-table-9 ).
 
 | XML Attribute Name | Value Type | Description |
 |----|----|----|
-| Name               | [Name](#user-content-attrtype-name )         | The unique name of the attribute.                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Label              | [String](#user-content-attrtype-string )     | Name of the attribute for the user.                                                                                                                                                                                                                                                                                                                                          |
-| Pretty             | [String](#user-content-attrtype-string )     | The short name of the attribute .                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ActivationGroup    | [Node](#user-content-attrtype-node )         | Optional link to the activation group. The starting point is the [activation groups](#user-content-activation-groups ) node.                                                                                                                                                                                                                                                                                                            |
-| Feature            | [Node](#user-content-attrtype-node )         | Link to the corresponding feature. The starting point is the [feature groups](#user-content-feature-groups ) node.                                                                                                                                                                                                                                                                                                                      |
-| MainAttribute      | [Node](#user-content-attrtype-node )         | Optional link to the main attribute. The starting point is the [attribute](#user-content-attribute ) node.                                                                                                                                                                                                                                                                                                                              |
+| Name               | [Name](#user-content-attrtype-name )         | The unique name of the attribute. |
+| Label              | [String](#user-content-attrtype-string )     | Name of the attribute for the user. |
+| Pretty             | [String](#user-content-attrtype-string )     | The short name of the attribute. |
+| ActivationGroup    | [Node](#user-content-attrtype-node )         | Optional. Link to the activation group. Starting point: [activation groups](#user-content-activation-groups ). |
+| Feature            | [Node](#user-content-attrtype-node )         | Link to the corresponding feature. Starting point: [feature groups](#user-content-feature-groups-1 ). |
+| MainAttribute      | [Node](#user-content-attrtype-node )         | Optional. Link to the main attribute. Starting point: [attributes](#user-content-attributes ). |
 | PhysicalUnit       | [Enum](#user-content-attrtype-enum )         | The currently defined unit values are: “None”, “Percent”, “Length” (m), “Mass” (kg), “Time” (s), “Temperature” (K), “LuminousIntensity”(cd), “Angle” (degree), “Force” (N), “Frequency” (Hz), “Current” (A), “Voltage” (V), “Power” (W), “Energy” (J), “Area” (m2), “Volume” (m3), “Speed” (m/s), “Acceleration” (m/s2), “AngularSpeed” (degree/s), “AngularAccc” (degree/s2), “WaveLength” (nm), “ColorComponent”. Default: “None”. |
-| Color              | [ColorCIE](#user-content-attrtype-colorcie ) | Optional. Defines the color for the attribute.                                                                                                                                                                                                                                                                                                                                                                                       |
-| Definition         | [String](#user-content-attrtype-string )     | Optional. Description of what the attribute defines.                                                                                                                                                                                                                                                                                                                                                                                                    |
-| Explanation        | [String](#user-content-attrtype-string )     | Optional. Longer form explanation of what the attribute defines with focus on the user.                                                                                                                                                                                                                                                                                                                                          |
+| Color              | [ColorCIE](#user-content-attrtype-colorcie ) | Optional. Defines the color for the attribute. |
+| Definition         | [String](#user-content-attrtype-string )     | Optional. Description of what the attribute defines.  |
+| Explanation        | [String](#user-content-attrtype-string )     | Optional. Longer form explanation of what the attribute defines with focus on the user.  |
 | UseEmitter         | [Enum](#user-content-attrtype-enum )         | Indication whether this attribute typically utilizes [Emitters](#user-content-emitter-collect ). The currently defined values are: "True", "False". Default: "False". |
 | UseFilter          | [Enum](#user-content-attrtype-enum )         | Indication whether this attribute typically utilizes [Filters](#user-content-filter-collect ). The currently defined values are: "True", "False". Default: "False". |
 | UseWheel           | [Enum](#user-content-attrtype-enum )         | Indication whether this attribute typically utilizes [Wheels](#user-content-wheel-collect ). The currently defined values are: "True", "False". Default: "False". |
@@ -482,28 +472,29 @@ in [table 9](#user-content-table-9 ).
 | UseThumbnailExchange | [Enum](#user-content-attrtype-enum )       | Indication whether this attribute typically utilizes the exchange of media content thumbnails [WheelSlots](#user-content-wheel-slot ). The currently defined values are: "True", "False". Default: "False". |
 </div>
 
-As children the attribute node has a list of a [subphysical units](#user-content-subphysical-unit ).
+As children the attribute node can have a list of a [Visualization Attribute](#user-content-visualization-attribute ).
 
-##### Subphysical Unit
+##### Visualization Attribute
 
-This section defines the Attribute Subphysical Unit (XML node `<SubPhysicalUnit>`).
-The currently defined XML attributes of the subphysical unit are specified in [table 10](#user-content-table-10 ).
+A Visualization Attribute (XML node `<VisualizationAttribute>`) defines an additional physical property required to visualize the behavior of an Attribute. It supplements the primary physical quantity of the parent Attribute with information needed to reproduce the function accurately. For example, the Duration and TimeOffset VisualizationAttributes of ShutterStrobe describe the timing of the open phase within each strobe period. More examples of visualization attributes can be found in [Annex F "Visualization Attributes for Periodic Functions"](#user-content-annex-f-normative-visualization-attributes-for-periodic-functions).
+
+The currently defined XML attributes of the visualization attribute are specified in [table 10](#user-content-table-10 ).
 
 <div id="table-10">
 
-#### Table 10. *XML Attributes of the Subphysical Unit*
+#### Table 10. *XML Attributes of the Visualization Attribute*
 
 | XML Attribute Name | Value Type                                | Description                                                                                             |
 |----|----|----|
-| Type               | [Enum](#user-content-attrtype-enum )      | The currently defined values are: "PlacementOffset", "Amplitude", "AmplitudeMin", "AmplitudeMax", "Duration", "DutyCycle",  "TimeOffset", "MinimumOpening", "Value", "RatioHorizontal", "RatioVertical".  |
-| PhysicalUnit       | [Enum](#user-content-attrtype-enum )      | The currently defined unit values are: “None”, “Percent”, “Length” (m), “Mass” (kg), “Time” (s), “Temperature” (K), “LuminousIntensity”(cd), “Angle” (degree), “Force” (N), “Frequency” (Hz), “Current” (A), “Voltage” (V), “Power” (W), “Energy” (J), “Area” (m2), “Volume” (m3), “Speed” (m/s), “Acceleration” (m/s2), “AngularSpeed” (degree/s), “AngularAccc” (degree/s2), “WaveLength” (nm), “ColorComponent”. Default: “None”. |
-| PhysicalFrom       | [Float](#user-content-attrtype-float )    | The default physical from of the subphysical unit; Unit: as defined in PhysicalUnit; Default value: 0   |
-| PhysicalTo         | [Float](#user-content-attrtype-float )    | The default physical to of the subphysical unit; Unit: as defined in PhysicalUnit; Default value: 1     |
+| Name               | [Enum](#user-content-attrtype-enum )      | Unique Name of the visualization attribute. The currently defined values are: "PlacementOffset", "Amplitude", "AmplitudeMin", "AmplitudeMax", "Duration", "DutyCycle",  "TimeOffset", "MinimumOpening", "Value", "RatioHorizontal", "RatioVertical". |
+| PhysicalUnit       | [Enum](#user-content-attrtype-enum )      | The currently defined unit values are: “None”, “Percent”, “Length” (m), “Mass” (kg), “Time” (s), “Temperature” (K), “LuminousIntensity”(cd), “Angle” (degree), “Force” (N), “Frequency” (Hz), “Current” (A), “Voltage” (V), “Power” (W), “Energy” (J), “Area” (m2), “Volume” (m3), “Speed” (m/s), “Acceleration” (m/s2), “AngularSpeed” (degree/s), “AngularAccc” (degree/s2), “WaveLength” (nm), “ColorComponent”. Default: “None”.|
+| PhysicalFrom       | [Float](#user-content-attrtype-float )    | Default lower physical value of the visualization attribute; Unit: as defined in PhysicalUnit; Default value: 0   |
+| PhysicalTo         | [Float](#user-content-attrtype-float )    | Default upper physical value of the visualization attribute; Unit: as defined in PhysicalUnit; Default value: 1     |
 
 
 </div>
 
-The subphysical unit does not have any children.
+The visualization attribute does not have any children.
 
 ## Wheel Collect
   
@@ -556,7 +547,7 @@ currently defined XML attributes of the wheel slot are specified in
 |----|----|----|
 | Name               | [String](#user-content-attrtype-string )        | The name of the wheel slot                                                                                                                                                                                                                                                                                                 |
 | Color              | [ColorCIE](#user-content-attrtype-colorcie )   | Color of the wheel slot, Default value: {0.3127, 0.3290, 100.0 } (white) For Y give relative value compared to overall output defined in property Luminous Flux of related Beam Geometry (transmissive case).                                                                                                                     |
-| Filter             | [Node](#user-content-attrtype-node )       | Optional. Link to filter in the physical description, Starting point: Filter Collect                                                                                                                                                                                                       |
+| Filter             | [Node](#user-content-attrtype-node )       | Optional. Link to a filter in the physical description. Starting point: [filter collect](#user-content-filter-collect ). |
 | MediaFileName      | [Resource](#user-content-attrtype-resource ) | Optional. PNG file name without extension containing image for specific gobos etc. <br />- Maximum resolution of picture: 1024x1024<br />- Recommended resolution of gobo: 256x256<br />- Recommended resolution of animation wheel: 256x256<br /> - Recommended resolution of media server content thumbnails: 256x256<br />These resource files are located in a folder called `./wheels` in the zip archive. Default value: empty. |
 | BeamInfluence      | [Enum](#user-content-attrtype-enum )   | Optional. Describes how the slot is affecting the beam. Currently defined values are "Open" - the slot is not affecting the beam, "Closed" - the slot is completely blocking the beam.|
 | Duration           | [Float](#user-content-attrtype-float )    | Optional. Duration of a media content. The decimal places represent milliseconds, not frames. Unit: seconds |
@@ -583,7 +574,7 @@ called [Prism Facet](#user-content-prism-facet ). If the wheel slot describes
 an AnimationSystem it has to have one child called
 [AnimationSystem](#user-content-animation-system).
 
-The [attribute](#annex-a-normative-attribute-definitions) of a parent channel
+The [attribute](#user-content-annex-a-normative-standard-attribute-list ) of a parent channel
 function in the linked channel set defines which XML attributes of a wheel slot
 should be used and in what order of importance:
 
@@ -1239,7 +1230,7 @@ The offsets are to be defined by the position matrix of the according geometry
 It is important that the axis of rotation of each device part is exactly
 positioned (see Figure 4).The direction of rotation is defined by the Right-
 handed Cartesian Coordinates XYZ ([table
-1](#table-1--xml-attribute-value-types), the green and the blue round arrows
+1](#user-content-table-1 ), the green and the blue round arrows
 are indicating positive rotation. See another example in [Annex H. (normative)
 Blade Attributes Definition](#annex-h-normative-blade-attributes-definition).
 
@@ -1494,7 +1485,7 @@ the Beam are specified in [table 41](#user-content-table-41 ).
 | BeamRadius          | [Float](#user-content-attrtype-float )   | Beam radius on starting point. Default value: 0.05; Unit: meter.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | BeamType            | [Enum](#user-content-attrtype-enum )     | Beam Type; Specified values: "Wash", "Spot", "None", "Rectangle", "PC", "Fresnel", "Glow". Default value "Wash"
 | ColorRenderingIndex | [Uint](#user-content-attrtype-uint )     | The CRI according to TM-30 is a quantitative measure of the ability of the light source showing the object color naturally as it does as daylight reference. Size 1 byte. Default value 100.                                                                                                                                                                                                                                                                                                                                                             |
-| EmitterSpectrum     | [Node](#user-content-attrtype-node )     | Optional link to emitter in the physical description; use this to define the white light source of a subtractive color mixing system or the color for the beam when no color mixing is defined. Starting point: Emitter Collect; Default spectrum is a Black-Body with the defined ColorTemperature.                                                                                                                                                                                                                                                                                                                                                                   |
+| EmitterSpectrum     | [Node](#user-content-attrtype-node )     | Optional. Link to an emitter in the physical description. Use this to define the white light source of a subtractive color mixing system or the color of the beam when no color mixing is defined. Default value: a blackbody spectrum with the defined ColorTemperature. Starting point: [emitter collect](#user-content-emitter-collect ). |
 | Photometric     | [Resource](#user-content-attrtype-resource )     | Optional. File name without extension and without subfolder containing description of the IES or EULUMDAT file in the subfolder `./photometric/`.                                                                                                                                                                                                                                                                                                                                                                |
 
 </div>
@@ -1639,7 +1630,7 @@ defined XML attributes of the laser are specified in [table 46](#user-content-ta
 | ColorType <a id="attrtype-colortype" />         | [Enum](#user-content-attrtype-enum )      | The currently defined unit values are: “RGB”, “SingleWaveLength”,  Default: RGB.                               |
 | Color              | [Float](#user-content-attrtype-float)     | Required if [ColorType](#user-content-attrtype-colortype) is "SingleWaveLength"; Unit:nm (nanometers)                                            |
 | OutputStrength     | [Float](#user-content-attrtype-float)     | Output Strength of the Laser; Unit: Watt                                                              |
-| Emitter            | [Node](#user-content-attrtype-node )      | Optional link to the emitter group. The starting point is the [Emitter Collect](#user-content-emitter-collect ). |
+| Emitter            | [Node](#user-content-attrtype-node )      | Optional. Link to an emitter in the physical description. Starting point: [emitter collect](#user-content-emitter-collect ). |
 | BeamDiameter       | [Float](#user-content-attrtype-float)     | Beam diameter where it leaves the projector; Unit: meter                                            |
 | BeamDivergenceMin  | [Float](#user-content-attrtype-float)     | Minimum beam divergence; Unit: mrad  (milliradian)                                                             |
 | BeamDivergenceMax  | [Float](#user-content-attrtype-float)     | Maximum beam divergence; Unit: mrad  (milliradian)                                                             |
@@ -1805,8 +1796,8 @@ currently defined XML attributes of a pin patch are specified in [table
 
 | XML Attribute Name  | Value Type                               | Description                                                                                            |
 |----|----|----|
-| FromWiringObject | [Node](#user-content-attrtype-node )     | Link to the source wiring object. When `PinPatch` is a child of `Conductors`, this attribute is required and the link is resolved relative to the enclosing `Cable`. When `PinPatch` is a child of `WiringObject`, omit this attribute. The parent is the source wiring object. |
-| ToWiringObject   | [Node](#user-content-attrtype-node )     | Link to the destination wiring object. When `PinPatch` is a child of `Conductors`, this attribute is required and the link is resolved relative to the enclosing `Cable`. |
+| FromWiringObject | [Name](#user-content-attrtype-name )     | Name of the source wiring object. When `PinPatch` is a child of `Conductors`, this attribute is required. When `PinPatch` is a child of `WiringObject`, omit this attribute. The parent is the source wiring object. |
+| ToWiringObject   | [Name](#user-content-attrtype-name )     | Name of the destination wiring object. When `PinPatch` is a child of `Conductors`, this attribute is required. |
 | FromPin          | [Int](#user-content-attrtype-int )       | Pin number on the source wiring object. |
 | ToPin            | [Int](#user-content-attrtype-int )       | Pin number on the destination wiring object. |
 
@@ -2152,9 +2143,9 @@ defined XML attributes of the DMX channel are specified in [table
 |----|----|----|
 | DMXBreak           | [Uint](#user-content-attrtype-uint )         | Number of the DMXBreak; Default value: 1; Special value: “Overwrite” – means that this number will be overwritten by Geometry Reference; Size: 1 byte                                                         |
 | Offset             | [Array of Int](#user-content-attrtype-int )  | Relative addresses of the current DMX channel from highest to least significant; Separator of values is ","; Special value: “None” – does not have any addresses; Default value: “None”; Size per int: 4 bytes |
-| InitialFunction    | [Node](#user-content-attrtype-node )         | Link to the channel function that will be activated by default for this DMXChannel. Default value is the first channel function of the first logical channel of this DMX channel.                                                                                                                            |
+| InitialFunction    | [Node](#user-content-attrtype-node )         | Link to the channel function that is activated by default for this DMX channel. Default value: the first channel function of the first logical channel of this DMX channel. Starting point: [DMX channel collect](#user-content-dmx-channel-collect ) of the same mode. |
 | Highlight          | [DMXValue](#user-content-attrtype-dmxvalue ) | Highlight value for current channel; Special value: “None”. Default value: “None”.                                                                                                                             |
-| Geometry           | [Name](#user-content-attrtype-name )         | Name of the geometry the current channel controls.                                                                                                                                                             |
+| Geometry           | [Name](#user-content-attrtype-name )         | Name of the geometry the current channel controls. |
 
 If the Offset is set as None the resolution for the DMX Channel is 16bit.
 
@@ -2191,7 +2182,7 @@ logical channel are specified in [table 59](#user-content-table-59 ).
 
 | XML Attribute Name | Value Type                          | Description                                                                                                                                                                                  |
 |----|----|----|
-| Attribute          | [Node](#user-content-attrtype-node )   | Link to the attribute; The starting point is the Attribute Collect (see [Annex A](#user-content-annex-a-normative-attribute-definitions)).                                                              |
+| Attribute          | [Node](#user-content-attrtype-node )   | Link to the attribute. Standard attributes are listed in [Annex A](#user-content-annex-a-normative-standard-attribute-list ). Starting point: [attributes](#user-content-attributes ). |
 | Snap               | [Enum](#user-content-attrtype-enum )   | If snap is enabled, the logical channel will not fade between values. Instead, it will jump directly to the new value.; Value: “Yes”, “No”, “On”, “Off”. Default value: “No”                 |
 | Master             | [Enum](#user-content-attrtype-enum )   | Defines if all the subordinate channel functions react to a Group Control defined by the control system. Values: “None”, “Grand”, “Group”; Default value: “None”.                            |
 | MibFade            | [Float](#user-content-attrtype-float ) | Minimum fade time for moves in black action. MibFade is defined for the complete DMX range. Default value: 0; Unit: second                                                                   |
@@ -2217,7 +2208,7 @@ currently defined XML attributes of channel function are specified in
 | XML Attribute Name | Value Type                                   | Description                                                                                                                                                   |
 |----|----|----|
 | Name               | [Name](#user-content-attrtype-name )         | Unique name; Default value: Name of Attribute and 1-based index of Channel Function inside the Logical Channel, separated by a space; Example: "Dimmer 1".                                                                                 |
-| Attribute          | [Node](#user-content-attrtype-node )         | Link to attribute; Starting point is the attributes node. Default value: “NoFeature”.                                                                         |
+| Attribute          | [Node](#user-content-attrtype-node )         | Link to the attribute. Default value: “NoFeature”. Starting point: [attributes](#user-content-attributes ). |
 | OriginalAttribute  | [String](#user-content-attrtype-string )     | The manufacturer's original name of the attribute; Default: empty                                                                                             |
 | DMXFrom            | [DMXValue](#user-content-attrtype-dmxvalue ) | Start DMX value; The end DMX value is calculated as a DMXFrom of the next channel function – 1 or the maximum value of the DMX channel. Default value: "0/1". |
 | Default            | [DMXValue](#user-content-attrtype-dmxvalue ) | Default DMX value of channel function when activated by the control system. Default value: value of the DMXFrom field                                         |
@@ -2225,16 +2216,16 @@ currently defined XML attributes of channel function are specified in
 | PhysicalTo         | [Float](#user-content-attrtype-float )       | Physical end value; Default value: 1                                                                                                                          |
 | RealFade           | [Float](#user-content-attrtype-float )       | Time in seconds to move from min to max of the Channel Function; Default value: 0                                                                             |
 | RealAcceleration   | [Float](#user-content-attrtype-float )       | Time in seconds to accelerate from stop to maximum velocity; Default value: 0                                                                                 |
-| Wheel              | [Node](#user-content-attrtype-node )         | Optional. Link to a wheel; Starting point: Wheel Collect                                                                                                      |
-| Emitter            | [Node](#user-content-attrtype-node )         | Optional. Link to an emitter in the physical description; Starting point: Emitter Collect                                                                     |
-| Filter             | [Node](#user-content-attrtype-node )         | Optional. Link to a filter in the physical description; Starting point: Filter Collect                                                                        |
-| ColorSpace         | [Node](#user-content-attrtype-node )         | Optional. Link to a color space in the physical description; Starting point: Physical Descriptions Collect                                                    |
-| Gamut              | [Node](#user-content-attrtype-node )         | Optional. Link to a gamut in the physical description; Starting point: Gamut Collect                                                                          |
-| ModeMaster         | [Node](#user-content-attrtype-node )         | Optional. Link to DMX Channel or Channel Function; Starting point Mode.                                                                                   |
+| Wheel              | [Node](#user-content-attrtype-node )         | Optional. Link to a wheel. Starting point: [wheel collect](#user-content-wheel-collect ). |
+| Emitter            | [Node](#user-content-attrtype-node )         | Optional. Link to an emitter in the physical description. Starting point: [emitter collect](#user-content-emitter-collect ). |
+| Filter             | [Node](#user-content-attrtype-node )         | Optional. Link to a filter in the physical description. Starting point: [filter collect](#user-content-filter-collect ). |
+| ColorSpace         | [Node](#user-content-attrtype-node )         | Optional. Link to a color space in the physical description. Starting point: [color space collect](#user-content-color-space-collect ). |
+| Gamut              | [Node](#user-content-attrtype-node )         | Optional. Link to a gamut in the physical description. Starting point: [gamut collect](#user-content-gamut-collect ). |
+| ModeMaster         | [Node](#user-content-attrtype-node )         | Optional. Link to a DMX channel or a channel function. Starting point: [DMX channel collect](#user-content-dmx-channel-collect ) of the same mode. |
 | ModeFrom           | [DMXValue](#user-content-attrtype-dmxvalue ) | Only used together with ModeMaster; DMX start value; Default value: 0/1                                                                                       |
 | ModeTo             | [DMXValue](#user-content-attrtype-dmxvalue ) | Only used together with ModeMaster; DMX end value; Default value: 0/1                                                                                         |
 | ModeDefault        | [DMXValue](#user-content-attrtype-dmxvalue ) | Only used together with ModeMaster; DMX default value for the DMX Channel or Channel Function linked via ModeMaster. This value is applied only if the DMX value cannot be determined based on physical value or wheel slot index; Default value: 0/1                                                                                         |
-| DMXProfile         | [Node](#user-content-attrtype-node )         | Optional link to DMX Profile; Starting point: DMX Profile Collect                                                                                             |
+| DMXProfile         | [Node](#user-content-attrtype-node )         | Optional. Link to a DMX profile. Starting point: [DMX profile collect](#user-content-dmx-profile-collect ). |
 | Min                | [Float](#user-content-attrtype-float )       | Minimum Physical Value that will be used for the DMX Profile. Default: Value from PhysicalFrom                                                                |
 | Max                | [Float](#user-content-attrtype-float )       | Maximum Physical Value that will be used for the DMX Profile. Default: Value from PhysicalTo                                                                  |
 | CustomName         | [String](#user-content-attrtype-string )     | Custom Name that can he used do adress this channel function with other command based protocols like OSC. Default: Node Name of the Channel function Example: Head_Dimmer.Dimmer.Dimmer   |
@@ -2260,77 +2251,85 @@ Where:
 - FLOAT_VALUE_PERCENT is the percent value that the device should adopt. The values can be between 0 and 100.
 
 
-As children the channel function has list of a [channel
-sets](#user-content-channel-set ) and a [subchannel
-sets](#user-content-sub-channel-set ).
+A channel function can have children. The currently defined children types of a channel function are specified in [table xx](#user-content-table-xx ).
+
+<div id="table-xx">
+
+#### Table xx. *Channel function children types*
+| XML node | Amount | Description |
+|----|----|----|
+| [ChannelSet](#user-content-channel-set ) | Any    | Describes a predefined channel set which can be used for current channel function|
+| [VisualizationSet](#user-content-visualization-set ) | Any    | Describes a predefined set with additional information for visualiser.|
+| [PhotometricSet](#user-content-photometric-set ) | Any | Describes a photometric set for current channel function. |
+
+</div>
 
 ###### Channel Set
 
 This section defines the channel sets of the channel function (XML node
-<ChannelSet>). The currently defined XML attributes of the channel set
+`<ChannelSet>`). The currently defined XML attributes of the channel set
 are specified in [table 62](#user-content-table-62 ).
 
 <div id="table-62">
 
 #### Table 62. *Channel Set Attributes*
 
-| XML Attribute Name | Value Type                                | Description                                                                                                                                                                                                                                                   |
+| XML Attribute Name | Value Type | Description |
 |----|----|----|
-| Name               | [Name](#user-content-attrtype-name )         | The name of the channel set. Default: Empty                                                                                                                                             |
-| DMXFrom            | [DMXValue](#user-content-attrtype-dmxvalue ) | Start DMX value; The end DMX value is calculated as a DMXFrom of the next channel set – 1 or the maximum value of the current channel function; Default value: 0/1                      |
-| PhysicalFrom       | [Float](#user-content-attrtype-float )       | Physical start value. Default value is the PhysicalFrom from the parent channel function.                                                                                               |
-| PhysicalTo         | [Float](#user-content-attrtype-float )       | Physical end value. Default value is the PhysicalTo from the parent channel function.                                                                                                   |
-| WheelSlotIndex     | [Int](#user-content-attrtype-int )           | Optional. If the channel function has a link to a wheel and if the channel function attribute indicates wheel slot usage, a corresponding slot index shall be specified. The wheel slot index results from the order of slots of the wheel which is linked in the channel function. The wheel slot index is normalized to 1. Size: 4 bytes |
+| Name | [Name](#user-content-attrtype-name ) | The name of the channel set. |
+| DMXFrom | [DMXValue](#user-content-attrtype-dmxvalue ) | Start DMX value; The end DMX value is calculated as a DMXFrom of the next channel set – 1 or the maximum value of the current channel function; Default value: 0/1 |
+| PhysicalFrom | [Float](#user-content-attrtype-float ) | Physical start value. Default value is the PhysicalFrom from the parent channel function. |
+| PhysicalTo | [Float](#user-content-attrtype-float ) | Physical end value. Default value is the PhysicalTo from the parent channel function. |
+| WheelSlotIndex | [Int](#user-content-attrtype-int ) | Optional. If the channel function has a link to a wheel and if the channel function attribute indicates wheel slot usage, a corresponding slot index shall be specified. The wheel slot index results from the order of slots of the wheel which is linked in the channel function. The wheel slot index is 1-based (the first slot has index 1). Size: 4 bytes |
 
 
 </div>
 
 The channel set does not have any children.
 
-###### SubChannel Set
+###### Visualization Set
 
-This section defines the subchannel sets of the channel function (XML node
-<SubChannelSet>). The currently defined XML attributes of the sub channel set
-are specified in [table 63](#user-content-table-63 ).
+A Visualization Set (XML node `<VisualizationSet>`) defines the physical value range of a visualization attribute for a channel function. It supplements the primary physical range of the channel function with the information required to visualize the resulting device behavior accurately.  The currently defined XML attributes of the visualization set are specified in [table 63](#user-content-table-63 ).
 
 <div id="table-63">
 
-#### Table 63. *SubChannel Set Attributes*
+#### Table 63. *Visualization Set Attributes*
 
-| XML Attribute Name | Value Type                                | Description                                                                                                                                                                                                                                                     |
+| XML Attribute Name | Value Type | Description |
 |----|----|----|
-| Name               | [Name](#user-content-attrtype-name )         | The name of the subchannel set. Default: Empty                                                                                                                                                                                                              |
-| PhysicalFrom       | [Float](#user-content-attrtype-float )       | Physical start value                                                                                                                                                                                                                                         |
-| PhysicalTo         | [Float](#user-content-attrtype-float )       | Physical end value                                                                                                                                                                                                                                           |
-| SubPhysicalUnit    | [Node](#user-content-attrtype-node )         | Link to the subphysical unit; Starting Point: Attribute                                                                                                                                                                                                     |
-| DMXProfile         | [Node](#user-content-attrtype-node )         | Optional link to the DMX Profile; Starting Point: DMX Profile Collect                                                                                                                                                                                        |
+| Name | [Name](#user-content-attrtype-name ) | The name of the visualization set. |
+| PhysicalFrom | [Float](#user-content-attrtype-float ) | Physical start value |
+| PhysicalTo | [Float](#user-content-attrtype-float ) | Physical end value |
+| VisualizationAttribute | [Name](#user-content-attrtype-name ) | Name of a [visualization attribute](#user-content-visualization-attribute ) of the attribute that is linked by the parent channel function. |
+| DMXProfile | [Node](#user-content-attrtype-node ) | Optional. Link to a DMX profile. Starting point: [DMX profile collect](#user-content-dmx-profile-collect ). |
 
 
 </div>
 
-The subchannel set does not have any children.
+The visualization set does not have any children.
 
-###### PhotometricSet
+###### Photometric Set
 
-This section defines the PhotometricSets of the channel function (XML node
-<PhotometricSet>). The currently defined XML attributes of the PhotometricSet
-are specified in [table 62](#user-content-table-62 ).
+This section defines the photometric sets of the channel function (XML node
+`<PhotometricSet>`). The currently defined XML attributes of the photometric set
+are specified in [table xx](#user-content-table-xx ).
 
-<div id="table-62">
+<div id="table-xx">
 
-#### Table 62. *PhotometricSet Attributes*
+#### Table xx. *PhotometricSet Attributes*
 
-| XML Attribute Name | Value Type                                | Description                                                                                                                                                                                                                                                     |
+| XML Attribute Name | Value Type | Description |
 |----|----|----|
-| Beam         | [Name](#user-content-attrtype-name )         | Optional link to the Beam Geometry this is for |
-| DMXFrom            | [DMXValue](#user-content-attrtype-dmxvalue ) | Start DMX value; The end DMX value is calculated as a DMXFrom of the next PhotometricSet – 1 or the maximum value of the current channel function; Default value: 0/1                      |
-| PhotometricFrom       | [Node](#user-content-attrtype-node)       | Photometric start value to start interpolating to. function.                                                                                               |
-| PhotometricTo         | [Node](#user-content-attrtype-node)       | Photometric end value.  function.                                                                                                   |
+| DMXFrom | [DMXValue](#user-content-attrtype-dmxvalue ) | Start DMX value; The end DMX value is calculated as a DMXFrom of the next PhotometricSet – 1 or the maximum value of the current channel function; Default value: 0/1 |
+| PhotometricFrom | [Node](#user-content-attrtype-node) | Photometric start value to start interpolating to. function. |
+| PhotometricTo | [Node](#user-content-attrtype-node) | Photometric end value.  function. |
+| Beam | [Name](#user-content-attrtype-name ) | Optional. Name of the beam geometry this photometric set applies to. |
+
 
 
 </div>
 
-The PhotometricSet does not have any children.
+The photometric set does not have any children.
 
 
 #### Relation Collect
@@ -2355,8 +2354,8 @@ XML attributes of the relations are specified in [table 64](#user-content-table-
 | XML Attribute Name | Value Type                               | Description                                                      |
 |----|----|----|
 | Name               | [Name](#user-content-attrtype-name )     | The unique name of the relation                                  |
-| Master             | [Node](#user-content-attrtype-node )     | Link to the master DMX channel; Starting point: Mode         |
-| Follower           | [Node](#user-content-attrtype-node )     | Link to the following channel function; Starting point: Mode |
+| Master             | [Node](#user-content-attrtype-node )     | Link to the master DMX channel. Starting point: [DMX channel collect](#user-content-dmx-channel-collect ) of the same mode. |
+| Follower           | [Node](#user-content-attrtype-node )     | Link to the following channel function. Starting point: [DMX channel collect](#user-content-dmx-channel-collect ) of the same mode. |
 | Type               | [Enum](#user-content-attrtype-enum )     | Type of the relation; Values: “Multiply”, “Override”             |
 
 
@@ -2436,7 +2435,7 @@ defined XML attributes of the macro are specified in [table
 | XML Attribute Name | Value Type                        | Description                   |
 |----|----|----|
 | Name               | [Name](#user-content-attrtype-name ) | The unique name of the macro. |
-| ChannelFunction    | [Node](#user-content-attrtype-node ) | Optional. Link to channel function; Starting point [DMX Mode](#user-content-dmx-mode) |
+| ChannelFunction    | [Node](#user-content-attrtype-node ) | Optional. Link to a channel function. Starting point: [DMX channel collect](#user-content-dmx-channel-collect ) of the same mode. |
 
 
 </div>
@@ -2493,7 +2492,7 @@ are specified in [table 68](#user-content-table-68 ).
 | XML Attribute Name | Value Type                                | Description                                                                                  |
 |----|----|----|
 | Value              | [DMXValue](#user-content-attrtype-dmxvalue ) | Value of the DMX channel                                                                     |
-| DMXChannel         | [Node](#user-content-attrtype-node )         | Link to a DMX channel. Starting node [DMX Channel collect](#user-content-dmx-channel-collect ). |
+| DMXChannel         | [Node](#user-content-attrtype-node )         | Link to a DMX channel. Starting point: [DMX channel collect](#user-content-dmx-channel-collect ) of the same mode. |
 
 
 </div>
@@ -2684,18 +2683,18 @@ This is intentionally left empty. Future settings for custom OpenSoundControl be
 
 This section has not yet been defined (XML node `<CITP>`).
 
-## Annex A. (normative) Attribute Definitions
+## Annex A. (normative) Standard Attribute List
 
-To describe the device types attributes are used. Attributes define the
-function. (n) and (m) are wildcards for the enumeration of attributes
+(n) and (m) are wildcards for the enumeration of attributes
 like Gobo(n) - Gobo1 and Gobo2 or VideoEffect(n)Parameter(m) -
 VideoEffect1Parameter1 and VideoEffect1Parameter2. Device Type
 Attributes without wildcards (n) or (m) are not enumerated. The
-enumeration starts with 1. The currently defined Device Type Attributes
+enumeration starts with 1. Attribute names are
+considered as normalized. The upper and lower case of attribute names is
+not taken into account. The currently defined Device Type Attributes
 are specified in [table A1](#user-content-table-a1).
 
-Note 1: The predefined Device Type Attributes are the preferred to use Device
-Type Attribute. At any time user defined attributes can be introduced as well.
+Note 1: The predefined Device Type Attributes are preferred. At any time user defined attributes can be introduced as well.
 
 <div id="table-a1">
 
@@ -2985,15 +2984,15 @@ Type Attribute. At any time user defined attributes can be introduced as well.
 </div>
 
 
-## Annex B (normative) Attribute Listing
+## Annex B (normative) Standard Attribute Definition
 
-(n) and (m) are wildcards for enumeration of attributes e.g., Gobo(n) -
-Gobo1 and Gobo2 or VideoEffect(n)Parameter(m) - VideoEffect1Parameter1
-and VideoEffect1Parameter2. Attributes without the wildcards (n) or (m)
-are not enumerated. The enumeration starts with 1. Attributes names are
+(n) and (m) are wildcards for the enumeration of attributes
+like Gobo(n) - Gobo1 and Gobo2 or VideoEffect(n)Parameter(m) -
+VideoEffect1Parameter1 and VideoEffect1Parameter2. Device Type
+Attributes without wildcards (n) or (m) are not enumerated. The
+enumeration starts with 1. Attribute names are
 considered as normalized. The upper and lower case of attribute names is
 not taken into account.
-
 ```
 
 <?xml version="1.0"?>
@@ -3439,8 +3438,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3461,8 +3460,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3483,13 +3482,13 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
-    <SubPhysicalUnit
-      Type="Amplitude"
+    <VisualizationAttribute
+      Name="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
       PhysicalTo="20"
@@ -3527,8 +3526,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3549,8 +3548,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3571,13 +3570,13 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
-    <SubPhysicalUnit
-      Type="Amplitude"
+    <VisualizationAttribute
+      Name="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
       PhysicalTo="20"
@@ -3599,8 +3598,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3620,8 +3619,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3689,8 +3688,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="Amplitude"
+    <VisualizationAttribute
+      Name="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
       PhysicalTo="20"
@@ -3710,8 +3709,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3731,8 +3730,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3769,8 +3768,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3807,13 +3806,13 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
-    <SubPhysicalUnit
-      Type="Amplitude"
+    <VisualizationAttribute
+      Name="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
       PhysicalTo="20"
@@ -3835,8 +3834,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -3904,8 +3903,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="Amplitude"
+    <VisualizationAttribute
+      Name="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="20"
       PhysicalTo="20"
@@ -3943,20 +3942,20 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="DutyCycle"
+    <VisualizationAttribute
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="50"
       PhysicalTo="50"
       Description="This defines the duration of the ramp in relation to the period."/>
-    <SubPhysicalUnit
-      Type="AmplitudeMin"
+    <VisualizationAttribute
+      Name="AmplitudeMin"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
       Description="This defines the minimum position in relation to the whole way of the spline"/>
-    <SubPhysicalUnit
-      Type="AmplitudeMax"
+    <VisualizationAttribute
+      Name="AmplitudeMax"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -3978,14 +3977,14 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="AmplitudeMin"
+    <VisualizationAttribute
+      Name="AmplitudeMin"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
       Description="This defines the minimum position in relation to the whole way of the spline"/>
-    <SubPhysicalUnit
-      Type="AmplitudeMax"
+    <VisualizationAttribute
+      Name="AmplitudeMax"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -4074,8 +4073,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="Amplitude"
+    <VisualizationAttribute
+      Name="Amplitude"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -4275,8 +4274,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -4297,8 +4296,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -4319,8 +4318,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -4341,8 +4340,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -4362,8 +4361,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="PlacementOffset"
+    <VisualizationAttribute
+      Name="PlacementOffset"
       PhysicalUnit="Degree"
       PhysicalFrom="270"
       PhysicalTo="270"/>
@@ -5536,14 +5535,14 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="Duration"
+    <VisualizationAttribute
+      Name="Duration"
       PhysicalUnit="Time"
       PhysicalFrom="0.025"
       PhysicalTo="0.025"
       Description="This defines the duration of the on time of the strobe."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -5564,14 +5563,14 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="DutyCycle"
+    <VisualizationAttribute
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse is on."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -5592,14 +5591,14 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="DutyCycle"
+    <VisualizationAttribute
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the ramp is on."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -5620,14 +5619,14 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="DutyCycle"
+    <VisualizationAttribute
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the ramp is on."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -5648,8 +5647,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="Duration"
+    <VisualizationAttribute
+      Name="Duration"
       PhysicalUnit="Time"
       PhysicalFrom="0.025"
       PhysicalTo="0.025"
@@ -5748,20 +5747,20 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="Duration"
+    <VisualizationAttribute
+      Name="Duration"
       PhysicalUnit="Time"
       PhysicalFrom="0.3"
       PhysicalTo="0.3"
       Description="This defines the duration of the on time of the iris."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the offset of the end of the strobe from the start as percentage of the total period."/>
-    <SubPhysicalUnit
-      Type="MinimumOpening"
+    <VisualizationAttribute
+      Name="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
@@ -5782,14 +5781,14 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="Duration"
+    <VisualizationAttribute
+      Name="Duration"
       PhysicalUnit="Time"
       PhysicalFrom="0.3"
       PhysicalTo="0.3"
       Description="This defines the duration of the on time of the iris."/>
-    <SubPhysicalUnit
-      Type="MinimumOpening"
+    <VisualizationAttribute
+      Name="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
@@ -5810,20 +5809,20 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="DutyCycle"
+    <VisualizationAttribute
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse of the iris is on."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the offset of the end of the pulse from the start as percentage of the total period."/>
-    <SubPhysicalUnit
-      Type="MinimumOpening"
+    <VisualizationAttribute
+      Name="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
@@ -5844,20 +5843,20 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="DutyCycle"
+    <VisualizationAttribute
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse of the iris is on."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the offset of the end of the pulse from the start as percentage of the total period."/>
-    <SubPhysicalUnit
-      Type="MinimumOpening"
+    <VisualizationAttribute
+      Name="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
@@ -5878,8 +5877,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="MinimumOpening"
+    <VisualizationAttribute
+      Name="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
@@ -5900,8 +5899,8 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="MinimumOpening"
+    <VisualizationAttribute
+      Name="MinimumOpening"
       PhysicalUnit="Percent"
       PhysicalFrom="0"
       PhysicalTo="0"
@@ -5950,14 +5949,14 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="DutyCycle"
+    <VisualizationAttribute
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse of the frost is on."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -5978,14 +5977,14 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="DutyCycle"
+    <VisualizationAttribute
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the pulse of the frost is on."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -6006,14 +6005,14 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="DutyCycle"
+    <VisualizationAttribute
+      Name="DutyCycle"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the fraction of one period in which the ramp of the frost is on."/>
-    <SubPhysicalUnit
-      Type="TimeOffset"
+    <VisualizationAttribute
+      Name="TimeOffset"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -6215,14 +6214,14 @@ not taken into account.
       UseGamut="False"
       UseColorSpace="False"
       UseThumbnailExchange="False"/>
-    <SubPhysicalUnit
-      Type="RatioHorizontal"
+    <VisualizationAttribute
+      Name="RatioHorizontal"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
       Description="This defines the size of the beam compared to the original size."/>
-    <SubPhysicalUnit
-      Type="RatioVertical"
+    <VisualizationAttribute
+      Name="RatioVertical"
       PhysicalUnit="Percent"
       PhysicalFrom="100"
       PhysicalTo="100"
@@ -7921,61 +7920,61 @@ shall be calculated on the basis of Pure White being the CCT of the
 device light source and the ICC color profile embedded within the PNG.
 (See ISO 15076-1:2010) The default shall be sRGB.
 
-## Annex F (normative) SubPhysicalUnit precisions
+## Annex F (normative) Visualization Attributes for Periodic Functions
 
 ### Pulse
 
 Some attributes are named "[EFFECT]Pulse" (for example Shutter(n)StrobePulse). They should behave like a triangular function. Here is how they are defined:
 - The main PhysicalUnit is a **frequency** which allows to modify the duration of the period T.
 - t = 0s corresponds to the activation of the channel function.
-- The **TimeOffset** SubPhysicalUnit is the offset of the end of the pulse from 0, the activation of the channel function, as a percentage of the period T.
-- The **DutyCycle** SubPhysicalUnit corresponds to the fraction of one period in which the value is not 0.
+- The **TimeOffset** VisualizationAttribute is the offset of the end of the pulse from 0, the activation of the channel function, as a percentage of the period T.
+- The **DutyCycle** VisualizationAttribute corresponds to the fraction of one period in which the value is not 0.
 
-![Graph of a Pulse-like attribute and their SubPhysicalUnits](media/Pulse.png "Pulse-like attribute and their SubPhysicalUnits")
+![Graph of a Pulse-like attribute and their visualization attributes](media/Pulse.png "Pulse-like attribute and their visualization attributes")
 
-*Figure 5. Pulse-like attribute and their SubPhysicalUnits*
+*Figure 5. Pulse-like attribute and their visualization attributes*
 
-If there aren't any value given by the user, the TimeOffset and DutyCycle SubPhysicalUnits are defaulted to 100%:
+If no value is given by the user, the TimeOffset and DutyCycle visualization attributes default to 100%:
 
-![Graph of a default Pulse-like attribute and their SubPhysicalUnits](media/Pulse\_Default.png "default Pulse-like attribute and their SubPhysicalUnits")
+![Graph of a default Pulse-like attribute and their visualization attributes](media/Pulse\_Default.png "default Pulse-like attribute and their visualization attributes")
 
-*Figure 6. Default Pulse-like attribute and their SubPhysicalUnits*
+*Figure 6. Default Pulse-like attribute and their visualization attributes*
 
 ### PulseClose
 
 Some attributes are named "[EFFECT]PulseClose" (for example IrisPulseClose). They should behave like a decreasing ramp. Here is how they are defined:
 - The main PhysicalUnit is a **frequency** which allows to modify the duration of the period T.
 - t = 0s corresponds to the activation of the channel function.
-- The **TimeOffset** SubPhysicalUnit is the offset of the end of the pulse from 0, the activation of the channel function, as a percentage of the period T.
-- The **DutyCycle** SubPhysicalUnit corresponds to the fraction of one period in which the value is not 0.
+- The **TimeOffset** VisualizationAttribute is the offset of the end of the pulse from 0, the activation of the channel function, as a percentage of the period T.
+- The **DutyCycle** VisualizationAttribute corresponds to the fraction of one period in which the value is not 0.
 
-![Graph of a PulseClose-like attribute and their SubPhysicalUnits](media/PulseClose.png "PulseClose-like attribute and their SubPhysicalUnits")
+![Graph of a PulseClose-like attribute and their visualization attributes](media/PulseClose.png "PulseClose-like attribute and their visualization attributes")
 
-*Figure 7. PulseClose-like attribute and their SubPhysicalUnits*
+*Figure 7. PulseClose-like attribute and their visualization attributes*
 
-If there aren't any value given by the user, the TimeOffset and DutyCycle SubPhysicalUnits are defaulted to 100%:
+If no value is given by the user, the TimeOffset and DutyCycle visualization attributes default to 100%:
 
-![Graph of a default PulseClose-like attribute and their SubPhysicalUnits](media/PulseClose\_Default.png "default PulseClose-like attribute and their SubPhysicalUnits")
+![Graph of a default PulseClose-like attribute and their visualization attributes](media/PulseClose\_Default.png "default PulseClose-like attribute and their visualization attributes")
 
-*Figure 8. Default PulseClose-like attribute and their SubPhysicalUnits*
+*Figure 8. Default PulseClose-like attribute and their visualization attributes*
 
 ### PulseOpen
 
 Some attributes are named "[EFFECT]PulseOpen" (for example Frost(n)PulseOpen). They should behave like an increasing ramp. Here is how they are defined:
 - The main PhysicalUnit is a **frequency** which allows to modify the duration of the period T.
 - t = 0s corresponds to the activation of the channel function.
-- The **TimeOffset** SubPhysicalUnit is the offset of the end of the pulse from 0, the activation of the channel function, as a percentage of the period T.
-- The **DutyCycle** SubPhysicalUnit corresponds to the fraction of one period in which the value is not 0.
+- The **TimeOffset** VisualizationAttribute is the offset of the end of the pulse from 0, the activation of the channel function, as a percentage of the period T.
+- The **DutyCycle** VisualizationAttribute corresponds to the fraction of one period in which the value is not 0.
 
-![Graph of a PulseOpen-like attribute and their SubPhysicalUnits](media/PulseOpen.png "PulseOpen-like attribute and their SubPhysicalUnits")
+![Graph of a PulseOpen-like attribute and their visualization attributes](media/PulseOpen.png "PulseOpen-like attribute and their visualization attributes")
 
-*Figure 9. PulseOpen-like attribute and their SubPhysicalUnits*
+*Figure 9. PulseOpen-like attribute and their visualization attributes*
 
-If there aren't any value given by the user, the TimeOffset and DutyCycle SubPhysicalUnits are defaulted to 100%:
+If no value is given by the user, the TimeOffset and DutyCycle visualization attributes default to 100%:
 
-![Graph of a default PulseOpen-like attribute and their SubPhysicalUnits](media/PulseOpen\_Default.png "default PulseOpen-like attribute and their SubPhysicalUnits")
+![Graph of a default PulseOpen-like attribute and their visualization attributes](media/PulseOpen\_Default.png "default PulseOpen-like attribute and their visualization attributes")
 
-*Figure 10. Default PulseOpen-like attribute and their SubPhysicalUnits*
+*Figure 10. Default PulseOpen-like attribute and their visualization attributes*
 
 # Annex G. Virtual Channels, Virtual Dimmers, Visual Channels (informative)
 
